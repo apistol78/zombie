@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+  Zombie map design, read by the "Shapes" layer of Entities/Terrain/Heightfield.
+  One unit is one metre; view box spans the whole 6656 m heightfield, SVG X and Y along world X and Z.
+  Set attributes on shapes in Inkscape's XML editor (Ctrl+Shift+X):
+    traktor:height="40"                               area of shape is set to 40 m, holes by even-odd.
+    traktor:startHeight="20" traktor:endHeight="60"   path is set to 20 m at start rising to 60 m at end, stroke width wide.
+  Shapes without these attributes are ignored, later shapes are drawn over earlier, ocean level is 19 m.
+  After saving, select the Shapes layer in the heightfield editor and press "Import shapes".
+-->
+
+<svg
+   width="6656"
+   height="6656"
+   viewBox="0 0 6656 6656"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="Map.svg"
+   inkscape:version="1.4.2 (f4327f4, 2025-05-13)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="false"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="true"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.24795481"
+     inkscape:cx="2333.0864"
+     inkscape:cy="2558.934"
+     inkscape:window-width="1587"
+     inkscape:window-height="1117"
+     inkscape:window-x="2232"
+     inkscape:window-y="2315"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="shapes" />
+  <g
+     id="reference"
+     inkscape:groupmode="layer"
+     inkscape:label="Reference"
+     sodipodi:insensitive="true"
+     style="display:none;opacity:0.6">
+    <image
+       id="referenceImage"
+       x="0"
+       y="0"
+       width="6656"
+       height="6656"
+       preserveAspectRatio="none"
+       xlink:href="MapReference.png" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     id="layer1"
+     inkscape:label="Mountain ranges"
+     style="display:inline">
+    <path
+       style="fill:#6c6753;stroke:none;stroke-width:25.59;stroke-dasharray:none;stroke-opacity:1"
+       d="m 285.17567,6479.1911 c 63.38944,-159.7017 96.50493,-344.9366 216.7335,-467.6881 133.26931,-136.0659 481.06195,-15.1031 650.20053,-102.6633 204.0041,-105.6093 245.1291,-422.1872 467.6881,-479.095 471.5293,-120.5689 978.1039,-67.5058 1460.0994,0 274.1391,38.3945 526.7671,280.9802 798.4919,228.1405 236.6782,-46.0245 599.1641,-205.4901 570.3513,-444.874 -39.8613,-331.1772 -683.4627,-168.2056 -912.5621,-410.653 -204.1826,-216.0788 -176.1951,-572.1868 -319.3968,-832.7129 -79.8568,-145.2831 -296.5827,-399.246 -296.5827,-399.246 0,0 319.83,146.3919 490.5022,182.5125 305.6021,64.6768 642.9919,-52.9066 935.3761,57.0351 238.483,89.6739 362.9976,548.6643 604.5725,467.6881 425.9166,-142.7678 452.3313,-862.1737 353.6178,-1300.4011 -46.2212,-205.1938 -200.791,-464.9943 -410.653,-479.0951 -233.7725,-15.7074 -335.7086,329.2332 -524.7232,467.6881 -132.0422,96.7221 -422.06,250.9546 -422.06,250.9546 0,0 -37.2955,-297.3803 11.407,-433.467 87.6477,-244.909 231.4518,-372.8746 285.1757,-627.3864 25.9036,-122.7156 170.8606,-248.36 102.6632,-353.6179 -110.4343,-170.4476 -276.0001,-375.7045 -479.0951,-376.4319 -298.1366,-1.0678 -592.3584,323.8261 -775.6778,558.9443 -233.8998,299.9909 -353.6178,912.5622 -353.6178,912.5622 0,0 -369.4663,-567.825 -575.2373,-836.4617 -229.5324,-299.6574 -897.1751,-572.3378 -733.725,-862.5341 135.0972,-239.85737 477.4657,-13.2101 801.2716,105.7519 413.7343,152.0006 876.8877,-30.741 1135.0772,-163.4383 270.7368,-139.146 681.9548,-282.7697 958.1901,-410.65289 367.6542,-170.20554 654.4869,-233.7605 958.1903,-501.90918 120.2891,-106.2068 285.1757,-387.8389 285.1757,-387.8389 l 1266.1799,11.40702 -91.2562,6935.47215 H 182.51243 c 0,0 62.73947,-207.4068 102.66324,-307.9897 z"
+       id="mountain"
+       traktor:height="750"
+       sodipodi:nodetypes="ssssssssscsssssscssssscssssssccccs"
+       traktor:kind="mountain" />
+  </g>
+  <g
+     id="shapes"
+     inkscape:groupmode="layer"
+     inkscape:label="Shapes"
+     style="display:inline">
+    <path
+       style="fill:#00ffff;stroke-width:1.88976"
+       d="m 125.47729,6912.6581 c 0,-125.4773 182.51243,-1243.3659 182.51243,-1243.3659 L 205.32648,4916.4284 501.90917,3924.0171 342.2108,3079.8972 844.11997,2851.7566 2463.9177,3262.4096 2577.988,3057.0831 c 0,0 -506.2341,-947.2284 -1049.4464,-1186.3307 C 1177.5828,1716.2731 764.96394,1786.2827 467.68809,1425.8783 319.1321,1245.7754 468.3668,946.06244 730.0497,707.23565 1067.656,399.11677 1939.1945,1060.8534 1939.1945,1060.8534 L 2703.4653,1277.587 3330.8518,981.00428 4015.2733,615.97943 4676.8809,456.28106 5441.1517,-79.849184 -490.50214,-159.69837 -604.57241,6935.4721 Z"
+       id="ocean"
+       traktor:height="-100"
+       sodipodi:nodetypes="ccccccccsssccccccccc" />
+    <ellipse
+       style="fill:#ff00ff;stroke-width:0.260266"
+       id="circle"
+       cx="3838.4639"
+       cy="5419.3281"
+       rx="131.18077"
+       ry="126.4677"
+       traktor:height="50" />
+    <ellipse
+       style="fill:#ff00ff;stroke-width:0.260266"
+       id="circle-8"
+       cx="5624.0649"
+       cy="1049.8851"
+       rx="131.18077"
+       ry="126.4677"
+       traktor:height="50" />
+    <ellipse
+       style="fill:#ff00ff;stroke-width:0.260266"
+       id="circle-1"
+       cx="1118.1808"
+       cy="1220.4678"
+       rx="131.18077"
+       ry="126.4677"
+       traktor:height="50" />
+    <ellipse
+       style="fill:#ff00ff;stroke-width:0.260266"
+       id="circle-2"
+       cx="969.18079"
+       cy="3559.4678"
+       rx="131.18077"
+       ry="126.4677"
+       traktor:height="50" />
+    <ellipse
+       style="fill:#ff00ff;stroke-width:0.260266"
+       id="circle-23"
+       cx="741.18079"
+       cy="5224.4678"
+       rx="131.18077"
+       ry="126.4677"
+       traktor:height="50" />
+    <ellipse
+       style="fill:#ff00ff;stroke-width:0.260266"
+       id="circle-85"
+       cx="4802.498"
+       cy="3317.3154"
+       rx="131.18077"
+       ry="126.4677"
+       traktor:height="50" />
+    <ellipse
+       style="fill:#ff00ff;stroke-width:0.260266"
+       id="circle-9"
+       cx="3673.1807"
+       cy="1916.4678"
+       rx="131.18077"
+       ry="126.4677"
+       traktor:height="50" />
+    <path
+       id="path9"
+       style="fill:none;stroke:#000000;stroke-width:25.59;stroke-dasharray:none;stroke-opacity:1"
+       d="m 1140.7027,1220.5518 c 0,0 135.9656,269.7022 239.5476,376.4319 169.6661,174.8219 429.7967,240.9393 604.5724,410.653 218.8089,212.4716 536.1302,741.4567 536.1302,741.4567 l 353.6179,524.7232 m 1950.6015,34.2211 844.12,-2258.5913 M 3866.9821,5429.7447 c 0,0 -716.4575,-495.4291 -926.7293,-860.885 -170.1572,-295.736 -225.3804,-998.4604 -225.3804,-998.4604 m -1733.86811,-22.814 c 0,0 -307.58284,540.8493 -340.73169,841.718 -32.59498,295.8416 146.81223,880.743 146.81223,880.743 M 3832.761,5429.7447 c 0,0 -506.0351,-265.1214 -1151.3931,-278.4249 -378.9257,-7.8112 -670.5606,15.132 -1048.2071,97.1268 -298.2414,64.7543 -880.29705,-1.2144 -880.29705,-1.2144 m 22.81406,-11.407 c 0,0 636.76529,-215.5388 872.03029,-440.772 211.6888,-202.6623 236.0344,-547.2921 430.3956,-766.6272 171.3643,-193.3834 625.3617,-458.0267 625.3617,-458.0267 m 992.4113,-1654.0188 -981.0043,1654.0188 c 0,0 -759.3342,-313.0013 -1152.1097,-273.7686 -216.6868,21.6439 -593.16544,273.7686 -593.16544,273.7686"
+       traktor:startHeight="50"
+       traktor:endHeight="50" />
+  </g>
+</svg>

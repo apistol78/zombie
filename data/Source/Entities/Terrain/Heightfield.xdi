@@ -2,7 +2,7 @@
 <object type="traktor.hf.HeightfieldAsset" version="13">
 	<worldExtent>6656, 2048, 6656, 0</worldExtent>
 	<tileCount>13</tileCount>
-	<nextLayerId>10</nextLayerId>
+	<nextLayerId>11</nextLayerId>
 	<layers>
 		<item type="traktor.hf.NoiseLayer">
 			<id>7</id>
@@ -22,24 +22,488 @@
 			<amplitude>100</amplitude>
 			<offset>10</offset>
 		</item>
-		<item type="traktor.hf.MountainLayer">
+		<item type="traktor.hf.MountainLayer" version="2">
 			<id>9</id>
 			<name>Mountains</name>
 			<seed>97</seed>
 			<scale>1100</scale>
 			<octaves>6</octaves>
-			<height>900</height>
+			<height>750</height>
 			<coverageSeed>71</coverageSeed>
 			<coverageScale>2000</coverageScale>
 			<coverage>0.6</coverage>
 			<coverageVariation>0.4</coverageVariation>
 			<capHeight>700</capHeight>
 			<capSoftness>150</capSoftness>
+			<footprint>Entities/Terrain/Map.svg</footprint>
+			<footprintFalloff>350</footprintFalloff>
+			<footprintShapes>
+				<item>
+					<path>false</path>
+					<points>
+						<item>0.042845, 0.973436</item>
+						<item>0.052369, 0.949443</item>
+						<item>0.057344, 0.921613</item>
+						<item>0.075407, 0.903171</item>
+						<item>0.095429, 0.882728</item>
+						<item>0.147682, 0.900901</item>
+						<item>0.173093, 0.887746</item>
+						<item>0.203743, 0.87188</item>
+						<item>0.209922, 0.824317</item>
+						<item>0.243359, 0.815767</item>
+						<item>0.314202, 0.797653</item>
+						<item>0.39031, 0.805625</item>
+						<item>0.462725, 0.815767</item>
+						<item>0.503912, 0.821535</item>
+						<item>0.541867, 0.857981</item>
+						<item>0.582691, 0.850043</item>
+						<item>0.618249, 0.843128</item>
+						<item>0.672709, 0.81917</item>
+						<item>0.66838, 0.783205</item>
+						<item>0.662392, 0.733449</item>
+						<item>0.565697, 0.757934</item>
+						<item>0.531277, 0.721508</item>
+						<item>0.5006, 0.689044</item>
+						<item>0.504805, 0.635543</item>
+						<item>0.483291, 0.596401</item>
+						<item>0.471293, 0.574574</item>
+						<item>0.438732, 0.536418</item>
+						<item>0.438732, 0.536418</item>
+						<item>0.438732, 0.536418</item>
+						<item>0.486783, 0.558412</item>
+						<item>0.512425, 0.563839</item>
+						<item>0.558339, 0.573556</item>
+						<item>0.609028, 0.55589</item>
+						<item>0.652956, 0.572408</item>
+						<item>0.688786, 0.585881</item>
+						<item>0.707493, 0.654839</item>
+						<item>0.743787, 0.642674</item>
+						<item>0.807777, 0.621224</item>
+						<item>0.811746, 0.51314</item>
+						<item>0.796915, 0.447301</item>
+						<item>0.789971, 0.416472</item>
+						<item>0.766748, 0.37744</item>
+						<item>0.735218, 0.375321</item>
+						<item>0.700096, 0.372962</item>
+						<item>0.684782, 0.424786</item>
+						<item>0.656384, 0.445587</item>
+						<item>0.636546, 0.460119</item>
+						<item>0.592973, 0.483291</item>
+						<item>0.592973, 0.483291</item>
+						<item>0.592973, 0.483291</item>
+						<item>0.58737, 0.438612</item>
+						<item>0.594687, 0.418166</item>
+						<item>0.607855, 0.381371</item>
+						<item>0.629461, 0.362145</item>
+						<item>0.637532, 0.323908</item>
+						<item>0.641424, 0.305471</item>
+						<item>0.663202, 0.286594</item>
+						<item>0.652956, 0.27078</item>
+						<item>0.636365, 0.245172</item>
+						<item>0.61149, 0.214334</item>
+						<item>0.580977, 0.214225</item>
+						<item>0.536185, 0.214064</item>
+						<item>0.491981, 0.262876</item>
+						<item>0.464439, 0.298201</item>
+						<item>0.429297, 0.343271</item>
+						<item>0.411311, 0.435304</item>
+						<item>0.411311, 0.435304</item>
+						<item>0.411311, 0.435304</item>
+						<item>0.355802, 0.349994</item>
+						<item>0.324887, 0.309634</item>
+						<item>0.290402, 0.264613</item>
+						<item>0.190095, 0.223646</item>
+						<item>0.214652, 0.180046</item>
+						<item>0.234949, 0.14401</item>
+						<item>0.286387, 0.178062</item>
+						<item>0.335035, 0.195935</item>
+						<item>0.397195, 0.218771</item>
+						<item>0.466779, 0.191316</item>
+						<item>0.50557, 0.17138</item>
+						<item>0.546245, 0.150474</item>
+						<item>0.608027, 0.128896</item>
+						<item>0.649529, 0.109683</item>
+						<item>0.704765, 0.084111</item>
+						<item>0.747859, 0.074563</item>
+						<item>0.793488, 0.034276</item>
+						<item>0.81156, 0.018319</item>
+						<item>0.836332, -0.023993</item>
+						<item>0.836332, -0.023993</item>
+						<item>0.899743, -0.023422</item>
+						<item>0.963153, -0.022851</item>
+						<item>1.026564, -0.022279</item>
+						<item>1.021994, 0.32505</item>
+						<item>1.017424, 0.672379</item>
+						<item>1.012853, 1.019709</item>
+						<item>0.684376, 1.019709</item>
+						<item>0.355898, 1.019709</item>
+						<item>0.027421, 1.019709</item>
+						<item>0.027421, 1.019709</item>
+						<item>0.036847, 0.988548</item>
+						<item>0.042845, 0.973436</item>
+						<item>0.042845, 0.973436</item>
+						<item>0.042845, 0.973436</item>
+						<item>0.042845, 0.973436</item>
+					</points>
+					<curves>
+						<item>34</item>
+					</curves>
+					<startHeight>750</startHeight>
+					<endHeight>750</endHeight>
+					<width>0</width>
+				</item>
+			</footprintShapes>
+			<flow>true</flow>
+			<flowSpacing>400</flowSpacing>
+		</item>
+		<item type="traktor.hf.ShapeLayer" version="1">
+			<id>10</id>
+			<name>Shapes</name>
+			<fileName>Entities/Terrain/Map.svg</fileName>
+			<falloff>100</falloff>
+			<shapes>
+				<item>
+					<path>false</path>
+					<points>
+						<item>0.018852, 1.03856</item>
+						<item>0.018852, 1.019709</item>
+						<item>0.046272, 0.851757</item>
+						<item>0.046272, 0.851757</item>
+						<item>0.041131, 0.814053</item>
+						<item>0.03599, 0.77635</item>
+						<item>0.030848, 0.738646</item>
+						<item>0.045701, 0.688946</item>
+						<item>0.060554, 0.639246</item>
+						<item>0.075407, 0.589546</item>
+						<item>0.067409, 0.547272</item>
+						<item>0.059412, 0.504999</item>
+						<item>0.051414, 0.462725</item>
+						<item>0.07655, 0.4513</item>
+						<item>0.101685, 0.439874</item>
+						<item>0.126821, 0.428449</item>
+						<item>0.207941, 0.449015</item>
+						<item>0.28906, 0.46958</item>
+						<item>0.37018, 0.490146</item>
+						<item>0.375893, 0.479863</item>
+						<item>0.381605, 0.46958</item>
+						<item>0.387318, 0.459297</item>
+						<item>0.387318, 0.459297</item>
+						<item>0.311261, 0.316985</item>
+						<item>0.229649, 0.281063</item>
+						<item>0.17692, 0.257854</item>
+						<item>0.114928, 0.268372</item>
+						<item>0.070266, 0.214225</item>
+						<item>0.047947, 0.187166</item>
+						<item>0.070368, 0.142137</item>
+						<item>0.109683, 0.106255</item>
+						<item>0.160405, 0.059963</item>
+						<item>0.291345, 0.159383</item>
+						<item>0.291345, 0.159383</item>
+						<item>0.32962, 0.170237</item>
+						<item>0.367895, 0.181091</item>
+						<item>0.40617, 0.191945</item>
+						<item>0.437589, 0.177092</item>
+						<item>0.469009, 0.162239</item>
+						<item>0.500428, 0.147386</item>
+						<item>0.534704, 0.129106</item>
+						<item>0.56898, 0.110825</item>
+						<item>0.603256, 0.092545</item>
+						<item>0.63639, 0.084547</item>
+						<item>0.669523, 0.07655</item>
+						<item>0.702656, 0.068552</item>
+						<item>0.740931, 0.041702</item>
+						<item>0.779206, 0.014853</item>
+						<item>0.817481, -0.011997</item>
+						<item>0.520423, -0.015995</item>
+						<item>0.223365, -0.019994</item>
+						<item>-0.073693, -0.023993</item>
+						<item>-0.079406, 0.331334</item>
+						<item>-0.085119, 0.686661</item>
+						<item>-0.090831, 1.041988</item>
+						<item>-0.05427, 1.040846</item>
+						<item>-0.017709, 1.039703</item>
+						<item>0.018852, 1.03856</item>
+					</points>
+					<curves>
+						<item>19</item>
+					</curves>
+					<startHeight>-100</startHeight>
+					<endHeight>-100</endHeight>
+					<width>0</width>
+				</item>
+				<item>
+					<path>false</path>
+					<points>
+						<item>0.576692, 0.833203</item>
+						<item>0.565807, 0.833203</item>
+						<item>0.556984, 0.824696</item>
+						<item>0.556984, 0.814202</item>
+						<item>0.556984, 0.803708</item>
+						<item>0.565807, 0.795201</item>
+						<item>0.576692, 0.795201</item>
+						<item>0.587577, 0.795201</item>
+						<item>0.596401, 0.803708</item>
+						<item>0.596401, 0.814202</item>
+						<item>0.596401, 0.824696</item>
+						<item>0.587577, 0.833203</item>
+						<item>0.576692, 0.833203</item>
+						<item>0.576692, 0.833203</item>
+						<item>0.576692, 0.833203</item>
+						<item>0.576692, 0.833203</item>
+					</points>
+					<curves>
+						<item>5</item>
+					</curves>
+					<startHeight>50</startHeight>
+					<endHeight>50</endHeight>
+					<width>0</width>
+				</item>
+				<item>
+					<path>false</path>
+					<points>
+						<item>0.844962, 0.176736</item>
+						<item>0.834077, 0.176736</item>
+						<item>0.825253, 0.168229</item>
+						<item>0.825253, 0.157735</item>
+						<item>0.825253, 0.147241</item>
+						<item>0.834077, 0.138735</item>
+						<item>0.844962, 0.138735</item>
+						<item>0.855847, 0.138735</item>
+						<item>0.86467, 0.147241</item>
+						<item>0.86467, 0.157735</item>
+						<item>0.86467, 0.168229</item>
+						<item>0.855847, 0.176736</item>
+						<item>0.844962, 0.176736</item>
+						<item>0.844962, 0.176736</item>
+						<item>0.844962, 0.176736</item>
+						<item>0.844962, 0.176736</item>
+					</points>
+					<curves>
+						<item>5</item>
+					</curves>
+					<startHeight>50</startHeight>
+					<endHeight>50</endHeight>
+					<width>0</width>
+				</item>
+				<item>
+					<path>false</path>
+					<points>
+						<item>0.167996, 0.202364</item>
+						<item>0.157111, 0.202364</item>
+						<item>0.148287, 0.193857</item>
+						<item>0.148287, 0.183364</item>
+						<item>0.148287, 0.17287</item>
+						<item>0.157111, 0.164363</item>
+						<item>0.167996, 0.164363</item>
+						<item>0.178881, 0.164363</item>
+						<item>0.187705, 0.17287</item>
+						<item>0.187705, 0.183364</item>
+						<item>0.187705, 0.193857</item>
+						<item>0.178881, 0.202364</item>
+						<item>0.167996, 0.202364</item>
+						<item>0.167996, 0.202364</item>
+						<item>0.167996, 0.202364</item>
+						<item>0.167996, 0.202364</item>
+					</points>
+					<curves>
+						<item>5</item>
+					</curves>
+					<startHeight>50</startHeight>
+					<endHeight>50</endHeight>
+					<width>0</width>
+				</item>
+				<item>
+					<path>false</path>
+					<points>
+						<item>0.14561, 0.553776</item>
+						<item>0.134725, 0.553776</item>
+						<item>0.125901, 0.54527</item>
+						<item>0.125901, 0.534776</item>
+						<item>0.125901, 0.524282</item>
+						<item>0.134725, 0.515775</item>
+						<item>0.14561, 0.515775</item>
+						<item>0.156495, 0.515775</item>
+						<item>0.165319, 0.524282</item>
+						<item>0.165319, 0.534776</item>
+						<item>0.165319, 0.54527</item>
+						<item>0.156495, 0.553776</item>
+						<item>0.14561, 0.553776</item>
+						<item>0.14561, 0.553776</item>
+						<item>0.14561, 0.553776</item>
+						<item>0.14561, 0.553776</item>
+					</points>
+					<curves>
+						<item>5</item>
+					</curves>
+					<startHeight>50</startHeight>
+					<endHeight>50</endHeight>
+					<width>0</width>
+				</item>
+				<item>
+					<path>false</path>
+					<points>
+						<item>0.111355, 0.803927</item>
+						<item>0.100471, 0.803927</item>
+						<item>0.091647, 0.79542</item>
+						<item>0.091647, 0.784926</item>
+						<item>0.091647, 0.774432</item>
+						<item>0.100471, 0.765925</item>
+						<item>0.111355, 0.765925</item>
+						<item>0.12224, 0.765925</item>
+						<item>0.131064, 0.774432</item>
+						<item>0.131064, 0.784926</item>
+						<item>0.131064, 0.79542</item>
+						<item>0.12224, 0.803927</item>
+						<item>0.111355, 0.803927</item>
+						<item>0.111355, 0.803927</item>
+						<item>0.111355, 0.803927</item>
+						<item>0.111355, 0.803927</item>
+					</points>
+					<curves>
+						<item>5</item>
+					</curves>
+					<startHeight>50</startHeight>
+					<endHeight>50</endHeight>
+					<width>0</width>
+				</item>
+				<item>
+					<path>false</path>
+					<points>
+						<item>0.721529, 0.517395</item>
+						<item>0.710644, 0.517395</item>
+						<item>0.701821, 0.508889</item>
+						<item>0.701821, 0.498395</item>
+						<item>0.701821, 0.487901</item>
+						<item>0.710644, 0.479394</item>
+						<item>0.721529, 0.479394</item>
+						<item>0.732414, 0.479394</item>
+						<item>0.741238, 0.487901</item>
+						<item>0.741238, 0.498395</item>
+						<item>0.741238, 0.508889</item>
+						<item>0.732414, 0.517395</item>
+						<item>0.721529, 0.517395</item>
+						<item>0.721529, 0.517395</item>
+						<item>0.721529, 0.517395</item>
+						<item>0.721529, 0.517395</item>
+					</points>
+					<curves>
+						<item>5</item>
+					</curves>
+					<startHeight>50</startHeight>
+					<endHeight>50</endHeight>
+					<width>0</width>
+				</item>
+				<item>
+					<path>false</path>
+					<points>
+						<item>0.55186, 0.306931</item>
+						<item>0.540975, 0.306931</item>
+						<item>0.532151, 0.298425</item>
+						<item>0.532151, 0.287931</item>
+						<item>0.532151, 0.277437</item>
+						<item>0.540975, 0.26893</item>
+						<item>0.55186, 0.26893</item>
+						<item>0.562745, 0.26893</item>
+						<item>0.571569, 0.277437</item>
+						<item>0.571569, 0.287931</item>
+						<item>0.571569, 0.298425</item>
+						<item>0.562745, 0.306931</item>
+						<item>0.55186, 0.306931</item>
+						<item>0.55186, 0.306931</item>
+						<item>0.55186, 0.306931</item>
+						<item>0.55186, 0.306931</item>
+					</points>
+					<curves>
+						<item>5</item>
+					</curves>
+					<startHeight>50</startHeight>
+					<endHeight>50</endHeight>
+					<width>0</width>
+				</item>
+				<item>
+					<path>true</path>
+					<points>
+						<item>0.17138, 0.183376</item>
+						<item>0.17138, 0.183376</item>
+						<item>0.191807, 0.223896</item>
+						<item>0.207369, 0.239931</item>
+						<item>0.23286, 0.266197</item>
+						<item>0.271942, 0.27613</item>
+						<item>0.298201, 0.301628</item>
+						<item>0.331074, 0.33355</item>
+						<item>0.378749, 0.413025</item>
+						<item>0.378749, 0.413025</item>
+						<item>0.396458, 0.439303</item>
+						<item>0.414167, 0.465581</item>
+						<item>0.431877, 0.491859</item>
+						<item>0.724936, 0.497001</item>
+						<item>0.767209, 0.38389</item>
+						<item>0.809483, 0.27078</item>
+						<item>0.851757, 0.157669</item>
+						<item>0.580977, 0.815767</item>
+						<item>0.580977, 0.815767</item>
+						<item>0.473336, 0.741333</item>
+						<item>0.441745, 0.686427</item>
+						<item>0.41618, 0.641996</item>
+						<item>0.407884, 0.536418</item>
+						<item>0.407884, 0.536418</item>
+						<item>0.147386, 0.532991</item>
+						<item>0.147386, 0.532991</item>
+						<item>0.101175, 0.614248</item>
+						<item>0.096195, 0.659451</item>
+						<item>0.091298, 0.703898</item>
+						<item>0.118252, 0.791774</item>
+						<item>0.118252, 0.791774</item>
+						<item>0.575835, 0.815767</item>
+						<item>0.575835, 0.815767</item>
+						<item>0.499809, 0.775935</item>
+						<item>0.40285, 0.773936</item>
+						<item>0.34592, 0.772763</item>
+						<item>0.302104, 0.77621</item>
+						<item>0.245367, 0.788529</item>
+						<item>0.200559, 0.798257</item>
+						<item>0.113111, 0.788346</item>
+						<item>0.113111, 0.788346</item>
+						<item>0.116538, 0.786632</item>
+						<item>0.116538, 0.786632</item>
+						<item>0.212206, 0.75425</item>
+						<item>0.247552, 0.720411</item>
+						<item>0.279357, 0.689963</item>
+						<item>0.283014, 0.638185</item>
+						<item>0.312215, 0.605232</item>
+						<item>0.337961, 0.576178</item>
+						<item>0.40617, 0.536418</item>
+						<item>0.40617, 0.536418</item>
+						<item>0.55527, 0.287918</item>
+						<item>0.506141, 0.370751</item>
+						<item>0.457012, 0.453585</item>
+						<item>0.407884, 0.536418</item>
+						<item>0.407884, 0.536418</item>
+						<item>0.293801, 0.489393</item>
+						<item>0.23479, 0.495287</item>
+						<item>0.202235, 0.498539</item>
+						<item>0.145673, 0.536418</item>
+						<item>0.145673, 0.536418</item>
+					</points>
+					<curves>
+						<item>4</item>
+						<item>1</item>
+						<item>2</item>
+						<item>2</item>
+						<item>3</item>
+						<item>3</item>
+						<item>3</item>
+					</curves>
+					<startHeight>50</startHeight>
+					<endHeight>50</endHeight>
+					<width>0.003845</width>
+				</item>
+			</shapes>
 		</item>
 		<item type="traktor.hf.EditLayer" version="1">
 			<id>6</id>
 			<name>Base</name>
-			<delta>true</delta>
+			<delta>false</delta>
 		</item>
 		<item type="traktor.hf.ErosionLayer" version="1">
 			<id>1</id>
@@ -54,12 +518,12 @@
 			<inertia>0.1</inertia>
 			<gravity>30</gravity>
 		</item>
-		<item type="traktor.hf.SplatLayer">
+		<item type="traktor.hf.SplatLayer" version="1">
 			<id>3</id>
 			<name>Materials</name>
 			<rules>
 				<item>
-					<channel>2</channel>
+					<material>2</material>
 					<minHeight>350</minHeight>
 					<maxHeight>10000</maxHeight>
 					<heightBlend>200</heightBlend>
@@ -68,13 +532,22 @@
 					<slopeBlend>1</slopeBlend>
 				</item>
 				<item>
-					<channel>3</channel>
+					<material>3</material>
 					<minHeight>100</minHeight>
 					<maxHeight>10000</maxHeight>
 					<heightBlend>100</heightBlend>
 					<minSlope>0</minSlope>
 					<maxSlope>90</maxSlope>
 					<slopeBlend>5</slopeBlend>
+				</item>
+				<item>
+					<material>4</material>
+					<minHeight>-10000</minHeight>
+					<maxHeight>10000</maxHeight>
+					<heightBlend>10</heightBlend>
+					<minSlope>0</minSlope>
+					<maxSlope>10</maxSlope>
+					<slopeBlend>10</slopeBlend>
 				</item>
 			</rules>
 		</item>

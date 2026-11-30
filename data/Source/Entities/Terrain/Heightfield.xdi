@@ -2,7 +2,7 @@
 <object type="traktor.hf.HeightfieldAsset" version="13">
 	<worldExtent>6656, 2048, 6656, 0</worldExtent>
 	<tileCount>13</tileCount>
-	<nextLayerId>11</nextLayerId>
+	<nextLayerId>12</nextLayerId>
 	<layers>
 		<item type="traktor.hf.NoiseLayer">
 			<id>7</id>
@@ -542,6 +542,21 @@
 				</item>
 				<item>
 					<material>4</material>
+					<minHeight>-10000</minHeight>
+					<maxHeight>10000</maxHeight>
+					<heightBlend>10</heightBlend>
+					<minSlope>0</minSlope>
+					<maxSlope>10</maxSlope>
+					<slopeBlend>10</slopeBlend>
+				</item>
+			</rules>
+		</item>
+		<item type="traktor.hf.AttributeLayer">
+			<id>11</id>
+			<name>Attributes</name>
+			<rules>
+				<item>
+					<attribute>1</attribute>
 					<minHeight>-10000</minHeight>
 					<maxHeight>10000</maxHeight>
 					<heightBlend>10</heightBlend>

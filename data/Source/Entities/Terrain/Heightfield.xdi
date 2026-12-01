@@ -509,7 +509,7 @@
 			<id>1</id>
 			<name>Erosion</name>
 			<iterations>2000</iterations>
-			<resolution>0.25</resolution>
+			<resolution>0.1</resolution>
 			<capacity>6</capacity>
 			<minSlope>0.05</minSlope>
 			<evaporation>0.001</evaporation>
@@ -549,6 +549,15 @@
 					<maxSlope>10</maxSlope>
 					<slopeBlend>10</slopeBlend>
 				</item>
+				<item>
+					<material>1</material>
+					<minHeight>10</minHeight>
+					<maxHeight>200</maxHeight>
+					<heightBlend>10</heightBlend>
+					<minSlope>25</minSlope>
+					<maxSlope>90</maxSlope>
+					<slopeBlend>5</slopeBlend>
+				</item>
 			</rules>
 		</item>
 		<item type="traktor.hf.AttributeLayer">
@@ -557,12 +566,21 @@
 			<rules>
 				<item>
 					<attribute>1</attribute>
-					<minHeight>-10000</minHeight>
+					<minHeight>-10</minHeight>
 					<maxHeight>10000</maxHeight>
 					<heightBlend>10</heightBlend>
 					<minSlope>0</minSlope>
 					<maxSlope>10</maxSlope>
-					<slopeBlend>10</slopeBlend>
+					<slopeBlend>20</slopeBlend>
+				</item>
+				<item>
+					<attribute>2</attribute>
+					<minHeight>10</minHeight>
+					<maxHeight>200</maxHeight>
+					<heightBlend>10</heightBlend>
+					<minSlope>25</minSlope>
+					<maxSlope>90</maxSlope>
+					<slopeBlend>5</slopeBlend>
 				</item>
 			</rules>
 		</item>

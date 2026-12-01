@@ -284,7 +284,7 @@ Ref< hf::Heightfield > readHeightfield(editor::IPipelineCommon* pipelineCommon, 
 	if (!heightfieldAsset)
 		return nullptr;
 
-	return hf::TileStorage(heightfieldInstance, heightfieldAsset->getTileCount()).readHeightfieldOverview(heightfieldAsset->getWorldExtent());
+	return hf::TileStorage(heightfieldInstance, heightfieldAsset).readHeightfieldOverview(heightfieldAsset->getWorldExtent());
 }
 
 float terrainHeight(const AlignedVector< float >& terrainHeights, int32_t size, int32_t x, int32_t y, float fallback)
@@ -404,19 +404,20 @@ Ref< drawing::Image > MinimapRasterizer::rasterize(editor::IPipelineCommon* pipe
 			if (isCancelled())
 				return;
 
-			Ref< model::Model > model;
+			Ref< const model::Model > immutableModel;
 			for (auto componentData : entityData->getComponents())
 			{
 				const world::IEntityReplicator* entityReplicator = m_entityReplicators[&type_of(componentData)];
 				if (entityReplicator)
 				{
-					if ((model = entityReplicator->createModel(pipelineCommon, entityData, componentData, world::IEntityReplicator::Usage::Visual, world::IEntityReplicator::Flags::Default)) != nullptr)
+					if ((immutableModel = entityReplicator->createModel(pipelineCommon, entityData, componentData, world::IEntityReplicator::Usage::Visual, world::IEntityReplicator::Flags::Default)) != nullptr)
 						break;
 				}
 			}
-			if (!model)
+			if (!immutableModel)
 				return;
 
+			Ref< model::Model > model = DeepClone(immutableModel).create< model::Model >();
 			model->apply(model::Triangulate());
 
 			T_ANONYMOUS_VAR(Acquire< Semaphore >)(lock);

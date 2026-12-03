@@ -167,34 +167,46 @@
 					<points>
 						<item>0.018852, 1.03856</item>
 						<item>0.018852, 1.019709</item>
-						<item>0.046272, 0.851757</item>
-						<item>0.046272, 0.851757</item>
-						<item>0.041131, 0.814053</item>
-						<item>0.03599, 0.77635</item>
-						<item>0.030848, 0.738646</item>
-						<item>0.045701, 0.688946</item>
-						<item>0.060554, 0.639246</item>
+						<item>0.051163, 0.923153</item>
+						<item>0.054841, 0.860326</item>
+						<item>0.057163, 0.820674</item>
+						<item>0.05961, 0.768016</item>
+						<item>0.042845, 0.732648</item>
+						<item>0.020626, 0.685775</item>
+						<item>0.073863, 0.641395</item>
 						<item>0.075407, 0.589546</item>
-						<item>0.067409, 0.547272</item>
-						<item>0.059412, 0.504999</item>
+						<item>0.077631, 0.514875</item>
+						<item>0.0316, 0.500914</item>
 						<item>0.051414, 0.462725</item>
-						<item>0.07655, 0.4513</item>
-						<item>0.101685, 0.439874</item>
-						<item>0.126821, 0.428449</item>
-						<item>0.207941, 0.449015</item>
-						<item>0.28906, 0.46958</item>
+						<item>0.064129, 0.438217</item>
+						<item>0.103605, 0.423196</item>
+						<item>0.131105, 0.420737</item>
+						<item>0.170573, 0.417208</item>
+						<item>0.218789, 0.457487</item>
+						<item>0.254734, 0.433101</item>
+						<item>0.302088, 0.400975</item>
+						<item>0.329731, 0.507616</item>
 						<item>0.37018, 0.490146</item>
-						<item>0.375893, 0.479863</item>
-						<item>0.381605, 0.46958</item>
+						<item>0.380979, 0.485482</item>
 						<item>0.387318, 0.459297</item>
 						<item>0.387318, 0.459297</item>
-						<item>0.311261, 0.316985</item>
-						<item>0.229649, 0.281063</item>
-						<item>0.17692, 0.257854</item>
-						<item>0.114928, 0.268372</item>
+						<item>0.387318, 0.459297</item>
+						<item>0.363231, 0.380393</item>
+						<item>0.311546, 0.354678</item>
+						<item>0.274206, 0.3361</item>
+						<item>0.266458, 0.295379</item>
+						<item>0.233933, 0.281063</item>
+						<item>0.209452, 0.270287</item>
+						<item>0.175195, 0.235933</item>
+						<item>0.150963, 0.231565</item>
+						<item>0.119753, 0.225938</item>
+						<item>0.094192, 0.243232</item>
 						<item>0.070266, 0.214225</item>
-						<item>0.047947, 0.187166</item>
-						<item>0.070368, 0.142137</item>
+						<item>0.05805, 0.199415</item>
+						<item>0.088302, 0.184212</item>
+						<item>0.09668, 0.162377</item>
+						<item>0.1024, 0.147471</item>
+						<item>0.091885, 0.122499</item>
 						<item>0.109683, 0.106255</item>
 						<item>0.160405, 0.059963</item>
 						<item>0.291345, 0.159383</item>
@@ -225,7 +237,7 @@
 						<item>0.018852, 1.03856</item>
 					</points>
 					<curves>
-						<item>19</item>
+						<item>23</item>
 					</curves>
 					<startHeight>-100</startHeight>
 					<endHeight>-100</endHeight>
@@ -500,24 +512,6 @@
 				</item>
 			</shapes>
 		</item>
-		<item type="traktor.hf.EditLayer" version="1">
-			<id>6</id>
-			<name>Base</name>
-			<delta>false</delta>
-		</item>
-		<item type="traktor.hf.ErosionLayer" version="1">
-			<id>1</id>
-			<name>Erosion</name>
-			<iterations>2000</iterations>
-			<resolution>0.1</resolution>
-			<capacity>6</capacity>
-			<minSlope>0.05</minSlope>
-			<evaporation>0.001</evaporation>
-			<erosion>0.25</erosion>
-			<deposition>0.01</deposition>
-			<inertia>0.1</inertia>
-			<gravity>30</gravity>
-		</item>
 		<item type="traktor.hf.SplatLayer" version="1">
 			<id>3</id>
 			<name>Materials</name>
@@ -583,6 +577,24 @@
 					<slopeBlend>5</slopeBlend>
 				</item>
 			</rules>
+		</item>
+		<item type="traktor.hf.EditLayer" version="1">
+			<id>6</id>
+			<name>Base</name>
+			<delta>false</delta>
+		</item>
+		<item type="traktor.hf.ErosionLayer" version="1">
+			<id>1</id>
+			<name>Erosion</name>
+			<iterations>2000</iterations>
+			<resolution>0.1</resolution>
+			<capacity>6</capacity>
+			<minSlope>0.05</minSlope>
+			<evaporation>0.001</evaporation>
+			<erosion>0.25</erosion>
+			<deposition>0.01</deposition>
+			<inertia>0.1</inertia>
+			<gravity>30</gravity>
 		</item>
 	</layers>
 </object>

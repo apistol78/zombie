@@ -2,7 +2,7 @@
 <object type="traktor.hf.HeightfieldAsset" version="13">
 	<worldExtent>6656, 2048, 6656, 0</worldExtent>
 	<tileCount>13</tileCount>
-	<nextLayerId>12</nextLayerId>
+	<nextLayerId>13</nextLayerId>
 	<layers>
 		<item type="traktor.hf.NoiseLayer">
 			<id>7</id>
@@ -563,7 +563,7 @@
 					<minHeight>-10</minHeight>
 					<maxHeight>10000</maxHeight>
 					<heightBlend>10</heightBlend>
-					<minSlope>0</minSlope>
+					<minSlope>5</minSlope>
 					<maxSlope>10</maxSlope>
 					<slopeBlend>20</slopeBlend>
 				</item>
@@ -583,14 +583,25 @@
 			<name>Base</name>
 			<delta>false</delta>
 		</item>
+		<item type="traktor.hf.TerraceLayer" version="1">
+			<id>12</id>
+			<name>Terrace</name>
+			<stepHeight>40</stepHeight>
+			<offset>0</offset>
+			<sharpness>0.5</sharpness>
+			<noise>100</noise>
+			<noiseScale>250</noiseScale>
+			<minHeight>100</minHeight>
+			<maxHeight>10000</maxHeight>
+		</item>
 		<item type="traktor.hf.ErosionLayer" version="1">
 			<id>1</id>
 			<name>Erosion</name>
 			<iterations>2000</iterations>
-			<resolution>0.1</resolution>
+			<resolution>0.05</resolution>
 			<capacity>6</capacity>
 			<minSlope>0.05</minSlope>
-			<evaporation>0.001</evaporation>
+			<evaporation>0.004</evaporation>
 			<erosion>0.25</erosion>
 			<deposition>0.01</deposition>
 			<inertia>0.1</inertia>

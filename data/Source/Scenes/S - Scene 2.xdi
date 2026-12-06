@@ -3,8 +3,8 @@
 	<worldRenderSettings type="traktor.world.WorldRenderSettings" version="44">
 		<viewNearZ>0.01</viewNearZ>
 		<viewFarZ>10000</viewFarZ>
-		<exposureMode>Fixed</exposureMode>
-		<exposure>0</exposure>
+		<exposureMode>Adaptive</exposureMode>
+		<exposure>0.2</exposure>
 		<shadowSettings>
 			<disabled>
 				<farZ>0</farZ>
@@ -53,8 +53,8 @@
 			<navMesh>{03ED7DDA-4F01-384B-9FF8-31DCDC775D3F}</navMesh>
 		</item>
 		<item type="traktor.world.FogComponentData" version="5">
-			<mediumColor>0.509804, 0.54902, 0.6, 0.976471</mediumColor>
-			<mediumDensity>0.0005</mediumDensity>
+			<mediumColor>0.207843, 0.231373, 0.262745, 0.976471</mediumColor>
+			<mediumDensity>0.002</mediumDensity>
 			<mediumShader>{19421CF6-B660-B94D-9802-497591548F8B}</mediumShader>
 			<distanceFogEnable>true</distanceFogEnable>
 			<fogDistance>30</fogDistance>
@@ -333,25 +333,25 @@
 							</state>
 							<transform>
 								<translation>0.398759, -0.004118, 0.299198, 0</translation>
-								<rotation>0.074389, -0.925591, 0.259383, 0.265458</rotation>
+								<rotation>0.110704, -0.88034, 0.386005, 0.25248</rotation>
 							</transform>
 							<components>
 								<item type="traktor.weather.SkyComponentData" version="9">
 									<shader>{4CF929EB-3A8B-C340-AA0A-0C5C80625BF1}</shader>
 									<texture>{00000000-0000-0000-0000-000000000000}</texture>
 									<intensity>1</intensity>
-									<saturation>0.5</saturation>
-									<skyOverHorizon>0.152941, 0.521569, 0.576471, 1</skyOverHorizon>
-									<skyUnderHorizon>0.129412, 0.270588, 0.403922, 0</skyUnderHorizon>
+									<saturation>1</saturation>
+									<skyOverHorizon>0.062745, 0.2, 0.223529, 1</skyOverHorizon>
+									<skyUnderHorizon>0.054902, 0.117647, 0.176471, 0</skyUnderHorizon>
 									<clouds>true</clouds>
 									<cloudAmbientTop>0.117647, 0.156863, 0.14902, 1</cloudAmbientTop>
-									<cloudAmbientBottom>0.231373, 0.345098, 0.372549, 1</cloudAmbientBottom>
+									<cloudAmbientBottom>0.337255, 0.384314, 0.4, 1</cloudAmbientBottom>
 									<cloudCoverage>0.64</cloudCoverage>
 								</item>
 								<item type="traktor.world.LightComponentData" version="13">
 									<lightType>Directional</lightType>
-									<color>1, 0.94902, 0.823529, 1</color>
-									<intensity>25</intensity>
+									<color>0.345098, 0.447059, 0.643137, 1</color>
+									<intensity>15</intensity>
 									<castShadow>true</castShadow>
 									<nearRange>0</nearRange>
 									<farRange>20</farRange>
@@ -435,7 +435,7 @@
 							</state>
 							<transform>
 								<translation>0, 3.319462, 21.97621, 0</translation>
-								<rotation>0, 0.990216, -0.139543, 0</rotation>
+								<rotation>-0, -0.990216, 0.139543, 0</rotation>
 							</transform>
 							<components>
 								<item type="traktor.world.CameraComponentData">
@@ -461,7 +461,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>8.945933, 33.25005, 28.901915, 0</translation>
+								<translation>16.904512, 32.48122, 12.076081, 0</translation>
 								<rotation>0, -0.912764, 0, 0.408488</rotation>
 							</transform>
 							<components/>
@@ -592,7 +592,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>11.112847, 31.551411, 22.332214, 0</translation>
+								<translation>18.911295, 29.403229, 20.097683, 0</translation>
 								<rotation>0.024207, -0.268241, -0.086557, 0.95915</rotation>
 							</transform>
 							<components>
@@ -1237,7 +1237,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-11.732744, 23.707233, 15.93699, 0</translation>
+								<translation>-27.553513, 37.549202, 15.93699, 0</translation>
 								<rotation>0, -0.830497, 0, 0.557023</rotation>
 							</transform>
 							<components/>
@@ -4702,8 +4702,8 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-0.159861, 36.847405, -0.76733, 0</translation>
-								<rotation>0, 0.847679, 0, 0.53051</rotation>
+								<translation>23.407032, 29.188252, 11.95186, 0</translation>
+								<rotation>0, 0.10142, 0, 0.994844</rotation>
 							</transform>
 							<components/>
 							<entityData>{94E712F4-B200-8247-89BC-8B65D86934F0}</entityData>
@@ -4974,8 +4974,180 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-149.284637, 26.326494, 3.911062, 0</translation>
+								<translation>-147.50441, 50.381062, 1.651889, 0</translation>
 								<rotation>0, -0.545764, 0, 0.837939</rotation>
+							</transform>
+							<components>
+								<item type="traktor.mesh.MeshComponentData" version="1">
+									<mesh>{B169B92D-5DF2-C648-9BB9-0E74C7938ACC}</mesh>
+								</item>
+								<item type="traktor.physics.RigidBodyComponentData" version="1">
+									<bodyDesc type="traktor.physics.StaticBodyDesc" version="6">
+										<shape type="traktor.physics.MeshShapeDesc" version="6,traktor.physics.ShapeDesc:6">
+											<localTransform>
+												<translation>0, 0, 0, 0</translation>
+												<rotation>0, 0, 0, 1</rotation>
+											</localTransform>
+											<collisionGroup>
+												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
+											</collisionGroup>
+											<collisionMask>
+												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
+											</collisionMask>
+											<material>0</material>
+											<mesh>{2BD2426C-D6F9-644A-8743-21D270C27B9F}</mesh>
+										</shape>
+										<friction>0.75</friction>
+										<restitution>0</restitution>
+										<kinematic>false</kinematic>
+										<walkable>true</walkable>
+									</bodyDesc>
+									<eventCollide/>
+									<transformFilter>0</transformFilter>
+								</item>
+							</components>
+						</item>
+						<item type="traktor.world.EntityData" version="3">
+							<id>{E8F5913C-B07C-4F36-BE0F-195AECB761EF}</id>
+							<name>Fence</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>false</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>-139.024475, 50.381062, -0.57215, 0</translation>
+								<rotation>0, -0.545764, 0, 0.837939</rotation>
+							</transform>
+							<components>
+								<item type="traktor.mesh.MeshComponentData" version="1">
+									<mesh>{B169B92D-5DF2-C648-9BB9-0E74C7938ACC}</mesh>
+								</item>
+								<item type="traktor.physics.RigidBodyComponentData" version="1">
+									<bodyDesc type="traktor.physics.StaticBodyDesc" version="6">
+										<shape type="traktor.physics.MeshShapeDesc" version="6,traktor.physics.ShapeDesc:6">
+											<localTransform>
+												<translation>0, 0, 0, 0</translation>
+												<rotation>0, 0, 0, 1</rotation>
+											</localTransform>
+											<collisionGroup>
+												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
+											</collisionGroup>
+											<collisionMask>
+												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
+											</collisionMask>
+											<material>0</material>
+											<mesh>{2BD2426C-D6F9-644A-8743-21D270C27B9F}</mesh>
+										</shape>
+										<friction>0.75</friction>
+										<restitution>0</restitution>
+										<kinematic>false</kinematic>
+										<walkable>true</walkable>
+									</bodyDesc>
+									<eventCollide/>
+									<transformFilter>0</transformFilter>
+								</item>
+							</components>
+						</item>
+						<item type="traktor.world.EntityData" version="3">
+							<id>{4592B663-7EFD-4C56-98F2-416C47681673}</id>
+							<name>Fence</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>false</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>-139.576813, 50.381062, -0.467186, 0</translation>
+								<rotation>0, -0.545764, 0, 0.837939</rotation>
+							</transform>
+							<components>
+								<item type="traktor.mesh.MeshComponentData" version="1">
+									<mesh>{B169B92D-5DF2-C648-9BB9-0E74C7938ACC}</mesh>
+								</item>
+								<item type="traktor.physics.RigidBodyComponentData" version="1">
+									<bodyDesc type="traktor.physics.StaticBodyDesc" version="6">
+										<shape type="traktor.physics.MeshShapeDesc" version="6,traktor.physics.ShapeDesc:6">
+											<localTransform>
+												<translation>0, 0, 0, 0</translation>
+												<rotation>0, 0, 0, 1</rotation>
+											</localTransform>
+											<collisionGroup>
+												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
+											</collisionGroup>
+											<collisionMask>
+												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
+											</collisionMask>
+											<material>0</material>
+											<mesh>{2BD2426C-D6F9-644A-8743-21D270C27B9F}</mesh>
+										</shape>
+										<friction>0.75</friction>
+										<restitution>0</restitution>
+										<kinematic>false</kinematic>
+										<walkable>true</walkable>
+									</bodyDesc>
+									<eventCollide/>
+									<transformFilter>0</transformFilter>
+								</item>
+							</components>
+						</item>
+						<item type="traktor.world.EntityData" version="3">
+							<id>{D37FC74F-36C6-4648-89CE-0A728A1D4569}</id>
+							<name>Fence</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>false</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>-138.839447, 50.381062, -0.57899, 0</translation>
+								<rotation>0, -0.545764, 0, 0.837939</rotation>
+							</transform>
+							<components>
+								<item type="traktor.mesh.MeshComponentData" version="1">
+									<mesh>{B169B92D-5DF2-C648-9BB9-0E74C7938ACC}</mesh>
+								</item>
+								<item type="traktor.physics.RigidBodyComponentData" version="1">
+									<bodyDesc type="traktor.physics.StaticBodyDesc" version="6">
+										<shape type="traktor.physics.MeshShapeDesc" version="6,traktor.physics.ShapeDesc:6">
+											<localTransform>
+												<translation>0, 0, 0, 0</translation>
+												<rotation>0, 0, 0, 1</rotation>
+											</localTransform>
+											<collisionGroup>
+												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
+											</collisionGroup>
+											<collisionMask>
+												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
+											</collisionMask>
+											<material>0</material>
+											<mesh>{2BD2426C-D6F9-644A-8743-21D270C27B9F}</mesh>
+										</shape>
+										<friction>0.75</friction>
+										<restitution>0</restitution>
+										<kinematic>false</kinematic>
+										<walkable>true</walkable>
+									</bodyDesc>
+									<eventCollide/>
+									<transformFilter>0</transformFilter>
+								</item>
+							</components>
+						</item>
+						<item type="traktor.world.EntityData" version="3">
+							<id>{1DA4553B-DFA7-4E71-8807-4945B23EC2CD}</id>
+							<name>Fence</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>false</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>-147.166138, 50.381062, -0.012601, 0</translation>
+								<rotation>0, -0.634453, 0, 0.772962</rotation>
 							</transform>
 							<components>
 								<item type="traktor.mesh.MeshComponentData" version="1">
@@ -5017,8 +5189,8 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-143.770142, 26.326494, 18.073967, 0</translation>
-								<rotation>0, -0.545764, 0, 0.837939</rotation>
+								<translation>-141.352295, 49.918774, -1.018568, 0</translation>
+								<rotation>0, -0.679661, 0, 0.733526</rotation>
 							</transform>
 							<components>
 								<item type="traktor.mesh.MeshComponentData" version="1">
@@ -5915,7 +6087,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-33.546257, 26.525549, 4.437354, 0</translation>
+								<translation>-38.360962, 38.860195, -5.54773, 0</translation>
 								<rotation>0, -0.416871, 0, 0.908966</rotation>
 							</transform>
 							<components/>
@@ -6103,7 +6275,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-14.279715, 48.629562, -33.844193, 0</translation>
+								<translation>-14.174093, 48.752934, -27.698229, 0</translation>
 								<rotation>0, -0.914607, 0, 0.404343</rotation>
 							</transform>
 							<components/>
@@ -6119,8 +6291,8 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-160.75351, 66.381897, 11.771148, 0</translation>
-								<rotation>0, 0.911044, 0, 0.412309</rotation>
+								<translation>-155.58638, 51.163998, -3.236969, 0</translation>
+								<rotation>0, 0.055781, 0, 0.998443</rotation>
 							</transform>
 							<components/>
 							<entityData>{FCD81157-780C-4A7F-BBC4-A7B9DFA406A9}</entityData>
@@ -6382,7 +6554,7 @@
 							</state>
 							<transform>
 								<translation>-9.987835, 39.529091, -8.794965, 0</translation>
-								<rotation>-0.032737, 0.546736, 0.099273, -0.830754</rotation>
+								<rotation>0.032737, -0.546736, -0.099273, 0.830754</rotation>
 							</transform>
 							<components/>
 							<entityData>{7E2A9C11-4B3D-4A6E-9C2F-1A2B3C4D5E06}</entityData>
@@ -6446,7 +6618,7 @@
 							</state>
 							<transform>
 								<translation>-6.501751, 40.256516, -10.081442, 0</translation>
-								<rotation>-0.078456, 0.492078, 0.085728, -0.86276</rotation>
+								<rotation>0.078456, -0.492078, -0.085728, 0.86276</rotation>
 							</transform>
 							<components/>
 							<entityData>{7E2A9C11-4B3D-4A6E-9C2F-1A2B3C4D5E06}</entityData>
@@ -7605,7 +7777,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>8.084725, 32.803669, 7.892281, 0</translation>
+								<translation>22.627365, 39.859489, 12.970656, 0</translation>
 								<rotation>0, 0.533471, 0, 0.845819</rotation>
 							</transform>
 							<components/>
@@ -7907,8 +8079,8 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-33.252026, 23.164646, 13.976732, 0</translation>
-								<rotation>-0.026817, -0.097584, -0.024625, 0.994561</rotation>
+								<translation>-42.472591, 37.937195, 24.174435, 0</translation>
+								<rotation>0.00456, 0.291643, 0.010164, -0.956462</rotation>
 							</transform>
 							<components/>
 							<entityData>{C58F4F5C-19C5-495C-B02B-76522AD1CAD4}</entityData>
@@ -7923,8 +8095,8 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-35.108013, 36.720905, 9.961184, 0</translation>
-								<rotation>0.001733, -0.291661, -0.000815, 0.95652</rotation>
+								<translation>-44.267796, 38.218079, 13.552896, 0</translation>
+								<rotation>0.005623, 0.495405, 0.009593, -0.868591</rotation>
 							</transform>
 							<components/>
 							<entityData>{C58F4F5C-19C5-495C-B02B-76522AD1CAD4}</entityData>
@@ -7939,8 +8111,8 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-31.640867, 36.803375, 12.638372, 0</translation>
-								<rotation>-0.000411, -0.495434, -0.00189, 0.868643</rotation>
+								<translation>-38.304558, 37.691818, 18.105925, 0</translation>
+								<rotation>0.00438, 0.38842, -0.009862, 0.921419</rotation>
 							</transform>
 							<components/>
 							<entityData>{C58F4F5C-19C5-495C-B02B-76522AD1CAD4}</entityData>
@@ -8131,8 +8303,8 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>20.312099, 21.4673, 2.2655, 0</translation>
-								<rotation>0, -0.358937, 0, 0.933362</rotation>
+								<translation>20.128052, 49.985107, 7.722634, 0</translation>
+								<rotation>0, -0.1331, 0, 0.991103</rotation>
 							</transform>
 							<components/>
 							<entityData>{98F451B8-4B2F-482E-AF2E-CFCBE3A595F8}</entityData>
@@ -8164,7 +8336,7 @@
 							</state>
 							<transform>
 								<translation>-20.105787, 37.126926, 14.450406, 0</translation>
-								<rotation>-0.003267, 0.11008, 0.006146, -0.993898</rotation>
+								<rotation>0.003267, -0.11008, -0.006146, 0.993898</rotation>
 							</transform>
 							<components/>
 							<entityData>{C58F4F5C-19C5-495C-B02B-76522AD1CAD4}</entityData>
@@ -8195,8 +8367,8 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-32.151955, 36.25671, 19.975319, 0</translation>
-								<rotation>0.003216, -0.110081, -0.003532, 0.993911</rotation>
+								<translation>-36.175983, 37.777691, 22.692921, 0</translation>
+								<rotation>0.004026, 0.475145, -0.009254, 0.87985</rotation>
 							</transform>
 							<components/>
 							<entityData>{C58F4F5C-19C5-495C-B02B-76522AD1CAD4}</entityData>
@@ -8259,8 +8431,8 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>34.046299, 20.5002, 1.5359, 0</translation>
-								<rotation>0, -0.072587, 0, 0.997362</rotation>
+								<translation>30.564859, 49.985107, 7.838339, 0</translation>
+								<rotation>0, -0.134158, 0, 0.99096</rotation>
 							</transform>
 							<components/>
 							<entityData>{98F451B8-4B2F-482E-AF2E-CFCBE3A595F8}</entityData>
@@ -8324,7 +8496,7 @@
 							</state>
 							<transform>
 								<translation>-41.148994, 35.983685, 37.578918, 0</translation>
-								<rotation>0.01127, 0.300373, -0.016788, 0.953607</rotation>
+								<rotation>0.01127, 0.300373, -0.016788, 0.953608</rotation>
 							</transform>
 							<components/>
 							<entityData>{C58F4F5C-19C5-495C-B02B-76522AD1CAD4}</entityData>
@@ -8355,8 +8527,8 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-20.912703, 37.532505, 3.74489, 0</translation>
-								<rotation>0.003656, 0.431131, 0.001274, 0.902281</rotation>
+								<translation>-15.957975, 35.307282, 11.665018, 0</translation>
+								<rotation>0.003348, 0.431103, -0.011548, 0.902223</rotation>
 							</transform>
 							<components/>
 							<entityData>{C58F4F5C-19C5-495C-B02B-76522AD1CAD4}</entityData>
@@ -8556,8 +8728,8 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>64.506737, 14.303133, 3.13176, 0</translation>
-								<rotation>-0.105681, 0.466393, 0.056237, 0.87644</rotation>
+								<translation>82.754066, 40.441864, 32.29044, 0</translation>
+								<rotation>-0.119339, 0.078382, 0.009451, 0.98971</rotation>
 							</transform>
 							<components/>
 							<entityData>{34DB2CE8-4D43-0941-8C22-BC801C0BC12C}</entityData>
@@ -8645,7 +8817,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-19.5, 36.991238, 22.5, 0</translation>
+								<translation>-19.5, 79.531418, 22.5, 0</translation>
 								<rotation>0, -0.756118, 0, 0.654435</rotation>
 							</transform>
 							<components>
@@ -8683,7 +8855,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-4, 33.98764, 33, 0</translation>
+								<translation>-4, 76.527817, 33, 0</translation>
 								<rotation>0, 0.80439, 0, 0.594102</rotation>
 							</transform>
 							<components>
@@ -8721,7 +8893,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>0, 34.031788, 36, 0</translation>
+								<translation>0, 76.57196, 36, 0</translation>
 								<rotation>0, 0, 0, 1</rotation>
 							</transform>
 							<components>
@@ -8755,7 +8927,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-9.511063, 33.99926, 47.237057, 0</translation>
+								<translation>-9.511063, 76.539436, 47.237057, 0</translation>
 								<rotation>0, 1, 0, 0.000796</rotation>
 							</transform>
 							<components>
@@ -8789,7 +8961,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-60, 42.049755, 13, 0</translation>
+								<translation>-60, 84.589935, 13, 0</translation>
 								<rotation>0, 0.389418, 0, 0.921061</rotation>
 							</transform>
 							<components>
@@ -8829,7 +9001,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-9.867889, 36.195496, 12.736729, 0</translation>
+								<translation>-9.867889, 78.735672, 12.736729, 0</translation>
 								<rotation>0, -0.397636, 0, 0.917543</rotation>
 							</transform>
 							<components>
@@ -8865,7 +9037,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>6.669136, 36.774452, 0.089157, 0</translation>
+								<translation>6.669136, 79.314629, 0.089157, 0</translation>
 								<rotation>0, -0.863969, 0, 0.503545</rotation>
 							</transform>
 							<components>
@@ -8903,7 +9075,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-6, 36.165497, 22, 0</translation>
+								<translation>-6, 78.705673, 22, 0</translation>
 								<rotation>0, 0.479426, 0, 0.877582</rotation>
 							</transform>
 							<components>
@@ -8937,7 +9109,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>1.377197, 36.169136, 15.629938, 0</translation>
+								<translation>1.377197, 78.709312, 15.629938, 0</translation>
 								<rotation>0, 0.841471, 0, 0.540302</rotation>
 							</transform>
 							<components>
@@ -8971,7 +9143,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-22.264423, 33.344498, 50.598434, 0</translation>
+								<translation>-22.264423, 75.884674, 50.598434, 0</translation>
 								<rotation>0, 0.717356, 0, 0.696707</rotation>
 							</transform>
 							<components>
@@ -9007,7 +9179,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-57.834015, 40.874126, 16.4531, 0</translation>
+								<translation>-57.834015, 83.414307, 16.4531, 0</translation>
 								<rotation>0, 0.932039, 0, 0.362358</rotation>
 							</transform>
 							<components>
@@ -9043,7 +9215,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-78.454903, 49.060898, 63.585205, 0</translation>
+								<translation>-78.454903, 91.601074, 63.585205, 0</translation>
 								<rotation>0, 0.932039, 0, 0.362358</rotation>
 							</transform>
 							<components>
@@ -9079,7 +9251,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-103.630791, 45.405434, 100.955063, 0</translation>
+								<translation>-103.630791, 87.94561, 100.955063, 0</translation>
 								<rotation>0, 0.932039, 0, 0.362358</rotation>
 							</transform>
 							<components>
@@ -9115,7 +9287,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-24.616055, 41.152931, -3.28604, 0</translation>
+								<translation>-24.616055, 83.693108, -3.28604, 0</translation>
 								<rotation>0, 0.350496, 0, 0.936564</rotation>
 							</transform>
 							<components>
@@ -9153,7 +9325,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-28.599909, 38.058517, 14.439195, 0</translation>
+								<translation>-28.599909, 80.598694, 14.439195, 0</translation>
 								<rotation>0, 0.350496, 0, 0.936564</rotation>
 							</transform>
 							<components>
@@ -9191,7 +9363,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-17.364813, 36.72921, 21.901653, 0</translation>
+								<translation>-17.364813, 79.269386, 21.901653, 0</translation>
 								<rotation>0, 0.350496, 0, 0.936564</rotation>
 							</transform>
 							<components>
@@ -9229,7 +9401,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>14, 31.784679, 24, 0</translation>
+								<translation>14, 74.32486, 24, 0</translation>
 								<rotation>0, -0.707107, 0, 0.707107</rotation>
 							</transform>
 							<components>
@@ -9267,7 +9439,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-2.825901, 34.396961, 31.382568, 0</translation>
+								<translation>-2.825901, 76.937134, 31.382568, 0</translation>
 								<rotation>0, -0.707107, 0, 0.707107</rotation>
 							</transform>
 							<components>
@@ -9305,7 +9477,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-12.579797, 36.399887, 37.928532, 0</translation>
+								<translation>-12.579797, 78.940064, 37.928532, 0</translation>
 								<rotation>0, -0.707107, 0, 0.707107</rotation>
 							</transform>
 							<components>
@@ -9343,7 +9515,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-18.975912, 36.399887, 43.719101, 0</translation>
+								<translation>-18.975912, 78.940064, 43.719101, 0</translation>
 								<rotation>0, -0.707107, 0, 0.707107</rotation>
 							</transform>
 							<components>
@@ -9381,7 +9553,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-18.185871, 34.409946, 44.698929, 0</translation>
+								<translation>-18.185871, 76.950119, 44.698929, 0</translation>
 								<rotation>0, -0.707107, 0, 0.707107</rotation>
 							</transform>
 							<components>
@@ -9419,7 +9591,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-30.423544, 36.399887, 65.615334, 0</translation>
+								<translation>-30.423544, 78.940064, 65.615334, 0</translation>
 								<rotation>0, -0.707107, 0, 0.707107</rotation>
 							</transform>
 							<components>
@@ -9457,7 +9629,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-44.637344, 37.238075, 77.907402, 0</translation>
+								<translation>-44.637344, 78.667831, 77.907402, 0</translation>
 								<rotation>0, -0.707107, 0, 0.707107</rotation>
 							</transform>
 							<components>
@@ -9495,7 +9667,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>21.920494, 23.907827, 90.329506, 0</translation>
+								<translation>21.920494, 66.448006, 90.329506, 0</translation>
 								<rotation>0, -0.707107, 0, 0.707107</rotation>
 							</transform>
 							<components>
@@ -9531,7 +9703,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>27.296732, 30.868317, 10.28582, 0</translation>
+								<translation>27.296732, 73.408493, 10.28582, 0</translation>
 								<rotation>0, -0.707107, 0, 0.707107</rotation>
 							</transform>
 							<components>
@@ -9569,7 +9741,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-141.544785, 61.067616, 15.00823, 0</translation>
+								<translation>-141.544785, 103.607788, 15.00823, 0</translation>
 								<rotation>0, -0.707107, 0, 0.707107</rotation>
 							</transform>
 							<components>
@@ -9607,7 +9779,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-102.336327, 43.543282, 102.238571, 0</translation>
+								<translation>-102.336327, 86.906433, 102.238571, 0</translation>
 								<rotation>0, -0.707107, 0, 0.707107</rotation>
 							</transform>
 							<components>
@@ -9645,7 +9817,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>11.58243, 14.952511, 123.88649, 0</translation>
+								<translation>11.58243, 57.492687, 123.88649, 0</translation>
 								<rotation>0, -0.707107, 0, 0.707107</rotation>
 							</transform>
 							<components>
@@ -9683,7 +9855,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>75.644432, 6.038726, 151.304169, 0</translation>
+								<translation>75.644432, 48.578903, 151.304169, 0</translation>
 								<rotation>0, -0.707107, 0, 0.707107</rotation>
 							</transform>
 							<components>
@@ -9721,7 +9893,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>117.026024, 32.267052, 167.952148, 0</translation>
+								<translation>117.026024, 74.807228, 167.952148, 0</translation>
 								<rotation>0, -0.707107, 0, 0.707107</rotation>
 							</transform>
 							<components>
@@ -9759,7 +9931,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>168.101807, 5.866393, 136.310196, 0</translation>
+								<translation>168.101807, 48.40657, 136.310196, 0</translation>
 								<rotation>0, -0.707107, 0, 0.707107</rotation>
 							</transform>
 							<components>
@@ -9797,7 +9969,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>185.066788, 5.949094, 132.909027, 0</translation>
+								<translation>185.066788, 48.489273, 132.909027, 0</translation>
 								<rotation>0, -0.707107, 0, 0.707107</rotation>
 							</transform>
 							<components>
@@ -9835,7 +10007,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>180.123001, 12.703232, 115.350128, 0</translation>
+								<translation>180.123001, 55.243408, 115.350128, 0</translation>
 								<rotation>0, -0.707107, 0, 0.707107</rotation>
 							</transform>
 							<components>
@@ -10031,8 +10203,8 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>4.315493, 36.12981, 2.195516, 0</translation>
-								<rotation>0, -0.85011, 0, 0.526605</rotation>
+								<translation>0.475294, 32.556976, 10.407789, 0</translation>
+								<rotation>0, 0.914311, 0, 0.405012</rotation>
 							</transform>
 							<components>
 								<item type="zombie.ItemContainerComponentData">

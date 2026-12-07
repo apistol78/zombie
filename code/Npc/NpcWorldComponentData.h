@@ -47,6 +47,7 @@ namespace zombie
 using namespace traktor;
 
 class NpcWorldComponent;
+class RoadNetwork;
 
 /*! NPC world component data.
  * \ingroup Zombie
@@ -63,8 +64,12 @@ public:
 	/*! Game play settings the characters are tuned by. */
 	const resource::Id< PropertyGroup >& getSettings() const { return m_settings; }
 
+	/*! Roads characters may travel along, null if none. */
+	const resource::Id< RoadNetwork >& getRoads() const { return m_roads; }
+
 private:
 	resource::Id< PropertyGroup > m_settings;
+	resource::Id< RoadNetwork > m_roads;
 };
 
 }

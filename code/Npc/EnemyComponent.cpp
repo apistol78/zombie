@@ -31,7 +31,7 @@ const Color4f c_debugHeard(0.30f, 0.82f, 0.36f, 1.0f);
 T_IMPLEMENT_RTTI_CLASS(L"zombie.EnemyComponent", EnemyComponent, NpcComponent)
 
 EnemyComponent::EnemyComponent(const Guid& route)
-:	NpcComponent(route)
+:	NpcComponent(route, false)
 {
 	m_defaultClass = L"braindead";
 	m_rising = true;

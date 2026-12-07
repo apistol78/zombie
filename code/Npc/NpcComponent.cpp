@@ -25,6 +25,7 @@
 #include "Core/Settings/PropertyInteger.h"
 #include "Core/Settings/PropertyString.h"
 #include "Npc/NpcWorldComponent.h"
+#include "Npc/RoadNetwork.h"
 #include "Npc/RouteComponent.h"
 #include "Physics/Body.h"
 #include "Physics/PhysicsManager.h"
@@ -63,6 +64,9 @@ const float c_propHeight = 1.8f;
 
 // Further from the player than this a head is left alone (m).
 const float c_lookRange = 25.0f;
+
+// Most points a road step moves on in one update.
+const int32_t c_roadSteps = 64;
 
 const Vector4 c_sightEye(0.0f, 1.6f, 0.0f, 0.0f);
 const Vector4 c_sightChest(0.0f, 1.2f, 0.0f, 0.0f);
@@ -196,9 +200,10 @@ float legDistanceXZ(const Vector4& p, const Vector4& a, const Vector4& b)
 
 T_IMPLEMENT_RTTI_CLASS(L"zombie.NpcComponent", NpcComponent, world::IEntityComponent)
 
-NpcComponent::NpcComponent(const Guid& route)
+NpcComponent::NpcComponent(const Guid& route, bool travel)
 	: m_random((uint32_t)((uintptr_t)this >> 4))
 	, m_routeId(route)
+	, m_travel(travel)
 {
 }
 
@@ -361,6 +366,23 @@ void NpcComponent::restore(float health, float hostility, const std::wstring& mo
 		setMood(mood);
 }
 
+void NpcComponent::travel(int32_t road, int32_t at, int32_t dir)
+{
+	m_travel = true;
+	m_road = road;
+	m_roadAt = at;
+	m_roadDir = dir;
+	m_routeWait = 0.0f;
+}
+
+bool NpcComponent::getRoad(int32_t& outRoad, int32_t& outAt, int32_t& outDir) const
+{
+	outRoad = m_road;
+	outAt = m_roadAt;
+	outDir = m_roadDir;
+	return m_road >= 0;
+}
+
 void NpcComponent::drawDebug(runtime::DebugLayer* debug, const Vector4& position) const
 {
 	if (m_debugColor.getAlpha() <= 0.0f)
@@ -480,6 +502,8 @@ bool NpcComponent::readStats()
 	m_gaitSmooth = settingNumber(npc, L"gaitSmooth", 0.0f);
 	m_gaitSmoothStop = settingNumber(npc, L"gaitSmoothStop", 0.0f);
 	m_arrive = settingNumber(npc, L"arrive", 1.0f);
+	m_roadAhead = settingNumber(npc, L"roadAhead", 16.0f);
+	m_roadPause = settingNumber(npc, L"roadPause", 0.0f);
 	m_hostileAt = settingNumber(npc, L"hostileAt", 0.5f);
 	m_hostilityOnHurt = settingNumber(npc, L"hostilityOnHurt", 0.0f);
 	m_hostilityHold = settingNumber(npc, L"hostilityHold", 0.0f);
@@ -1334,6 +1358,16 @@ void NpcComponent::routeNext(int32_t& index, int32_t& dir) const
 
 void NpcComponent::routeRejoin(const Vector4& position)
 {
+	// Back on the nearest road, carrying on the way it was going.
+	if (m_road >= 0)
+	{
+		const auto& points = m_npcWorld->getRoads()->getRoads()[m_road].points;
+		const int32_t last = (int32_t)points.size() - 1;
+		const Vector4 along = points[clamp(m_roadAt + m_roadDir, 0, last)] - points[clamp(m_roadAt - m_roadDir, 0, last)];
+		roadJoin(position, along.x(), along.z());
+		return;
+	}
+
 	if (!m_route)
 		return;
 
@@ -1482,6 +1516,75 @@ bool NpcComponent::enclosurePoint(const Vector4& position, Vector4& outPoint)
 		return true;
 	}
 	return false;
+}
+
+bool NpcComponent::roadJoin(const Vector4& position, float dirX, float dirZ)
+{
+	const RoadNetwork* roads = m_npcWorld->getRoads();
+	int32_t road, point;
+	if (!roads || !roads->findNearest(position, road, point))
+		return false;
+
+	const auto& points = roads->getRoads()[road].points;
+	const int32_t last = (int32_t)points.size() - 1;
+	const Vector4 along = points[std::min(point + 1, last)] - points[std::max(point - 1, 0)];
+	m_road = road;
+	m_roadDir = (along.x() * dirX + along.z() * dirZ >= 0.0f) ? 1 : -1;
+	m_roadAt = point;
+	m_routeWait = 0.0f;
+	return true;
+}
+
+Vector4 NpcComponent::roadStep(const Vector4& position, float deltaTime, bool& outWaiting)
+{
+	const RoadNetwork* roads = m_npcWorld->getRoads();
+	if (m_routeWait > 0.0f)
+	{
+		m_routeWait -= deltaTime;
+		outWaiting = true;
+		return roads->getRoads()[m_road].points[m_roadAt];
+	}
+
+	// The point walked to is kept a stretch ahead; on to another road at a junction, back again at the end of a dead end.
+	outWaiting = false;
+	for (int32_t i = 0; i < c_roadSteps; ++i)
+	{
+		const RoadNetwork::Road& road = roads->getRoads()[m_road];
+		const Vector4& p = road.points[m_roadAt];
+		const float dx = p.x() - position.x();
+		const float dz = p.z() - position.z();
+		const float d2 = dx * dx + dz * dz;
+		if (d2 > m_roadAhead * m_roadAhead)
+			break;
+
+		const int32_t next = m_roadAt + m_roadDir;
+		if (next >= 0 && next < (int32_t)road.points.size())
+		{
+			m_roadAt = next;
+			continue;
+		}
+
+		int32_t nextRoad, nextDir;
+		roads->pickRoad((m_roadDir > 0) ? road.to : road.from, m_road, m_random, nextRoad, nextDir);
+		if (nextRoad == m_road)
+		{
+			if (d2 > m_arrive * m_arrive)
+				break;
+
+			// Drawn per character, so two at the same end fall out of step.
+			m_roadDir = nextDir;
+			m_routeWait = m_roadPause * (0.6f + m_random.nextFloat() * 0.8f);
+			dropPath();
+			m_repathTimer = 0.0f;
+			outWaiting = m_routeWait > 0.0f;
+			return p;
+		}
+
+		m_road = nextRoad;
+		m_roadDir = nextDir;
+		m_roadAt = (nextDir > 0) ? 0 : (int32_t)roads->getRoads()[nextRoad].points.size() - 1;
+	}
+	return roads->getRoads()[m_road].points[m_roadAt];
 }
 
 void NpcComponent::strike(world::Entity* target, float deltaTime)

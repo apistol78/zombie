@@ -9,6 +9,7 @@
 #include "Npc/NpcComponentData.h"
 
 #include "Core/Serialization/ISerializer.h"
+#include "Core/Serialization/Member.h"
 #include "Core/Serialization/MemberEnum.h"
 #include "Core/Serialization/MemberRef.h"
 #include "Npc/EnemyComponent.h"
@@ -18,13 +19,13 @@
 namespace zombie
 {
 
-T_IMPLEMENT_RTTI_EDIT_CLASS(L"zombie.NpcComponentData", 0, NpcComponentData, world::IEntityComponentData)
+T_IMPLEMENT_RTTI_EDIT_CLASS(L"zombie.NpcComponentData", 1, NpcComponentData, world::IEntityComponentData)
 
 Ref< NpcComponent > NpcComponentData::createComponent() const
 {
 	const Guid route = m_route ? m_route->getEntityId() : Guid();
 	if (m_brain == Brain::Human)
-		return new HumanComponent(route);
+		return new HumanComponent(route, m_travel);
 	else
 		return new EnemyComponent(route);
 }
@@ -48,6 +49,9 @@ void NpcComponentData::serialize(ISerializer& s)
 
 	s >> MemberEnum< Brain >(L"brain", m_brain, c_Brain_Keys);
 	s >> MemberRef< const world::PropertyEntityReference >(L"route", m_route);
+
+	if (s.getVersion< NpcComponentData >() >= 1)
+		s >> Member< bool >(L"travel", m_travel);
 }
 
 }

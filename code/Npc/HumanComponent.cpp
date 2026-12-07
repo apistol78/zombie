@@ -56,8 +56,8 @@ float wrapAngle(float angle)
 
 T_IMPLEMENT_RTTI_CLASS(L"zombie.HumanComponent", HumanComponent, NpcComponent)
 
-HumanComponent::HumanComponent(const Guid& route)
-:	NpcComponent(route)
+HumanComponent::HumanComponent(const Guid& route, bool travel)
+:	NpcComponent(route, travel)
 {
 	m_defaultClass = L"wanderer";
 	m_usesWork = true;
@@ -451,6 +451,20 @@ bool HumanComponent::routine(const Vector4& position, float pdist, float deltaTi
 		m_attend = std::max(0.0f, m_attend - deltaTime);
 		dropPath();
 		return false;
+	}
+
+	// A traveller walks the roads whatever its class, setting off the way it was placed facing.
+	if (m_travel && (m_road >= 0 || roadJoin(position, m_aheadX, m_aheadZ)))
+	{
+		bool waiting;
+		const Vector4 point = roadStep(position, deltaTime, waiting);
+		if (waiting)
+		{
+			dropPath();
+			return false;
+		}
+		outGoal = point;
+		return true;
 	}
 
 	if (m_class == L"wanderer")

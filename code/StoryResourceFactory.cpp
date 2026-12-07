@@ -12,6 +12,7 @@
 #include "Database/Instance.h"
 #include "DialogData.h"
 #include "ItemData.h"
+#include "Npc/RoadNetwork.h"
 #include "PlaceData.h"
 #include "QuestData.h"
 #include "StoryData.h"
@@ -28,7 +29,9 @@ bool StoryResourceFactory::initialize(const ObjectStore& objectStore)
 
 const TypeInfoSet StoryResourceFactory::getResourceTypes() const
 {
-	return makeTypeInfoSet< ActorData, DialogData, ItemData, PlaceData, QuestData, StoryData >();
+	TypeInfoSet typeSet = makeTypeInfoSet< ActorData, DialogData, ItemData, PlaceData, QuestData, StoryData >();
+	typeSet.insert< RoadNetwork >();
+	return typeSet;
 }
 
 const TypeInfoSet StoryResourceFactory::getProductTypes(const TypeInfo& resourceType) const

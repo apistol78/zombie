@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<object type="traktor.render.ShaderGraph" version="traktor.render.Graph:1">
+	<nodes>
+		<item type="traktor.render.OutputPort" version="traktor.render.Node:1">
+			<id>{3753559A-6C13-364B-A9B3-63705E41ED21}</id>
+			<comment/>
+			<position>
+				<first>-643</first>
+				<second>-1142</second>
+			</position>
+			<name>SurfaceAttributes</name>
+		</item>
+		<item type="traktor.render.External" version="3,traktor.render.Node:1">
+			<id>{B6A41528-D365-7D43-B628-71478D9A640A}</id>
+			<comment><![CDATA[Rock]]></comment>
+			<position>
+				<first>-1019</first>
+				<second>-1116</second>
+			</position>
+			<fragmentGuid>{0524A94E-4377-42AC-8A13-26FFE3491CC3}</fragmentGuid>
+			<inputPins>
+				<item>
+					<id>{E2F4426E-5781-EF4E-9212-3E8309C25B99}</id>
+					<name>Albedo</name>
+					<optional>true</optional>
+				</item>
+				<item>
+					<id>{20E480BD-00AB-094E-BDF6-86C1CDA457A6}</id>
+					<name>Alpha</name>
+					<optional>true</optional>
+				</item>
+				<item>
+					<id>{055A1582-E4C3-A546-ABE5-0D57FF8C4171}</id>
+					<name>Decal response</name>
+					<optional>true</optional>
+				</item>
+				<item>
+					<id>{62552017-B0F1-664F-A649-5CF4A59ED596}</id>
+					<name>Emissive</name>
+					<optional>true</optional>
+				</item>
+				<item>
+					<id>{A0B97A05-E67E-D244-B748-39BBDC7E7EE3}</id>
+					<name>Height</name>
+					<optional>true</optional>
+				</item>
+				<item>
+					<id>{F48858E3-994A-9746-A69E-A15B47B604A9}</id>
+					<name>Inherit</name>
+					<optional>true</optional>
+				</item>
+				<item>
+					<id>{BD5CD8C7-6504-2944-9555-58BDFDFA4484}</id>
+					<name>Metalness</name>
+					<optional>true</optional>
+				</item>
+				<item>
+					<id>{6FDA5FE0-847E-7943-B61C-37085F469250}</id>
+					<name>Normal</name>
+					<optional>true</optional>
+				</item>
+				<item>
+					<id>{713B84AF-9AEE-B448-946B-17749DA6F443}</id>
+					<name>Opaque</name>
+					<optional>true</optional>
+				</item>
+				<item>
+					<id>{82DA73F3-FE03-9B49-804C-C3E7E9F47A8F}</id>
+					<name>Roughness</name>
+					<optional>true</optional>
+				</item>
+				<item>
+					<id>{58573040-C67B-9544-95C5-F810E809E583}</id>
+					<name>Specular</name>
+					<optional>true</optional>
+				</item>
+				<item>
+					<id>{729A56D8-D0A5-7F4F-AA8B-467971804AAC}</id>
+					<name>VertexAttributes</name>
+					<optional>true</optional>
+				</item>
+				<item>
+					<id>{0A2A2092-052C-A442-8B14-01A107C7C6A4}</id>
+					<name>World position offset</name>
+					<optional>true</optional>
+				</item>
+			</inputPins>
+			<outputPins>
+				<item>
+					<id>{E6B9C44F-655E-9B44-AD5A-EDCD2C48A13A}</id>
+					<name>SurfaceAttributes</name>
+				</item>
+			</outputPins>
+		</item>
+		<item type="traktor.render.Scalar" version="traktor.render.Node:1">
+			<id>{4AEDFFCB-6208-7C4A-B676-3E7702DF9F20}</id>
+			<comment/>
+			<position>
+				<first>-1271</first>
+				<second>-795</second>
+			</position>
+			<value>0</value>
+		</item>
+		<item type="traktor.render.InputPort" version="3,traktor.render.Node:1">
+			<id>{FAF0B643-9BE7-9D41-85F6-73633560D6E0}</id>
+			<comment/>
+			<position>
+				<first>-1367</first>
+				<second>-747</second>
+			</position>
+			<name>VertexAttributes</name>
+			<optional>false</optional>
+		</item>
+		<item type="traktor.render.Texture" version="1,traktor.render.Node:1">
+			<id>{8DABE22F-76F5-C548-8641-D58D6C751E31}</id>
+			<comment/>
+			<position>
+				<first>-1275</first>
+				<second>-1331</second>
+			</position>
+			<external>{F434702B-31DB-FC4F-92AF-0B0B3B9B5692}</external>
+			<type>Texture2D</type>
+		</item>
+		<item type="traktor.render.Texture" version="1,traktor.render.Node:1">
+			<id>{0CBF4FB7-F151-4E47-BF10-421A12D0C801}</id>
+			<comment/>
+			<position>
+				<first>-1275</first>
+				<second>-929</second>
+			</position>
+			<external>{CF4A41D2-064C-2E4E-8C5E-294E526315D9}</external>
+			<type>Texture2D</type>
+		</item>
+		<item type="traktor.render.Texture" version="1,traktor.render.Node:1">
+			<id>{52BD5630-37DC-7149-B829-FC3F72A30876}</id>
+			<comment/>
+			<position>
+				<first>-1275</first>
+				<second>-1063</second>
+			</position>
+			<external>{3F61C9B9-C0EB-E845-9AE6-C97B1AEA1AE9}</external>
+			<type>Texture2D</type>
+		</item>
+		<item type="traktor.render.Texture" version="1,traktor.render.Node:1">
+			<id>{64FEF864-5E8E-BF48-A6CC-B47047479524}</id>
+			<comment/>
+			<position>
+				<first>-1275</first>
+				<second>-1197</second>
+			</position>
+			<external>{7352241D-B75C-F544-94C8-442CC371F722}</external>
+			<type>Texture2D</type>
+		</item>
+	</nodes>
+	<edges>
+		<item type="traktor.render.Edge" version="1">
+			<source>
+				<node ref="/object/nodes/item[2]"/>
+				<id>{D33F8931-C90C-4EBA-8A04-A31D3E08FAB7}</id>
+			</source>
+			<destination>
+				<node ref="/object/nodes/item[1]"/>
+				<id>{58573040-C67B-9544-95C5-F810E809E583}</id>
+			</destination>
+		</item>
+		<item type="traktor.render.Edge" version="1">
+			<source>
+				<node ref="/object/nodes/item[1]"/>
+				<id>{E6B9C44F-655E-9B44-AD5A-EDCD2C48A13A}</id>
+			</source>
+			<destination>
+				<node ref="/object/nodes/item"/>
+				<id>{731844D4-AFDC-4EAA-8B41-C4BA2455898F}</id>
+			</destination>
+		</item>
+		<item type="traktor.render.Edge" version="1">
+			<source>
+				<node ref="/object/nodes/item[3]"/>
+				<id>{9AE16BB1-EB68-45A0-A878-8D01C210082B}</id>
+			</source>
+			<destination>
+				<node ref="/object/nodes/item[1]"/>
+				<id>{729A56D8-D0A5-7F4F-AA8B-467971804AAC}</id>
+			</destination>
+		</item>
+		<item type="traktor.render.Edge" version="1">
+			<source>
+				<node ref="/object/nodes/item[5]"/>
+				<id>{FFE19E4E-24A8-47A4-AE80-307495E31066}</id>
+			</source>
+			<destination>
+				<node ref="/object/nodes/item[1]"/>
+				<id>{82DA73F3-FE03-9B49-804C-C3E7E9F47A8F}</id>
+			</destination>
+		</item>
+		<item type="traktor.render.Edge" version="1">
+			<source>
+				<node ref="/object/nodes/item[6]"/>
+				<id>{FFE19E4E-24A8-47A4-AE80-307495E31066}</id>
+			</source>
+			<destination>
+				<node ref="/object/nodes/item[1]"/>
+				<id>{6FDA5FE0-847E-7943-B61C-37085F469250}</id>
+			</destination>
+		</item>
+		<item type="traktor.render.Edge" version="1">
+			<source>
+				<node ref="/object/nodes/item[4]"/>
+				<id>{FFE19E4E-24A8-47A4-AE80-307495E31066}</id>
+			</source>
+			<destination>
+				<node ref="/object/nodes/item[1]"/>
+				<id>{E2F4426E-5781-EF4E-9212-3E8309C25B99}</id>
+			</destination>
+		</item>
+		<item type="traktor.render.Edge" version="1">
+			<source>
+				<node ref="/object/nodes/item[7]"/>
+				<id>{FFE19E4E-24A8-47A4-AE80-307495E31066}</id>
+			</source>
+			<destination>
+				<node ref="/object/nodes/item[1]"/>
+				<id>{A0B97A05-E67E-D244-B748-39BBDC7E7EE3}</id>
+			</destination>
+		</item>
+	</edges>
+	<groups/>
+</object>

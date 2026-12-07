@@ -87,7 +87,7 @@ class T_DLLCLASS NpcComponent : public world::IEntityComponent
 	T_RTTI_CLASS;
 
 public:
-	explicit NpcComponent(const Guid& route);
+	explicit NpcComponent(const Guid& route, bool travel);
 
 	virtual void destroy() override;
 
@@ -140,6 +140,14 @@ public:
 
 	/*! How it felt when the player last left this world. */
 	void restore(float health, float hostility, const std::wstring& mood);
+
+	/*! Travel the roads, walking from point at of road towards dir. */
+	void travel(int32_t road, int32_t at, int32_t dir);
+
+	bool isTravelling() const { return m_travel; }
+
+	/*! Point of the roads walked towards; false if it has not joined them. */
+	bool getRoad(int32_t& outRoad, int32_t& outAt, int32_t& outDir) const;
 
 	/*! Draw what the brain is doing, and the route it follows, at position. */
 	void drawDebug(runtime::DebugLayer* debug, const Vector4& position) const;
@@ -221,6 +229,8 @@ protected:
 	float m_gaitSmooth = 0.0f;
 	float m_gaitSmoothStop = 0.0f;
 	float m_arrive = 1.0f;
+	float m_roadAhead = 0.0f;
+	float m_roadPause = 0.0f;
 	float m_hostileAt = 0.5f;
 	float m_hostilityOnHurt = 0.0f;
 	float m_hostilityHold = 0.0f;
@@ -284,6 +294,12 @@ protected:
 	bool m_haveRoutePoint = false;
 	Vector4 m_routePoint = Vector4::origo();
 	float m_routeGiveUp = 0.0f;
+
+	// Travelling the roads; a wait at the end of a road is the route's.
+	bool m_travel;
+	int32_t m_road = -1;
+	int32_t m_roadDir = 1;
+	int32_t m_roadAt = 0;
 
 	/*! Read who it is, once; false until the world's settings are there. */
 	bool readStats();
@@ -383,6 +399,12 @@ protected:
 
 	/*! A random spot within the enclosure, on the navigation mesh; false if none was found. */
 	bool enclosurePoint(const Vector4& position, Vector4& outPoint);
+
+	/*! Roads joined at the point nearest position, heading the way closest to (dirX, dirZ); false if there are none. */
+	bool roadJoin(const Vector4& position, float dirX, float dirZ);
+
+	/*! Point a stretch ahead on the roads walked to, and whether it is waiting at the end of one. */
+	Vector4 roadStep(const Vector4& position, float deltaTime, bool& outWaiting);
 
 	void strike(world::Entity* target, float deltaTime);
 

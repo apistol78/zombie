@@ -62,9 +62,13 @@ public:
 	/*! Entity of the route to walk, null if none. */
 	const world::PropertyEntityReference* getRoute() const { return m_route; }
 
+	/*! A human which travels the roads instead of its route. */
+	bool getTravel() const { return m_travel; }
+
 private:
 	Brain m_brain = Brain::Enemy;
 	Ref< const world::PropertyEntityReference > m_route;
+	bool m_travel = false;
 };
 
 }

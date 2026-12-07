@@ -15,6 +15,8 @@
 #include "Npc/NpcWorldComponentData.h"
 #include "Npc/RouteComponent.h"
 #include "Npc/RouteComponentData.h"
+#include "Npc/TravellerWorldComponent.h"
+#include "Npc/TravellerWorldComponentData.h"
 #include "Physics/PhysicsManager.h"
 #include "Resource/IResourceManager.h"
 
@@ -47,13 +49,15 @@ Ref< world::IEntityComponent > NpcEntityFactory::createEntityComponent(const wor
 
 const TypeInfoSet NpcEntityFactory::getWorldComponentTypes() const
 {
-	return makeTypeInfoSet< NpcWorldComponentData >();
+	return makeTypeInfoSet< NpcWorldComponentData, TravellerWorldComponentData >();
 }
 
 Ref< world::IWorldComponent > NpcEntityFactory::createWorldComponent(const world::IEntityBuilder* builder, const world::IWorldComponentData& worldComponentData) const
 {
 	if (auto npcWorldComponentData = dynamic_type_cast< const NpcWorldComponentData* >(&worldComponentData))
 		return npcWorldComponentData->createComponent(m_resourceManager, m_physicsManager);
+	else if (auto travellerWorldComponentData = dynamic_type_cast< const TravellerWorldComponentData* >(&worldComponentData))
+		return travellerWorldComponentData->createComponent(builder, m_resourceManager);
 	else
 		return nullptr;
 }

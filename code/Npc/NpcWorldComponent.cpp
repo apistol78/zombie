@@ -16,6 +16,7 @@
 #include "Core/Settings/PropertyGroup.h"
 #include "Core/Thread/Acquire.h"
 #include "Npc/NpcComponent.h"
+#include "Npc/RoadNetwork.h"
 #include "Npc/RouteComponent.h"
 #include "Render/Types.h"
 #include "Runtime/Engine/DebugLayer.h"
@@ -31,6 +32,9 @@ const Vector4 c_routeLift(0.0f, 0.08f, 0.0f, 0.0f);
 const float c_routeWidth = 1.5f;
 const float c_routeNodeSize = 4.0f;
 const Color4f c_routeColor(0.65f, 0.30f, 0.95f, 1.0f);
+const float c_roadWidth = 2.0f;
+const float c_roadNodeSize = 10.0f;
+const Color4f c_roadColor(0.95f, 0.55f, 0.10f, 1.0f);
 
 // The "Head" joint is at the base of the skull; without one, a head's height above the feet.
 const Vector4 c_headRise(0.0f, 0.1f, 0.0f, 0.0f);
@@ -41,8 +45,9 @@ const render::Handle c_handleHead(L"Head");
 
 T_IMPLEMENT_RTTI_CLASS(L"zombie.NpcWorldComponent", NpcWorldComponent, world::IWorldComponent)
 
-NpcWorldComponent::NpcWorldComponent(const resource::Proxy< PropertyGroup >& settings, physics::PhysicsManager* physicsManager)
+NpcWorldComponent::NpcWorldComponent(const resource::Proxy< PropertyGroup >& settings, const resource::Proxy< RoadNetwork >& roads, physics::PhysicsManager* physicsManager)
 :	m_settings(settings)
+,	m_roads(roads)
 ,	m_physicsManager(physicsManager)
 {
 }
@@ -84,7 +89,7 @@ void NpcWorldComponent::update(const world::UpdateParams& update)
 
 		Member& member = m_crowd.push_back();
 		snapshot(entity, member);
-		member.placed = entity->getComponent< ActorComponent >() != nullptr;
+		member.placed = entity->getComponent< ActorComponent >() != nullptr || npc->isTravelling();
 		m_crowdIndex[entity] = (uint32_t)(m_crowd.size() - 1);
 	}
 
@@ -95,6 +100,7 @@ void NpcWorldComponent::update(const world::UpdateParams& update)
 	if (m_debug)
 	{
 		drawRoutes();
+		drawRoads();
 		if (!m_frozen)
 			drawCharacters();
 	}
@@ -113,6 +119,11 @@ void NpcWorldComponent::remove(NpcComponent* npc)
 const PropertyGroup* NpcWorldComponent::getSettings() const
 {
 	return m_settings.getResource();
+}
+
+const RoadNetwork* NpcWorldComponent::getRoads() const
+{
+	return m_roads.getResource();
 }
 
 void NpcWorldComponent::setCutscene(float x, float z, float radius2)
@@ -286,6 +297,21 @@ void NpcWorldComponent::drawRoutes() const
 		}
 		if (it.second->getMode() != RouteMode::Path && points.size() > 2)
 			m_debug->line(points.back() + c_routeLift, points[0] + c_routeLift, c_routeWidth, c_routeColor);
+	}
+}
+
+void NpcWorldComponent::drawRoads() const
+{
+	if (!m_roads)
+		return;
+
+	for (const auto& node : m_roads->getNodes())
+		m_debug->point(node + c_routeLift, c_roadNodeSize, c_roadColor);
+
+	for (const auto& road : m_roads->getRoads())
+	{
+		for (uint32_t i = 1; i < road.points.size(); ++i)
+			m_debug->line(road.points[i - 1] + c_routeLift, road.points[i] + c_routeLift, c_roadWidth, c_roadColor);
 	}
 }
 

@@ -29,7 +29,7 @@ class T_DLLCLASS HumanComponent : public NpcComponent
 	T_RTTI_CLASS;
 
 public:
-	explicit HumanComponent(const Guid& route);
+	explicit HumanComponent(const Guid& route, bool travel);
 
 	virtual void update(const world::UpdateParams& update) override final;
 

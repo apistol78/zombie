@@ -22,6 +22,7 @@
 #include "ItemContainerComponentData.h"
 #include "ItemPickupComponentData.h"
 #include "Npc/NpcWorldComponentData.h"
+#include "Npc/TravellerWorldComponentData.h"
 #include "PlaceComponentData.h"
 #include "StoryWorldComponentData.h"
 
@@ -51,6 +52,7 @@ TypeInfoSet StoryComponentPipeline::getAssetTypes() const
 	typeSet.insert< PlaceComponentData >();
 	typeSet.insert< StageExitComponentData >();
 	typeSet.insert< StoryWorldComponentData >();
+	typeSet.insert< TravellerWorldComponentData >();
 	return typeSet;
 }
 

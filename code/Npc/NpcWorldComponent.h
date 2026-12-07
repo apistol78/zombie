@@ -61,6 +61,7 @@ namespace zombie
 using namespace traktor;
 
 class NpcComponent;
+class RoadNetwork;
 class RouteComponent;
 
 /*! NPC world component; what the characters of a world share, and their link to the stage.
@@ -80,10 +81,10 @@ public:
 		NpcComponent* npc = nullptr;
 		Vector4 position = Vector4::zero();
 		Vector4 head = Vector4::zero();
-		bool placed = false;	//!< With an actor; one of the world's own people rather than the horde.
+		bool placed = false;	//!< With an actor, or travelling the roads; one of the world's own people rather than the horde.
 	};
 
-	explicit NpcWorldComponent(const resource::Proxy< PropertyGroup >& settings, physics::PhysicsManager* physicsManager);
+	explicit NpcWorldComponent(const resource::Proxy< PropertyGroup >& settings, const resource::Proxy< RoadNetwork >& roads, physics::PhysicsManager* physicsManager);
 
 	virtual void destroy() override final;
 
@@ -97,6 +98,9 @@ public:
 
 	/*! Game play settings, null until bound. */
 	const PropertyGroup* getSettings() const;
+
+	/*! Roads characters may travel along, null if none. */
+	const RoadNetwork* getRoads() const;
 
 	physics::PhysicsManager* getPhysicsManager() const { return m_physicsManager; }
 
@@ -166,6 +170,7 @@ private:
 	};
 
 	resource::Proxy< PropertyGroup > m_settings;
+	resource::Proxy< RoadNetwork > m_roads;
 	physics::PhysicsManager* m_physicsManager;
 	world::World* m_world = nullptr;
 	Semaphore m_lock;
@@ -194,6 +199,8 @@ private:
 	void snapshot(world::Entity* entity, Member& outMember) const;
 
 	void drawRoutes() const;
+
+	void drawRoads() const;
 
 	void drawCharacters() const;
 };

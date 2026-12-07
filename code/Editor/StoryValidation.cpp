@@ -28,6 +28,7 @@
 #include "DialogData.h"
 #include "Editor/DialogAsset.h"
 #include "Editor/IPipelineCommon.h"
+#include "Editor/RoadNetworkAsset.h"
 #include "Editor/StoryReferences.h"
 #include "Fixtures/FixtureComponentData.h"
 #include "Fixtures/StageExitComponentData.h"
@@ -35,6 +36,8 @@
 #include "ItemContainerComponentData.h"
 #include "ItemData.h"
 #include "ItemPickupComponentData.h"
+#include "Npc/NpcWorldComponentData.h"
+#include "Npc/RoadNetwork.h"
 #include "QuestData.h"
 #include "Scene/Editor/SceneAsset.h"
 #include "Steps/FindItemStep.h"
@@ -67,6 +70,7 @@ bool isOptional(const ISerializable* object, const std::wstring& member)
 		{ type_of< TalkStep >(), L"line" },						// Any talk.
 		{ type_of< ItemData >(), L"dropEntity" },				// Not dropped.
 		{ type_of< LockComponentData >(), L"slot" },			// Carrying it is enough.
+		{ type_of< NpcWorldComponentData >(), L"roads" },		// No roads to travel.
 		{ type_of< WeaponTrait >(), L"ammo" },					// Carries nothing spare.
 		{ type_of< FixtureComponentData >(), L"kind" },			// Not kept track of.
 		{ type_of< StageExitComponentData >(), L"arrival" }		// Where its scene puts the player.
@@ -79,14 +83,16 @@ bool isOptional(const ISerializable* object, const std::wstring& member)
 	return false;
 }
 
-/*! Story types are checked by type too; a dialog is referred to as its DialogData but exists as a DialogAsset. */
+/*! Story types are checked by type too; dialogs and road networks are referred to as their products but exist as their assets. */
 bool isOfType(const TypeInfo& referenceType, const ISerializable* target)
 {
 	if (!startsWith(referenceType.getName(), L"zombie."))
 		return true;
 	if (is_type_of(referenceType, type_of(target)))
 		return true;
-	return is_type_of< DialogData >(referenceType) && is_a< DialogAsset >(target);
+	if (is_type_of< DialogData >(referenceType) && is_a< DialogAsset >(target))
+		return true;
+	return is_type_of< RoadNetwork >(referenceType) && is_a< RoadNetworkAsset >(target);
 }
 
 class Validator

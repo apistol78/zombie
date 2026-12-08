@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<object type="traktor.script.Script" version="2">
+	<text><![CDATA[
+#using \{720C0A68-B608-2F40-8EBA-F7E42EB27F61}
+
+import(traktor)
+
+-- FreeCam: the debug camera Z lets loose from the player. Methods on the Main stage class, kept
+-- in a script of their own because Main is already as large as one script can be (see
+-- Scripts/Npc/Characters).
+--
+-- While it is on, the mouse turns it and W/A/S/D fly it along where it looks, Shift for faster.
+-- The player is left standing where they were -- not moved, not shooting -- and the night goes
+-- on around them. The world streams around the camera (WorldLayer focuses the entity streaming
+-- on Camera0), so flying far enough takes the cells around the player out with it.
+--
+-- Defines the class if Main has not yet -- this is #using'd by Main, so it is loaded first --
+-- and Main's own `Main = Main or class(...)` then carries on with the same table.
+
+Main = Main or class("Main", Stage)
+
+local FREE_CAM_SPEED < const > = 8.0       -- m/s...
+local FREE_CAM_FAST < const > = 40.0       -- ...and with Shift held
+local FREE_CAM_PITCH < const > = 1.55      -- radians up or down, just short of straight
+local LOOK_SENSITIVITY < const > = 0.005   -- radians per pixel of mouse motion, as the player's
+
+-- Switch the free camera on or off. It sets off from exactly where the view is -- the eye,
+-- looking along the aim -- so switching it on does not move the picture, and switching it off
+-- hands the view straight back to the eye. The player stops where they stand: nothing moves
+-- the character while it is on, and the body is told it is no longer walking.
+function Main:_toggleFreeCam()
+	if self._freeCam ~= nil then
+		self._freeCam = nil
+	else
+		self._freeCam = {
+			position = self:eye().xyz1,
+			heading = self._heading,
+			pitch = self._pitch
+		}
+		self._running = false
+		if self._poseController ~= nil then
+			self._poseController:setParameterValue("moving", false)
+			self._poseController:setParameterValue("jump", false)
+		end
+	end
+	self:_updateCheatLabel()
+end
+
+-- One simulation step of the free camera, from Main:update in place of the player's movement.
+function Main:_updateFreeCam(dt)
+	local mapping < const > = self.environment.input.inputMapping
+	if mapping == nil then
+		return
+	end
+	local cam < const > = self._freeCam
+
+	-- The same look as the player's own (see Main:update): STATE_LOOK_* are per-step mouse
+	-- deltas in pixels, so not scaled by dt, and pitch grows downward.
+	cam.heading = cam.heading + mapping:getStateValue("STATE_LOOK_X") * LOOK_SENSITIVITY
+	local pitchDelta = -mapping:getStateValue("STATE_LOOK_Y") * LOOK_SENSITIVITY
+	if self._invertPitch then pitchDelta = -pitchDelta end
+	cam.pitch = math.max(-FREE_CAM_PITCH, math.min(FREE_CAM_PITCH, cam.pitch - pitchDelta))
+
+	-- Forward is where it looks, pitch and all; right stays level. STATE_MOVE_X is A(+1)/D(-1).
+	local forward < const > = Quaternion.fromEulerAngles(cam.heading, cam.pitch, 0.0) * Vector4(0.0, 0.0, 1.0, 0.0)
+	local right < const > = Quaternion.fromEulerAngles(cam.heading, 0.0, 0.0) * Vector4(1.0, 0.0, 0.0, 0.0)
+	local move < const > = mapping:getStateValue("STATE_MOVE_Z")
+	local strafe < const > = mapping:getStateValue("STATE_MOVE_X")
+	local speed < const > = mapping:isStateDown("STATE_SPRINT") and FREE_CAM_FAST or FREE_CAM_SPEED
+	cam.position = cam.position + (forward * move - right * strafe) * (speed * dt)
+end
+
+-- Stand Camera0 where the free camera is, from Main:postUpdate in place of the eye.
+function Main:_placeFreeCamera()
+	if self._camera == nil then
+		return
+	end
+	local cam < const > = self._freeCam
+	local fwd < const > = Quaternion.fromEulerAngles(cam.heading, cam.pitch, 0.0) * Vector4(0.0, 0.0, 1.0, 0.0)
+	self._camera.transform = Transform.lookAt(cam.position, cam.position + fwd, Vector4(0.0, 1.0, 0.0, 0.0))
+end
+
+]]></text>
+</object>

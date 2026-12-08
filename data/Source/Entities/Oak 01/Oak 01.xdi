@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<object type="traktor.world.EntityData" version="3">
+	<id>{EF7B3D4B-62B5-C94C-997C-EBE55160AF89}</id>
+	<name>Pine 01</name>
+	<state>
+		<visible>true</visible>
+		<dynamic>false</dynamic>
+		<locked>false</locked>
+		<resident>false</resident>
+	</state>
+	<transform>
+		<translation>0, 0, 0, 0</translation>
+		<rotation>0, 0, 0, 1</rotation>
+	</transform>
+	<components>
+		<item type="traktor.mesh.MeshComponentData" version="1">
+			<mesh>{86B2DCED-6F0A-1C4D-BCF4-2F912468A6D0}</mesh>
+		</item>
+		<item type="traktor.physics.RigidBodyComponentData" version="1">
+			<bodyDesc type="traktor.physics.StaticBodyDesc" version="6">
+				<shape type="traktor.physics.CylinderShapeDesc" version="6,traktor.physics.ShapeDesc:6">
+					<localTransform>
+						<translation>0, 10, 0, 0</translation>
+						<rotation>0.707107, 0, 0, 0.707107</rotation>
+					</localTransform>
+					<collisionGroup>
+						<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
+					</collisionGroup>
+					<collisionMask>
+						<item>{09CB1141-1924-3349-934A-CEB9728D7A61}</item>
+						<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
+					</collisionMask>
+					<material>0</material>
+					<radius>1</radius>
+					<length>20</length>
+				</shape>
+				<friction>0.75</friction>
+				<restitution>0</restitution>
+				<kinematic>false</kinematic>
+				<walkable>false</walkable>
+			</bodyDesc>
+			<eventCollide/>
+			<transformFilter>0</transformFilter>
+		</item>
+		<item type="traktor.scene.EntityStreamingHLODComponentData">
+			<angles>8</angles>
+			<elevations>1</elevations>
+			<elevationFrom>0</elevationFrom>
+			<elevationTo>0</elevationTo>
+			<tileSize>256</tileSize>
+		</item>
+		<item type="zombie.MinimapAttributesEntityComponentData">
+			<includeInMinimap>false</includeInMinimap>
+		</item>
+	</components>
+</object>

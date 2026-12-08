@@ -54,6 +54,9 @@
 -- compass and the map that point the way -- more of this class, in a script of its own.
 #using \{D1A10000-0000-4000-8000-000000000006}
 
+-- Scripts/FreeCam: the debug camera Z lets loose from the player.
+#using \{F7EEC4A0-0000-4000-8000-000000000001}
+
 import(traktor)
 
 -- Main
@@ -654,6 +657,9 @@ function Main:_updateCheatLabel()
 	end
 	if self._infiniteAmmo then
 		table.insert(on, "INFINITE AMMO")
+	end
+	if self._freeCam ~= nil then
+		table.insert(on, "FREE CAM")
 	end
 	self._lblCheats:setText(table.concat(on, " + "))
 end
@@ -2095,6 +2101,7 @@ function Main:_updateCrosshair(dt)
 		and not self._running
 		and loaded
 		and self._humanoid ~= nil
+		and self._freeCam == nil
 
 	if show ~= self._crosshairShown then
 		self._crosshairShown = show
@@ -2437,8 +2444,9 @@ function Main:update(info)
 	-- cutscene holds a surge where it stood rather than quietly spending it.
 	self._orchestrator:update(dt)
 
-	-- Cheat shortcuts: G toggles god mode, H toggles infinite ammunition and K kills every
-	-- zombie in the world. All three are edge-triggered, so holding the key fires once. Deliberately below the
+	-- Cheat shortcuts: G toggles god mode, H toggles infinite ammunition, K kills every
+	-- zombie in the world and Z lets the camera loose (Scripts/FreeCam). All four are
+	-- edge-triggered, so holding the key fires once. Deliberately below the
 	-- game-over and paused returns above, so none of them does anything while the frame is
 	-- frozen. Not tied to the movement block below either, since they work with or without a
 	-- character.
@@ -2461,6 +2469,9 @@ function Main:update(info)
 			end
 			if mapping:isStatePressed("STATE_KILL_ALL") then
 				self:_killAllEnemies()
+			end
+			if mapping:isStatePressed("STATE_FREE_CAM") then
+				self:_toggleFreeCam()
 			end
 		end
 	end
@@ -2510,8 +2521,11 @@ function Main:update(info)
 	end
 
 	-- Mouse X turns the character (yaw); W/S (STATE_MOVE_Z) move forward/back and
-	-- A/D (STATE_MOVE_X) strafe left/right, both relative to the current facing.
-	if self._character ~= nil then
+	-- A/D (STATE_MOVE_X) strafe left/right, both relative to the current facing. With the
+	-- free camera on, the same inputs fly it instead and the character is left alone.
+	if self._freeCam ~= nil then
+		self:_updateFreeCam(dt)
+	elseif self._character ~= nil then
 		local mapping = self.environment.input.inputMapping
 		if mapping ~= nil then
 			local strafe = mapping:getStateValue("STATE_MOVE_X")
@@ -2690,7 +2704,9 @@ function Main:postUpdate(info)
 	if self._humanoid ~= nil then
 		self:_followEyeHeight(info.simulationDeltaTime)
 	end
-	if self._camera ~= nil and self._humanoid ~= nil then
+	if self._freeCam ~= nil then
+		self:_placeFreeCamera()
+	elseif self._camera ~= nil and self._humanoid ~= nil then
 		local eye < const > = self:eye()
 		local fwd < const > = self:aimDirection()
 		self._camera.transform = Transform.lookAt(eye, eye + fwd, Vector4(0.0, 1.0, 0.0, 0.0))

@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<object type="traktor.world.EntityData" version="2">
-	<id>{00000000-0000-0000-0000-000000000000}</id>
+<object type="traktor.world.EntityData" version="3">
+	<id>{4F4CB311-FF31-654C-9109-9DC56A8A2E77}</id>
 	<name>Branch</name>
 	<state>
 		<visible>true</visible>
 		<dynamic>false</dynamic>
 		<locked>false</locked>
+		<resident>false</resident>
 	</state>
 	<transform>
 		<translation>0, 0, 0, 0</translation>
@@ -14,6 +15,9 @@
 	<components>
 		<item type="traktor.mesh.MeshComponentData" version="1">
 			<mesh>{900B756E-8854-45FD-B141-70300D997990}</mesh>
+		</item>
+		<item type="zombie.MinimapAttributesEntityComponentData">
+			<includeInMinimap>false</includeInMinimap>
 		</item>
 	</components>
 </object>

@@ -8,6 +8,7 @@
  */
 #pragma once
 
+#include "Core/Containers/AlignedVector.h"
 #include "Core/Guid.h"
 #include "Core/Math/Aabb2.h"
 #include "Core/Math/Color4f.h"
@@ -52,6 +53,7 @@ private:
 	uint32_t m_size = 1024;
 	Color4f m_terrainLowColor = Color4f(0.66f, 0.72f, 0.52f, 1.0f);	//!< At the ocean, or the lowest terrain if there is no ocean.
 	Color4f m_terrainHighColor = Color4f(0.88f, 0.82f, 0.68f, 1.0f);	//!< At the highest terrain within bounds.
+	AlignedVector< Color4f > m_materialColors;	//!< Terrain materials, in order of the terrain's surface shaders; alpha blends over the height colors.
 	Color4f m_contourColor = Color4f(0.55f, 0.42f, 0.30f, 1.0f);
 	float m_contourInterval = 2.0f;
 	Color4f m_oceanColor = Color4f(0.60f, 0.75f, 0.85f, 1.0f);

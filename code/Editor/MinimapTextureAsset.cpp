@@ -14,12 +14,13 @@
 #include "Core/Serialization/ISerializer.h"
 #include "Core/Serialization/Member.h"
 #include "Core/Serialization/MemberAabb.h"
+#include "Core/Serialization/MemberAlignedVector.h"
 #include "Scene/Editor/SceneAsset.h"
 
 namespace zombie
 {
 
-T_IMPLEMENT_RTTI_EDIT_CLASS(L"zombie.MinimapTextureAsset", 2, MinimapTextureAsset, ISerializable)
+T_IMPLEMENT_RTTI_EDIT_CLASS(L"zombie.MinimapTextureAsset", 3, MinimapTextureAsset, ISerializable)
 
 void MinimapTextureAsset::serialize(ISerializer& s)
 {
@@ -37,6 +38,9 @@ void MinimapTextureAsset::serialize(ISerializer& s)
 		s >> Member< Color4f >(L"terrainColor", m_terrainLowColor);
 		m_terrainHighColor = m_terrainLowColor;
 	}
+
+	if (s.getVersion< MinimapTextureAsset >() >= 3)
+		s >> MemberAlignedVector< Color4f >(L"materialColors", m_materialColors);
 
 	s >> Member< Color4f >(L"contourColor", m_contourColor);
 	s >> Member< float >(L"contourInterval", m_contourInterval, AttributeRange(0.01f) | AttributeUnit(UnitType::Metres));

@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<object type="traktor.world.EntityData" version="2">
+<object type="traktor.world.EntityData" version="3">
 	<id>{7E2A9C11-4B3D-4A6E-9C2F-1A2B3C4D5EBB}</id>
 	<name>Log</name>
 	<state>
 		<visible>true</visible>
 		<dynamic>false</dynamic>
 		<locked>false</locked>
+		<resident>false</resident>
 	</state>
 	<transform>
 		<translation>0, 0, 0, 0</translation>
@@ -16,7 +17,7 @@
 			<mesh>{4DDC974B-5CA5-41A7-ABB9-6C2EA74F1BE1}</mesh>
 		</item>
 		<item type="traktor.physics.RigidBodyComponentData" version="1">
-			<bodyDesc type="traktor.physics.StaticBodyDesc" version="5">
+			<bodyDesc type="traktor.physics.StaticBodyDesc" version="6">
 				<shape type="traktor.physics.CapsuleShapeDesc" version="6,traktor.physics.ShapeDesc:6">
 					<localTransform>
 						<translation>0, 0, 0, 0</translation>
@@ -35,9 +36,13 @@
 				<friction>0.75</friction>
 				<restitution>0</restitution>
 				<kinematic>false</kinematic>
+				<walkable>true</walkable>
 			</bodyDesc>
 			<eventCollide/>
 			<transformFilter>0</transformFilter>
+		</item>
+		<item type="zombie.MinimapAttributesEntityComponentData">
+			<includeInMinimap>false</includeInMinimap>
 		</item>
 	</components>
 </object>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<object type="traktor.world.EntityData" version="3">
+	<id>{93BCB998-FA42-DF4A-97A0-1F8621E7ECBF}</id>
+	<name>Lighthouse</name>
+	<state>
+		<visible>true</visible>
+		<dynamic>false</dynamic>
+		<locked>false</locked>
+		<resident>false</resident>
+	</state>
+	<transform>
+		<translation>0, 0, 0, 0</translation>
+		<rotation>0, 0, 0, 1</rotation>
+	</transform>
+	<components>
+		<item type="traktor.mesh.MeshComponentData" version="1">
+			<mesh>{151E1558-FB40-1641-B09D-6A98FEFAA90E}</mesh>
+		</item>
+		<item type="traktor.physics.RigidBodyComponentData" version="1">
+			<bodyDesc type="traktor.physics.StaticBodyDesc" version="6">
+				<shape type="traktor.physics.MeshShapeDesc" version="6,traktor.physics.ShapeDesc:6">
+					<localTransform>
+						<translation>0, 0, 0, 0</translation>
+						<rotation>0, 0, 0, 1</rotation>
+					</localTransform>
+					<collisionGroup>
+						<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
+					</collisionGroup>
+					<collisionMask>
+						<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
+					</collisionMask>
+					<material>0</material>
+					<mesh>{CE822842-89CB-AA42-A54F-5D4E4EEDCB00}</mesh>
+				</shape>
+				<friction>0.75</friction>
+				<restitution>0</restitution>
+				<kinematic>false</kinematic>
+				<walkable>true</walkable>
+			</bodyDesc>
+			<eventCollide/>
+			<transformFilter>0</transformFilter>
+		</item>
+		<item type="zombie.LandmarkComponentData">
+			<glyph>mark</glyph>
+		</item>
+		<item type="traktor.world.GroupComponentData">
+			<entityData>
+				<item type="traktor.world.EntityData" version="3">
+					<id>{F91E3DB3-6BCE-4CBA-879E-D7A4C04D2145}</id>
+					<name>Glow 1</name>
+					<state>
+						<visible>true</visible>
+						<dynamic>false</dynamic>
+						<locked>false</locked>
+						<resident>false</resident>
+					</state>
+					<transform>
+						<translation>0, 37, 0, 0</translation>
+						<rotation>0, 0, 0, 1</rotation>
+					</transform>
+					<components>
+						<item type="traktor.world.LightComponentData" version="13">
+							<lightType>Point</lightType>
+							<color>1, 0.85, 0.6, 1</color>
+							<intensity>1200</intensity>
+							<castShadow>false</castShadow>
+							<nearRange>0</nearRange>
+							<farRange>30</farRange>
+							<radius>1.570796</radius>
+							<flickerAmount>0</flickerAmount>
+							<flickerFilter>0.4</flickerFilter>
+							<bakeMode>LbmDisabled</bakeMode>
+						</item>
+					</components>
+				</item>
+			</entityData>
+		</item>
+	</components>
+</object>

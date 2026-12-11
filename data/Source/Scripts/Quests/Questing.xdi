@@ -480,7 +480,7 @@ end
 -- around the player (Scripts/Widgets/Minimap), so there is nothing to fit: only what to draw.
 --
 -- Only a scene with a minimap texture (zombie.MinimapWorldComponent) has a map at all: the
--- caves do, Scene 2 does not. On it go the landmarks, whatever in the world says it is one
+-- caves and Scene 2 do. On it go the landmarks, whatever in the world says it is one
 -- (zombie.LandmarkComponent); its glyph names the drawing the map gives it -- a pictogram with
 -- the name lettered underneath, one child sprite of MC_MapLandmark each (tools/gen_hud_svg.py);
 -- a landmark without one of its own is drawn as a plain mark with no name.

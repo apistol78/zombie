@@ -11,6 +11,7 @@
 #include "Core/Io/FileSystem.h"
 #include "Core/Io/IStream.h"
 #include "Core/Log/Log.h"
+#include "Core/Misc/AutoPtr.h"
 #include "Core/Misc/SafeDestroy.h"
 #include "Core/Serialization/DeepClone.h"
 #include "Core/Settings/PropertyString.h"
@@ -46,6 +47,7 @@
 #include <algorithm>
 #include <cmath>
 #include <limits>
+#include <map>
 
 namespace zombie
 {
@@ -81,6 +83,7 @@ private:
 
 const Vector4 c_sunDirection = Vector4(1.0f, -2.0f, -1.0f).normalized();
 const float c_noHeight = -std::numeric_limits< float >::max();
+const int32_t c_bandHeight = 32;
 
 struct MinimapTexture : public Object
 {
@@ -88,6 +91,53 @@ struct MinimapTexture : public Object
 	bool linear = false;
 	bool alphaTest = false;
 };
+
+/*! Texture shared by all prepared models, loaded by the first model using it. */
+struct TextureEntry
+{
+	Semaphore lock;
+	Ref< MinimapTexture > texture;
+	bool loaded = false;
+};
+
+/*! Model of a distinct replicated component, prepared once for all its instances. */
+struct PreparedModel
+{
+	const world::EntityData* entityData = nullptr;
+	const world::IEntityComponentData* componentData = nullptr;
+	const world::IEntityReplicator* entityReplicator = nullptr;
+	Ref< const model::Model > model;
+	RefArray< MinimapTexture > materialTextures;
+	Aabb3 boundingBox;
+};
+
+/*! Component with a replicator, and the prepared model of its kind. */
+struct ReplicatedComponent
+{
+	const world::IEntityComponentData* componentData;
+	const world::IEntityReplicator* entityReplicator;
+	uint32_t hash;
+	uint32_t preparedModel;
+};
+
+/*! Entity to rasterize; owns a range of replicated components. */
+struct ModelEntity
+{
+	const world::EntityData* entityData;
+	uint32_t firstComponent;
+	uint32_t componentCount;
+};
+
+/*! Call task for each index, on all job workers and the calling thread. */
+void forEachParallel(size_t count, const std::function< void(size_t) >& task)
+{
+	std::atomic< size_t > next = 0;
+	const AlignedVector< Job::task_t > workers(JobManager::getInstance().getWorkerCount() + 1, [&]() {
+		for (size_t index; (index = next++) < count;)
+			task(index);
+	});
+	JobManager::getInstance().fork(workers.c_ptr(), workers.size());
+}
 
 int32_t wrap(int32_t v, int32_t l)
 {
@@ -139,6 +189,7 @@ Ref< MinimapTexture > loadTexture(editor::IPipelineCommon* pipelineCommon, const
 	);
 }
 
+/*! Rasterize model into image; rows outside of [rowFrom, rowTo] are left untouched. */
 void rasterizeModel(
 	const model::Model* model,
 	const RefArray< MinimapTexture >& materialTextures,
@@ -146,6 +197,8 @@ void rasterizeModel(
 	const Aabb2& bounds,
 	const Color4f& modelColor,
 	float modelColorBlend,
+	int32_t rowFrom,
+	int32_t rowTo,
 	drawing::Image* image,
 	AlignedVector< float >& heights)
 {
@@ -184,8 +237,8 @@ void rasterizeModel(
 
 		const int32_t x0 = std::max((int32_t)std::floor(std::min({ sp[0].x, sp[1].x, sp[2].x })), 0);
 		const int32_t x1 = std::min((int32_t)std::ceil(std::max({ sp[0].x, sp[1].x, sp[2].x })), width - 1);
-		const int32_t y0 = std::max((int32_t)std::floor(std::min({ sp[0].y, sp[1].y, sp[2].y })), 0);
-		const int32_t y1 = std::min((int32_t)std::ceil(std::max({ sp[0].y, sp[1].y, sp[2].y })), height - 1);
+		const int32_t y0 = std::max((int32_t)std::floor(std::min({ sp[0].y, sp[1].y, sp[2].y })), rowFrom);
+		const int32_t y1 = std::min((int32_t)std::ceil(std::max({ sp[0].y, sp[1].y, sp[2].y })), rowTo);
 		if (x0 > x1 || y0 > y1)
 			continue;
 
@@ -270,7 +323,8 @@ void rasterizeModel(
 	}
 }
 
-Ref< hf::Heightfield > readHeightfield(editor::IPipelineCommon* pipelineCommon, const Guid& terrainId)
+/*! Overview of terrain's heightfield; channels are optional Heightfield::Layers. */
+Ref< hf::Heightfield > readHeightfield(editor::IPipelineCommon* pipelineCommon, const Guid& terrainId, uint32_t channels)
 {
 	Ref< const terrain::TerrainAsset > terrainAsset = pipelineCommon->getObjectReadOnly< terrain::TerrainAsset >(terrainId);
 	if (!terrainAsset)
@@ -284,7 +338,44 @@ Ref< hf::Heightfield > readHeightfield(editor::IPipelineCommon* pipelineCommon, 
 	if (!heightfieldAsset)
 		return nullptr;
 
-	return hf::TileStorage(heightfieldInstance, heightfieldAsset).readHeightfieldOverview(heightfieldAsset->getWorldExtent());
+	const hf::TileStorage tileStorage(heightfieldInstance, heightfieldAsset);
+	const Vector4& worldExtent = heightfieldAsset->getWorldExtent();
+	return tileStorage.readHeightfieldOverview(worldExtent, hf::TileStorage::calculateOverviewSize(tileStorage.readSize(), worldExtent.x()), channels);
+}
+
+/*! Material colors, premultiplied by their alpha, weighted by the splats of a grid sample; alpha is their coverage. */
+Color4f gridMaterialColor(const hf::Heightfield* heightfield, int32_t gridX, int32_t gridZ, const AlignedVector< Color4f >& materialColors)
+{
+	float weights[hf::Heightfield::MaxMaterials];
+	heightfield->getGridMaterials(gridX, gridZ, weights);
+
+	Color4f color(0.0f, 0.0f, 0.0f, 0.0f);
+	float totalWeight = 0.0f;
+	for (int32_t i = 0; i < (int32_t)hf::Heightfield::MaxMaterials; ++i)
+	{
+		totalWeight += weights[i];
+		if (i < (int32_t)materialColors.size())
+			color += materialColors[i].rgb1() * (Scalar(weights[i]) * materialColors[i].getAlpha());
+	}
+	return (totalWeight > 0.0f) ? color / Scalar(totalWeight) : color;
+}
+
+/*! Bilinear filtered material color at a position local to the heightfield. */
+Color4f worldMaterialColor(const hf::Heightfield* heightfield, float worldX, float worldZ, const AlignedVector< Color4f >& materialColors)
+{
+	float gridX, gridZ;
+	heightfield->worldToGrid(worldX, worldZ, gridX, gridZ);
+
+	const int32_t x0 = (int32_t)std::floor(gridX);
+	const int32_t z0 = (int32_t)std::floor(gridZ);
+	const Scalar fx(gridX - x0);
+	const Scalar fz(gridZ - z0);
+
+	return lerp(
+		lerp(gridMaterialColor(heightfield, x0, z0, materialColors), gridMaterialColor(heightfield, x0 + 1, z0, materialColors), fx),
+		lerp(gridMaterialColor(heightfield, x0, z0 + 1, materialColors), gridMaterialColor(heightfield, x0 + 1, z0 + 1, materialColors), fx),
+		fz
+	);
 }
 
 float terrainHeight(const AlignedVector< float >& terrainHeights, int32_t size, int32_t x, int32_t y, float fallback)
@@ -371,12 +462,10 @@ Ref< drawing::Image > MinimapRasterizer::rasterize(editor::IPipelineCommon* pipe
 	image->clear(Color4f(0.0f, 0.0f, 0.0f, 0.0f));
 
 	AlignedVector< float > heights((size_t)asset->m_size * asset->m_size, c_noHeight);
-	SmallMap< Guid, Ref< MinimapTexture > > textures;
 	RefArray< const world::EntityData > terrainEntities;
+	AlignedVector< ModelEntity > modelEntities;
+	AlignedVector< ReplicatedComponent > components;
 	float oceanHeight = c_noHeight;
-	int32_t modelCount = 0;
-	Semaphore lock;
-	RefArray< Job > jobs;
 
 	world::Traverser::visit(sourceData, [&](const world::EntityData* entityData) -> world::Traverser::Result {
 		// Dynamic layers do not get included in minimap.
@@ -400,60 +489,170 @@ Ref< drawing::Image > MinimapRasterizer::rasterize(editor::IPipelineCommon* pipe
 			return world::Traverser::Result::Continue;
 		}
 
-		Ref< Job > job = JobManager::getInstance().add([=, this, &image, &heights, &textures, &modelCount, &lock]() {
-			if (isCancelled())
-				return;
+		const uint32_t firstComponent = (uint32_t)components.size();
+		for (auto componentData : entityData->getComponents())
+		{
+			const auto it = m_entityReplicators.find(&type_of(componentData));
+			if (it != m_entityReplicators.end())
+				components.push_back({ componentData, it->second.c_ptr(), 0, 0 });
+		}
+		if (components.size() > firstComponent)
+			modelEntities.push_back({ entityData, firstComponent, (uint32_t)components.size() - firstComponent });
 
-			Ref< const model::Model > immutableModel;
-			for (auto componentData : entityData->getComponents())
-			{
-				const world::IEntityReplicator* entityReplicator = m_entityReplicators[&type_of(componentData)];
-				if (entityReplicator)
-				{
-					if ((immutableModel = entityReplicator->createModel(pipelineCommon, entityData, componentData, world::IEntityReplicator::Usage::Visual, world::IEntityReplicator::Flags::Default)) != nullptr)
-						break;
-				}
-			}
-			if (!immutableModel)
-				return;
-
-			Ref< model::Model > model = DeepClone(immutableModel).create< model::Model >();
-			model->apply(model::Triangulate());
-
-			T_ANONYMOUS_VAR(Acquire< Semaphore >)(lock);
-
-			// Shader previews are bound as images, textures by reference.
-			RefArray< MinimapTexture > materialTextures;
-			for (const auto& material : model->getMaterials())
-			{
-				const model::Material::Map& diffuseMap = material.getDiffuseMap();
-				if (diffuseMap.image)
-					materialTextures.push_back(createTexture(diffuseMap.image, false, false));
-				else if (diffuseMap.texture.isNotNull())
-				{
-					if (textures.find(diffuseMap.texture) == textures.end())
-						textures[diffuseMap.texture] = loadTexture(pipelineCommon, m_assetPath, diffuseMap.texture);
-					materialTextures.push_back(textures[diffuseMap.texture]);
-				}
-				else
-					materialTextures.push_back(nullptr);
-			}
-
-			rasterizeModel(model, materialTextures, entityData->getTransform(), asset->m_bounds, asset->m_modelColor.linear(), asset->m_modelColorBlend, image, heights);
-			++modelCount;
-		});
-		if (!job)
-			return world::Traverser::Result::Failed;
-
-		jobs.push_back(job);
 		return world::Traverser::Result::Continue;
 	});
 
-	while (!jobs.empty())
+	// Hash components as their replicators do; equal hashes replicate equal models.
+	forEachParallel(modelEntities.size(), [&](size_t index) {
+		const ModelEntity& modelEntity = modelEntities[index];
+		for (uint32_t i = 0; i < modelEntity.componentCount && !isCancelled(); ++i)
+		{
+			ReplicatedComponent& component = components[modelEntity.firstComponent + i];
+			component.hash = component.entityReplicator->calculateHash(modelEntity.entityData, component.componentData);
+		}
+	});
+
+	if (isCancelled())
+		return nullptr;
+
+	// One prepared model for each distinct component, however many entities share it.
+	AlignedVector< PreparedModel > preparedModels;
+	SmallMap< std::pair< const TypeInfo*, uint32_t >, uint32_t > preparedModelIndices;
+
+	for (const auto& modelEntity : modelEntities)
 	{
-		jobs.back()->wait();
-		jobs.pop_back();
+		for (uint32_t i = 0; i < modelEntity.componentCount; ++i)
+		{
+			ReplicatedComponent& component = components[modelEntity.firstComponent + i];
+			const auto key = std::make_pair(&type_of(component.componentData), component.hash);
+
+			const auto it = preparedModelIndices.find(key);
+			if (it != preparedModelIndices.end())
+			{
+				component.preparedModel = it->second;
+				continue;
+			}
+
+			component.preparedModel = (uint32_t)preparedModels.size();
+			preparedModelIndices.insert(key, component.preparedModel);
+
+			PreparedModel& preparedModel = preparedModels.push_back();
+			preparedModel.entityData = modelEntity.entityData;
+			preparedModel.componentData = component.componentData;
+			preparedModel.entityReplicator = component.entityReplicator;
+		}
 	}
+
+	std::map< Guid, TextureEntry > textures;
+	Semaphore texturesLock;
+
+	forEachParallel(preparedModels.size(), [&](size_t index) {
+		if (isCancelled())
+			return;
+
+		PreparedModel& preparedModel = preparedModels[index];
+
+		Ref< const model::Model > immutableModel = preparedModel.entityReplicator->createModel(pipelineCommon, preparedModel.entityData, preparedModel.componentData, world::IEntityReplicator::Usage::Visual, world::IEntityReplicator::Flags::Default);
+		if (!immutableModel)
+			return;
+
+		Ref< model::Model > model = DeepClone(immutableModel).create< model::Model >();
+		model->apply(model::Triangulate());
+
+		// Shader previews are bound as images, textures by reference.
+		for (const auto& material : model->getMaterials())
+		{
+			const model::Material::Map& diffuseMap = material.getDiffuseMap();
+			if (diffuseMap.image)
+				preparedModel.materialTextures.push_back(createTexture(diffuseMap.image, false, false));
+			else if (diffuseMap.texture.isNotNull())
+			{
+				TextureEntry* entry;
+				{
+					T_ANONYMOUS_VAR(Acquire< Semaphore >)(texturesLock);
+					entry = &textures[diffuseMap.texture];
+				}
+
+				T_ANONYMOUS_VAR(Acquire< Semaphore >)(entry->lock);
+				if (!entry->loaded)
+				{
+					entry->texture = loadTexture(pipelineCommon, m_assetPath, diffuseMap.texture);
+					entry->loaded = true;
+				}
+				preparedModel.materialTextures.push_back(entry->texture);
+			}
+			else
+				preparedModel.materialTextures.push_back(nullptr);
+		}
+
+		preparedModel.boundingBox = model->getBoundingBox();
+		preparedModel.model = model;
+	});
+
+	if (isCancelled())
+		return nullptr;
+
+	// Entities are rasterized in parallel; each locks the bands of rows its model may cover.
+	const int32_t bandCount = ((int32_t)asset->m_size + c_bandHeight - 1) / c_bandHeight;
+	const float rowsPerMetre = asset->m_size / asset->m_bounds.getSize().y;
+	AutoArrayPtr< Semaphore > bandLocks(new Semaphore[bandCount]);
+	std::atomic< int32_t > modelCount = 0;
+
+	forEachParallel(modelEntities.size(), [&](size_t index) {
+		if (isCancelled())
+			return;
+
+		const ModelEntity& modelEntity = modelEntities[index];
+
+		// First component with a model represents the entity.
+		const PreparedModel* preparedModel = nullptr;
+		for (uint32_t i = 0; i < modelEntity.componentCount && preparedModel == nullptr; ++i)
+		{
+			const PreparedModel& candidate = preparedModels[components[modelEntity.firstComponent + i].preparedModel];
+			if (candidate.model)
+				preparedModel = &candidate;
+		}
+		if (!preparedModel)
+			return;
+
+		++modelCount;
+
+		if (preparedModel->boundingBox.empty())
+			return;
+
+		const Transform& transform = modelEntity.entityData->getTransform();
+		const Aabb3 boundingBox = preparedModel->boundingBox.transform(transform);
+		if (
+			boundingBox.mx.x() < asset->m_bounds.mn.x || boundingBox.mn.x() > asset->m_bounds.mx.x ||
+			boundingBox.mx.z() < asset->m_bounds.mn.y || boundingBox.mn.z() > asset->m_bounds.mx.y
+		)
+			return;
+
+		// A row of margin since vertices and the transformed box round differently.
+		const int32_t y0 = std::max((int32_t)std::floor((asset->m_bounds.mx.y - boundingBox.mx.z()) * rowsPerMetre) - 1, 0);
+		const int32_t y1 = std::min((int32_t)std::ceil((asset->m_bounds.mx.y - boundingBox.mn.z()) * rowsPerMetre) + 1, (int32_t)asset->m_size - 1);
+		const int32_t b0 = y0 / c_bandHeight;
+		const int32_t b1 = y1 / c_bandHeight;
+
+		for (int32_t b = b0; b <= b1; ++b)
+			bandLocks[b].wait();
+
+		rasterizeModel(
+			preparedModel->model,
+			preparedModel->materialTextures,
+			transform,
+			asset->m_bounds,
+			asset->m_modelColor.linear(),
+			asset->m_modelColorBlend,
+			b0 * c_bandHeight,
+			std::min((b1 + 1) * c_bandHeight, (int32_t)asset->m_size) - 1,
+			image,
+			heights
+		);
+
+		for (int32_t b = b1; b >= b0; --b)
+			bandLocks[b].release();
+	});
 
 	if (isCancelled())
 		return nullptr;
@@ -470,9 +669,17 @@ Ref< drawing::Image > MinimapRasterizer::rasterize(editor::IPipelineCommon* pipe
 	const float sz = asset->m_bounds.getSize().y / size;
 	AlignedVector< float > terrainHeights((size_t)size * size, c_noHeight);
 
+	// Material color, premultiplied by its coverage, of the top terrain in every pixel.
+	const bool materials = !asset->m_materialColors.empty();
+	AlignedVector< Color4ub > terrainMaterials(materials ? (size_t)size * size : 0, Color4ub(0, 0, 0, 0));
+
 	for (auto terrainEntity : terrainEntities)
 	{
-		Ref< const hf::Heightfield > heightfield = readHeightfield(pipelineCommon, terrainEntity->getComponent< terrain::TerrainComponentData >()->getTerrain());
+		Ref< const hf::Heightfield > heightfield = readHeightfield(
+			pipelineCommon,
+			terrainEntity->getComponent< terrain::TerrainComponentData >()->getTerrain(),
+			materials ? (hf::Heightfield::LySplat | hf::Heightfield::LyIndex) : 0
+		);
 		if (!heightfield)
 		{
 			log::error << L"Minimap rasterizer failed; unable to read heightfield of terrain \"" << terrainEntity->getName() << L"\"." << Endl;
@@ -482,11 +689,11 @@ Ref< drawing::Image > MinimapRasterizer::rasterize(editor::IPipelineCommon* pipe
 		const Vector4 origin = terrainEntity->getTransform().translation();
 		const Vector4 halfExtent = heightfield->getWorldExtent() * 0.5_simd;
 
-		for (int32_t y = 0; y < size; ++y)
-		{
+		forEachParallel(size, [&](size_t row) {
 			if (isCancelled())
-				return nullptr;
+				return;
 
+			const int32_t y = (int32_t)row;
 			const float tz = asset->m_bounds.mx.y - (y + 0.5f) * sz - origin.z();
 			for (int32_t x = 0; x < size; ++x)
 			{
@@ -494,10 +701,19 @@ Ref< drawing::Image > MinimapRasterizer::rasterize(editor::IPipelineCommon* pipe
 				if (std::abs(tx) > halfExtent.x() || std::abs(tz) > halfExtent.z() || !heightfield->getWorldCut(tx, tz))
 					continue;
 
+				const float th = heightfield->getWorldHeight(tx, tz) + origin.y();
 				float& h = terrainHeights[x + y * size];
-				h = std::max< float >(h, heightfield->getWorldHeight(tx, tz) + origin.y());
+				if (th <= h)
+					continue;
+
+				h = th;
+				if (materials)
+					terrainMaterials[x + y * size] = worldMaterialColor(heightfield, tx, tz, asset->m_materialColors).toColor4ub();
 			}
-		}
+		});
+
+		if (isCancelled())
+			return nullptr;
 	}
 
 	// Terrain is tinted over the land's range of heights, which starts at the ocean.
@@ -517,11 +733,11 @@ Ref< drawing::Image > MinimapRasterizer::rasterize(editor::IPipelineCommon* pipe
 	const float heightRange = std::max(highHeight - lowHeight, std::numeric_limits< float >::epsilon());
 
 	// Terrain covers models beneath it and the ocean covers everything beneath its elevation.
-	for (int32_t y = 0; y < size; ++y)
-	{
+	forEachParallel(size, [&](size_t row) {
 		if (isCancelled())
-			return nullptr;
+			return;
 
+		const int32_t y = (int32_t)row;
 		for (int32_t x = 0; x < size; ++x)
 		{
 			const float th = terrainHeights[x + y * size];
@@ -540,7 +756,12 @@ Ref< drawing::Image > MinimapRasterizer::rasterize(editor::IPipelineCommon* pipe
 				color = asset->m_oceanColor;
 			else if (th != c_noHeight && th >= mh)
 			{
-				const Color4f terrainColor = lerp(asset->m_terrainLowColor, asset->m_terrainHighColor, Scalar(std::clamp((th - lowHeight) / heightRange, 0.0f, 1.0f)));
+				Color4f terrainColor = lerp(asset->m_terrainLowColor, asset->m_terrainHighColor, Scalar(std::clamp((th - lowHeight) / heightRange, 0.0f, 1.0f)));
+				if (materials)
+				{
+					const Color4f material = Color4f::fromColor4ub(terrainMaterials[x + y * size]);
+					terrainColor = terrainColor * (1.0_simd - material.getAlpha()) + material;
+				}
 				color = lerp(terrainColor, asset->m_contourColor, Scalar(lineCoverage(th, std::round(th / asset->m_contourInterval) * asset->m_contourInterval, g, 1.0f)));
 			}
 			else
@@ -551,7 +772,10 @@ Ref< drawing::Image > MinimapRasterizer::rasterize(editor::IPipelineCommon* pipe
 
 			image->setPixelUnsafe(x, y, color.rgb1());
 		}
-	}
+	});
+
+	if (isCancelled())
+		return nullptr;
 
 	if (outStatistics)
 	{

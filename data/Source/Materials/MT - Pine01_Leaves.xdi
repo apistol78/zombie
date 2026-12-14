@@ -50,6 +50,11 @@
 					<optional>true</optional>
 				</item>
 				<item>
+					<id>{BB9BD084-AAC9-406B-921B-41FDD533B988}</id>
+					<name>Height</name>
+					<optional>true</optional>
+				</item>
+				<item>
 					<id>{5E226B83-0061-4026-B5B7-ED42DBF63446}</id>
 					<name>Inherit</name>
 					<optional>true</optional>
@@ -77,6 +82,11 @@
 				<item>
 					<id>{B3745189-7FD6-48F0-A2AC-E5769DA17166}</id>
 					<name>Specular</name>
+					<optional>true</optional>
+				</item>
+				<item>
+					<id>{F723039A-F76D-4EEE-A2EC-7FCEE66DEC7A}</id>
+					<name>Translucency</name>
 					<optional>true</optional>
 				</item>
 				<item>
@@ -144,7 +154,7 @@
 			<external>{1D907D66-8DAA-47E4-8566-11FDC8CDE29B}</external>
 			<type>Texture2D</type>
 		</item>
-		<item type="traktor.render.BundleSplit" version="traktor.render.Node:1">
+		<item type="traktor.render.BundleSplit" version="1,traktor.render.Node:1">
 			<id>{6071B3DF-D813-6943-9FB3-212038A24354}</id>
 			<comment/>
 			<position>
@@ -154,8 +164,11 @@
 			<names>
 				<item>TexCoord</item>
 			</names>
+			<ids>
+				<item>{D596E4E4-1A78-4D80-BD6B-6DEEF934EDEC}</item>
+			</ids>
 		</item>
-		<item type="traktor.render.BundleUnite" version="traktor.render.Node:1">
+		<item type="traktor.render.BundleUnite" version="1,traktor.render.Node:1">
 			<id>{455E9F6C-AAA6-524B-89C8-754D8C29F0E7}</id>
 			<comment><![CDATA[Append selected texcoord channel.]]></comment>
 			<position>
@@ -165,8 +178,12 @@
 			<names>
 				<item>TexCoord</item>
 			</names>
+			<ids>
+				<item>{EEB495BD-DE7F-4DE8-943A-7E9B220B927F}</item>
+			</ids>
+			<outputId>{EEB495BD-DE7F-4DE8-953A-7E9B220B927F}</outputId>
 		</item>
-		<item type="traktor.render.BundleSplit" version="traktor.render.Node:1">
+		<item type="traktor.render.BundleSplit" version="1,traktor.render.Node:1">
 			<id>{BE2343FA-A8A5-5F44-BF88-D0C4A01CE1A6}</id>
 			<comment/>
 			<position>
@@ -181,6 +198,14 @@
 				<item>TexCoord1</item>
 				<item>VertexColor</item>
 			</names>
+			<ids>
+				<item>{D596E4E4-1A78-4D80-BD6B-6DEEF934EDEC}</item>
+				<item>{D596E4E4-1A78-4D80-BE6B-6DEEF934EDEC}</item>
+				<item>{D596E4E4-1A78-4D80-BF6B-6DEEF934EDEC}</item>
+				<item>{D596E4E4-1A78-4D80-C06B-6DEEF934EDEC}</item>
+				<item>{D596E4E4-1A78-4D80-C16B-6DEEF934EDEC}</item>
+				<item>{D596E4E4-1A78-4D80-C26B-6DEEF934EDEC}</item>
+			</ids>
 		</item>
 		<item type="traktor.render.Scalar" version="traktor.render.Node:1">
 			<id>{EC29B15E-9AE3-4FD1-9253-CF5C3E9C5D8A}</id>
@@ -189,7 +214,7 @@
 				<first>1187</first>
 				<second>40</second>
 			</position>
-			<value>1</value>
+			<value>2</value>
 		</item>
 		<item type="traktor.render.Scalar" version="traktor.render.Node:1">
 			<id>{625E45BF-C149-5A44-B17E-5BF4729BB68F}</id>
@@ -257,6 +282,15 @@
 					<name>Output</name>
 				</item>
 			</outputPins>
+		</item>
+		<item type="traktor.render.Scalar" version="traktor.render.Node:1">
+			<id>{E018DCFB-3A57-47E8-97EA-0920036A3F1E}</id>
+			<comment/>
+			<position>
+				<first>1187</first>
+				<second>412</second>
+			</position>
+			<value>1</value>
 		</item>
 	</nodes>
 	<edges>
@@ -402,16 +436,6 @@
 		</item>
 		<item type="traktor.render.Edge" version="1">
 			<source>
-				<node ref="/object/nodes/item[15]"/>
-				<id>{D33F8931-C90C-4EBA-8A04-A31D3E08FAB7}</id>
-			</source>
-			<destination>
-				<node ref="/object/nodes/item[2]"/>
-				<id>{B3745189-7FD6-48F0-A2AC-E5769DA17166}</id>
-			</destination>
-		</item>
-		<item type="traktor.render.Edge" version="1">
-			<source>
 				<node ref="/object/nodes/item"/>
 				<id>{9AE16BB1-EB68-45A0-A878-8D01C210082B}</id>
 			</source>
@@ -448,6 +472,16 @@
 			<destination>
 				<node ref="/object/nodes/item[16]"/>
 				<id>{DD48160A-8CA8-2447-B7B4-23032D32CBB8}</id>
+			</destination>
+		</item>
+		<item type="traktor.render.Edge" version="1">
+			<source>
+				<node ref="/object/nodes/item[17]"/>
+				<id>{D33F8931-C90C-4EBA-8A04-A31D3E08FAB7}</id>
+			</source>
+			<destination>
+				<node ref="/object/nodes/item[2]"/>
+				<id>{B3745189-7FD6-48F0-A2AC-E5769DA17166}</id>
 			</destination>
 		</item>
 	</edges>

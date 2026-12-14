@@ -35,8 +35,8 @@
 			<id>{7D096DB3-1167-264B-90CB-FB3B301F9FAA}</id>
 			<comment/>
 			<position>
-				<first>779</first>
-				<second>465</second>
+				<first>762</first>
+				<second>472</second>
 			</position>
 			<name>VertexAttributes</name>
 			<optional>false</optional>
@@ -67,8 +67,8 @@
 			<id>{E9ECA3B8-578F-A54A-B743-B6CF45F4B889}</id>
 			<comment/>
 			<position>
-				<first>827</first>
-				<second>401</second>
+				<first>826</first>
+				<second>388</second>
 			</position>
 			<value>0.5</value>
 		</item>
@@ -147,6 +147,11 @@
 					<optional>true</optional>
 				</item>
 				<item>
+					<id>{BB9BD084-AAC9-406B-921B-41FDD533B988}</id>
+					<name>Height</name>
+					<optional>true</optional>
+				</item>
+				<item>
 					<id>{5E226B83-0061-4026-B5B7-ED42DBF63446}</id>
 					<name>Inherit</name>
 					<optional>true</optional>
@@ -174,6 +179,11 @@
 				<item>
 					<id>{B3745189-7FD6-48F0-A2AC-E5769DA17166}</id>
 					<name>Specular</name>
+					<optional>true</optional>
+				</item>
+				<item>
+					<id>{F723039A-F76D-4EEE-A2EC-7FCEE66DEC7A}</id>
+					<name>Translucency</name>
 					<optional>true</optional>
 				</item>
 				<item>
@@ -212,6 +222,15 @@
 			</position>
 			<name>VertexAttributes</name>
 			<optional>false</optional>
+		</item>
+		<item type="traktor.render.Scalar" version="traktor.render.Node:1">
+			<id>{E0D226DF-558B-46F2-8B3C-D15F163EC54A}</id>
+			<comment/>
+			<position>
+				<first>832</first>
+				<second>430</second>
+			</position>
+			<value>0</value>
 		</item>
 	</nodes>
 	<edges>
@@ -343,6 +362,16 @@
 			<destination>
 				<node ref="/object/nodes/item[11]"/>
 				<id>{90D3E596-1415-4837-89CF-F3507AAAE050}</id>
+			</destination>
+		</item>
+		<item type="traktor.render.Edge" version="1">
+			<source>
+				<node ref="/object/nodes/item[14]"/>
+				<id>{D33F8931-C90C-4EBA-8A04-A31D3E08FAB7}</id>
+			</source>
+			<destination>
+				<node ref="/object/nodes/item[11]"/>
+				<id>{F723039A-F76D-4EEE-A2EC-7FCEE66DEC7A}</id>
 			</destination>
 		</item>
 	</edges>

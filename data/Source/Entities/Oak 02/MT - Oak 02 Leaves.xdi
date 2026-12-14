@@ -50,6 +50,11 @@
 					<optional>true</optional>
 				</item>
 				<item>
+					<id>{BB9BD084-AAC9-406B-921B-41FDD533B988}</id>
+					<name>Height</name>
+					<optional>true</optional>
+				</item>
+				<item>
 					<id>{5E226B83-0061-4026-B5B7-ED42DBF63446}</id>
 					<name>Inherit</name>
 					<optional>true</optional>
@@ -80,6 +85,11 @@
 					<optional>true</optional>
 				</item>
 				<item>
+					<id>{F723039A-F76D-4EEE-A2EC-7FCEE66DEC7A}</id>
+					<name>Translucency</name>
+					<optional>true</optional>
+				</item>
+				<item>
 					<id>{ECADF42E-FB90-4F53-9B99-7129FF825B9A}</id>
 					<name>VertexAttributes</name>
 					<optional>true</optional>
@@ -99,12 +109,12 @@
 		</item>
 		<item type="traktor.render.Scalar" version="traktor.render.Node:1">
 			<id>{5FBBB1CD-3FAB-3C40-B6CB-AB49A9FAB765}</id>
-			<comment/>
+			<comment><![CDATA[Decal response 1 + translucency 0.6]]></comment>
 			<position>
 				<first>1022</first>
 				<second>950</second>
 			</position>
-			<value>1</value>
+			<value>2</value>
 		</item>
 		<item type="traktor.render.Scalar" version="traktor.render.Node:1">
 			<id>{E45B46FC-E8C9-E944-9EEB-959E6688C95F}</id>
@@ -146,8 +156,8 @@
 			<id>{E496C3A4-EF20-EA47-8F79-771B7793A096}</id>
 			<comment/>
 			<position>
-				<first>960</first>
-				<second>1391</second>
+				<first>957</first>
+				<second>1425</second>
 			</position>
 			<fragmentGuid>{8A29AC32-D6F1-1B47-B847-85A1452566C4}</fragmentGuid>
 			<inputPins>
@@ -168,8 +178,8 @@
 			<id>{24E5E573-4551-1544-A100-22DA9314C479}</id>
 			<comment/>
 			<position>
-				<first>978</first>
-				<second>1327</second>
+				<first>975</first>
+				<second>1361</second>
 			</position>
 			<name>VertexAttributes</name>
 			<optional>false</optional>
@@ -292,6 +302,15 @@
 			</position>
 			<name>VertexAttributes</name>
 			<optional>false</optional>
+		</item>
+		<item type="traktor.render.Scalar" version="traktor.render.Node:1">
+			<id>{EE69FD2A-7A9B-4F73-B794-15E450615DEA}</id>
+			<comment/>
+			<position>
+				<first>1031</first>
+				<second>1310</second>
+			</position>
+			<value>1</value>
 		</item>
 	</nodes>
 	<edges>
@@ -473,6 +492,16 @@
 			<destination>
 				<node ref="/object/nodes/item[11]"/>
 				<id>{D596E4E4-1A78-4D80-BC6B-6DEEF934EDEC}</id>
+			</destination>
+		</item>
+		<item type="traktor.render.Edge" version="1">
+			<source>
+				<node ref="/object/nodes/item[19]"/>
+				<id>{D33F8931-C90C-4EBA-8A04-A31D3E08FAB7}</id>
+			</source>
+			<destination>
+				<node ref="/object/nodes/item[2]"/>
+				<id>{F723039A-F76D-4EEE-A2EC-7FCEE66DEC7A}</id>
 			</destination>
 		</item>
 	</edges>

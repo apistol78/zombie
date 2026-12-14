@@ -53,7 +53,7 @@
 			<navMesh>{2D79D2A0-411F-400D-A1C1-D8F7AD5C45DF}</navMesh>
 		</item>
 		<item type="traktor.world.FogComponentData" version="5">
-			<mediumColor>0.341176, 0.290196, 0.203922, 1</mediumColor>
+			<mediumColor>0.686275, 0.564706, 0.364706, 1</mediumColor>
 			<mediumDensity>0.3</mediumDensity>
 			<mediumShader>{18A8E64F-6181-4434-B1A7-017D8C9A3552}</mediumShader>
 			<distanceFogEnable>false</distanceFogEnable>
@@ -71,8 +71,9 @@
 		<item type="zombie.StoryWorldComponentData">
 			<refreshInterval>1</refreshInterval>
 		</item>
-		<item type="zombie.NpcWorldComponentData">
+		<item type="zombie.NpcWorldComponentData" version="1">
 			<settings>{6E9AD100-0000-4000-8000-000000000020}</settings>
+			<roads>{00000000-0000-0000-0000-000000000000}</roads>
 		</item>
 		<item type="zombie.InteractionWorldComponentData">
 		</item>
@@ -272,7 +273,7 @@
 							</state>
 							<transform>
 								<translation>0, 0, 0, 0</translation>
-								<rotation>0, 1, 0, 0</rotation>
+								<rotation>0, 1, 0, -0</rotation>
 							</transform>
 							<components/>
 							<entityData>{3A518A8A-569B-40A6-AF3D-55468F3E34B1}</entityData>
@@ -352,7 +353,7 @@
 							</state>
 							<transform>
 								<translation>16, 0, 16, 0</translation>
-								<rotation>0, 1, 0, 0</rotation>
+								<rotation>0, 1, 0, -0</rotation>
 							</transform>
 							<components/>
 							<entityData>{6867002B-B0EC-4920-9CE0-6D7B6C055EAE}</entityData>
@@ -400,7 +401,7 @@
 							</state>
 							<transform>
 								<translation>40, 0, 16, 0</translation>
-								<rotation>0, 1, 0, 0</rotation>
+								<rotation>0, 1, 0, -0</rotation>
 							</transform>
 							<components/>
 							<entityData>{95EE2636-ADC0-4E73-9D84-6043A346DE3D}</entityData>
@@ -528,7 +529,7 @@
 							</state>
 							<transform>
 								<translation>88, 0, 0, 0</translation>
-								<rotation>0, 1, 0, 0</rotation>
+								<rotation>0, 1, 0, -0</rotation>
 							</transform>
 							<components/>
 							<entityData>{7FD468C5-2A7E-4D34-820F-70486715C6BE}</entityData>
@@ -624,7 +625,7 @@
 							</state>
 							<transform>
 								<translation>72, -4, -24, 0</translation>
-								<rotation>0, 1, 0, 0</rotation>
+								<rotation>0, 1, 0, -0</rotation>
 							</transform>
 							<components/>
 							<entityData>{6867002B-B0EC-4920-9CE0-6D7B6C055EAE}</entityData>
@@ -736,7 +737,7 @@
 							</state>
 							<transform>
 								<translation>32, -4, -40, 0</translation>
-								<rotation>0, 1, 0, 0</rotation>
+								<rotation>0, 1, 0, -0</rotation>
 							</transform>
 							<components/>
 							<entityData>{297DFA08-7003-4338-8992-14B49D11CC90}</entityData>
@@ -863,7 +864,7 @@
 							</state>
 							<transform>
 								<translation>192, 0, 0, 0</translation>
-								<rotation>0, 1, 0, 0</rotation>
+								<rotation>0, 1, 0, -0</rotation>
 							</transform>
 							<components/>
 							<entityData>{33A13FD8-8129-46C4-BCA4-AAE181285B10}</entityData>
@@ -1235,7 +1236,7 @@
 							</state>
 							<transform>
 								<translation>46.75, 2.589, 13.63, 0</translation>
-								<rotation>0, 1, 0, 0</rotation>
+								<rotation>0, 1, 0, -0</rotation>
 							</transform>
 							<components/>
 							<entityData>{36ABDCEF-8205-E04A-B82C-4838309FB809}</entityData>
@@ -1315,7 +1316,7 @@
 							</state>
 							<transform>
 								<translation>53.75, 2.606, -2.37, 0</translation>
-								<rotation>0, 1, 0, 0</rotation>
+								<rotation>0, 1, 0, -0</rotation>
 							</transform>
 							<components/>
 							<entityData>{36ABDCEF-8205-E04A-B82C-4838309FB809}</entityData>
@@ -2083,7 +2084,7 @@
 							</state>
 							<transform>
 								<translation>63.75, -4.157, -41.25, 0</translation>
-								<rotation>0, 0.995146, 0, 0.098405</rotation>
+								<rotation>0, 0.995147, 0, 0.098405</rotation>
 							</transform>
 							<components/>
 							<entityData>{37BBC1E0-9AB0-8240-9F89-FEC5A163EC36}</entityData>
@@ -2179,7 +2180,7 @@
 							</state>
 							<transform>
 								<translation>40.75, -1.437, -42.18, 0</translation>
-								<rotation>0, 1, 0, 0</rotation>
+								<rotation>0, 1, 0, -0</rotation>
 							</transform>
 							<components/>
 							<entityData>{36ABDCEF-8205-E04A-B82C-4838309FB809}</entityData>
@@ -2451,7 +2452,7 @@
 							</state>
 							<transform>
 								<translation>181.25, -0.014, -17.75, 0</translation>
-								<rotation>-0.06487, -0.988861, 0.131622, 0.02491</rotation>
+								<rotation>-0.06487, -0.988862, 0.131622, 0.02491</rotation>
 							</transform>
 							<components/>
 							<entityData>{47F34CF7-300C-1E42-B8A3-86F6D5303DE9}</entityData>
@@ -3656,7 +3657,7 @@
 							</state>
 							<transform>
 								<translation>70.640701, -3.85406, -31.968367, 0</translation>
-								<rotation>-0.012884, -0.999189, -0.003892, 0.037936</rotation>
+								<rotation>-0.012884, -0.99919, -0.003892, 0.037936</rotation>
 							</transform>
 							<components/>
 							<entityData>{7E2A9C11-4B3D-4A6E-9C2F-1A2B3C4D5E04}</entityData>
@@ -4060,7 +4061,7 @@
 							</state>
 							<transform>
 								<translation>56.5, -0.55, 15, 0</translation>
-								<rotation>0, 1, 0, 0</rotation>
+								<rotation>0, 1, 0, -0</rotation>
 							</transform>
 							<components>
 								<item type="zombie.ItemContainerComponentData">
@@ -4132,7 +4133,7 @@
 							</state>
 							<transform>
 								<translation>99.5, -0.01, -1, 0</translation>
-								<rotation>0, 1, 0, 0</rotation>
+								<rotation>0, 1, 0, -0</rotation>
 							</transform>
 							<components>
 								<item type="zombie.ItemContainerComponentData">
@@ -4204,7 +4205,7 @@
 							</state>
 							<transform>
 								<translation>140, -16.030001, 2.5, 0</translation>
-								<rotation>0, 1, 0, 0</rotation>
+								<rotation>0, 1, 0, -0</rotation>
 							</transform>
 							<components>
 								<item type="zombie.ItemContainerComponentData">
@@ -4276,7 +4277,7 @@
 							</state>
 							<transform>
 								<translation>173.5, -0.02, -15.5, 0</translation>
-								<rotation>0, 1, 0, 0</rotation>
+								<rotation>0, 1, 0, -0</rotation>
 							</transform>
 							<components>
 								<item type="zombie.ItemContainerComponentData">
@@ -4312,7 +4313,7 @@
 							</state>
 							<transform>
 								<translation>184, -0.38, -15, 0</translation>
-								<rotation>0, 1, 0, 0</rotation>
+								<rotation>0, 1, 0, -0</rotation>
 							</transform>
 							<components>
 								<item type="zombie.ItemContainerComponentData">
@@ -4348,7 +4349,7 @@
 							</state>
 							<transform>
 								<translation>200, -0.38, 1, 0</translation>
-								<rotation>0, 1, 0, 0</rotation>
+								<rotation>0, 1, 0, -0</rotation>
 							</transform>
 							<components>
 								<item type="zombie.ItemContainerComponentData">
@@ -4600,7 +4601,7 @@
 							</state>
 							<transform>
 								<translation>0.5, 4.164152, -0.5, 0</translation>
-								<rotation>0, 1, 0, 0</rotation>
+								<rotation>0, 1, 0, -0</rotation>
 							</transform>
 							<components/>
 							<entityData>{8BD207AF-2277-514B-A378-D531495E8067}</entityData>
@@ -5752,7 +5753,7 @@
 							</state>
 							<transform>
 								<translation>166.5, 12.5033, -7.5, 0</translation>
-								<rotation>0, -0.999714, 0, 0.023894</rotation>
+								<rotation>0, -0.999715, 0, 0.023894</rotation>
 							</transform>
 							<components/>
 							<entityData>{66B2A602-74EE-F046-8DEB-64B795A2593A}</entityData>

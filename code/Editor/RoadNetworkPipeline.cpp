@@ -135,7 +135,6 @@ bool RoadNetworkPipeline::create(const editor::IPipelineSettings* settings, db::
 		return false;
 
 	m_assetPath = settings->getPropertyExcludeHash< std::wstring >(L"Pipeline.AssetPath", L"");
-	m_heightfieldCachePath = settings->getPropertyExcludeHash< std::wstring >(L"Pipeline.HeightfieldCache.Path", L"");
 	return true;
 }
 
@@ -181,7 +180,7 @@ bool RoadNetworkPipeline::buildOutput(
 		return false;
 	}
 
-	Ref< const hf::Heightfield > heightfield = hf::TileStorage::getShared(heightfieldInstance, heightfieldAsset, m_heightfieldCachePath)->readHeightfieldOverview(heightfieldAsset->getWorldExtent());
+	Ref< const hf::Heightfield > heightfield = hf::TileStorage::getShared(heightfieldInstance, heightfieldAsset, pipelineBuilder->getPersistentCache())->readHeightfieldOverview(heightfieldAsset->getWorldExtent());
 	if (!heightfield)
 	{
 		log::error << L"Road network pipeline failed; unable to read heightfield." << Endl;

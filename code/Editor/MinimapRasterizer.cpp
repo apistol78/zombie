@@ -72,6 +72,11 @@ public:
 		return m_pipelineCommon->getSourceDatabase();
 	}
 
+	virtual IPersistentCache* getPersistentCache() const override final
+	{
+		return m_pipelineCommon->getPersistentCache();
+	}
+
 	virtual world::World* getWorld() const override final
 	{
 		return nullptr;

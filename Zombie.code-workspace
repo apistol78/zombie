@@ -75,6 +75,56 @@
 						"$msCompile"
 					]
 				}
+			},
+
+			{
+				"label": "Profile: Attach to game",
+				"detail": "CPU sample the running game (Traktor.Runtime.App) until Ctrl+C or Profile: Stop, then open Hotspot",
+				"type": "process",
+				"command": "${workspaceFolder:zombie}/tools/profile.sh",
+				"args": [ "attach", "Traktor.Runtime.App" ],
+				"problemMatcher": [],
+				"presentation": { "panel": "dedicated", "focus": true, "clear": true }
+			},
+
+			{
+				"label": "Profile: Attach to process...",
+				"detail": "CPU sample a process picked from a list",
+				"type": "process",
+				"command": "${workspaceFolder:zombie}/tools/profile.sh",
+				"args": [ "attach", "${command:extension.pickNativeProcess}" ],
+				"problemMatcher": [],
+				"presentation": { "panel": "dedicated", "focus": true, "clear": true }
+			},
+
+			{
+				"label": "Profile: Launch editor",
+				"detail": "Start the editor on Zombie.workspace and CPU sample it from startup",
+				"type": "process",
+				"command": "${workspaceFolder:zombie}/tools/profile.sh",
+				"args": [ "editor" ],
+				"problemMatcher": [],
+				"presentation": { "panel": "dedicated", "focus": true, "clear": true }
+			},
+
+			{
+				"label": "Profile: Stop",
+				"detail": "End the recording in progress and open it; the process keeps running",
+				"type": "process",
+				"command": "${workspaceFolder:zombie}/tools/profile.sh",
+				"args": [ "stop" ],
+				"problemMatcher": [],
+				"presentation": { "reveal": "silent" }
+			},
+
+			{
+				"label": "Profile: Open last capture",
+				"detail": "Open the newest capture in profiles/ in Hotspot",
+				"type": "process",
+				"command": "${workspaceFolder:zombie}/tools/profile.sh",
+				"args": [ "open" ],
+				"problemMatcher": [],
+				"presentation": { "reveal": "silent" }
 			}
 		]
 	},

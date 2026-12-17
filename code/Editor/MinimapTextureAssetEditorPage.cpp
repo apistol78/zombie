@@ -41,8 +41,9 @@ namespace zombie
 class PreviewPipelineCommon : public editor::IPipelineCommon
 {
 public:
-	explicit PreviewPipelineCommon(db::Database* database)
+	explicit PreviewPipelineCommon(db::Database* database, IPersistentCache* cache)
 	:	m_database(database)
+	,	m_cache(cache)
 	{
 	}
 
@@ -56,8 +57,14 @@ public:
 		return m_database->getObjectReadOnly(instanceGuid);
 	}
 
+	virtual IPersistentCache* getPersistentCache() const override final
+	{
+		return m_cache;
+	}
+
 private:
 	db::Database* m_database;
+	IPersistentCache* m_cache;
 };
 
 	}
@@ -159,7 +166,7 @@ void MinimapTextureAssetEditorPage::updatePreview()
 	m_image = nullptr;
 
 	m_thread = ThreadManager::getInstance().create([=, this]() {
-		PreviewPipelineCommon pipelineCommon(m_editor->getSourceDatabase());
+		PreviewPipelineCommon pipelineCommon(m_editor->getSourceDatabase(), m_editor->getPersistentCache());
 		Timer timer;
 		m_image = m_rasterizer->rasterize(&pipelineCommon, asset, &m_cancelled, &m_statistics);
 		m_duration = timer.getElapsedTime();

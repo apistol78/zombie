@@ -21,6 +21,11 @@ on:
     # finish, so tonight's engine changes are usually picked up the same night.
     - cron: '0 4 * * *'
   workflow_dispatch:
+    inputs:
+      clean_cache:
+        description: Build every asset from scratch, ignoring the pipeline cache
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -101,6 +106,9 @@ jobs:
     needs: check
     if: needs.check.outputs.build == 'true'
     runs-on: windows-latest
+    # GitHub's default is 6 hours. A hung build (a pipeline deadlock wedged the
+    # 2026-12-15 nightly at "Compressing texture...") should fail long before that.
+    timeout-minutes: 120
     env:
       # Traktor lives in traktor\ inside the workspace: its sources at the commit of the
       # Traktor build used, with that build's binaries on top. Set for the whole job, since
@@ -150,8 +158,64 @@ jobs:
       shell: cmd
       run: scripts\autobuild-code-win64.bat
 
+    # The pipeline caches imported models on the timestamp of their source file, which a
+    # checkout sets to the current time. Derive it from the content instead, so it only
+    # changes when the file does.
+    - name: Set stable asset timestamps
+      shell: python
+      run: |
+        import os, subprocess
+
+        files = subprocess.run(["git", "ls-files", "-s", "-z", "data"], check=True, capture_output=True).stdout
+        for entry in files.decode("utf-8").split("\0")[:-1]:
+            info, path = entry.split("\t", 1)
+            stamp = 946684800 + int(info.split()[1][:7], 16)  # Between 2000 and 2008.
+            os.utime(path, (stamp, stamp))
+
+    # The pipeline's file cache (Pipeline.FileCache.Path). Entries are keyed on their source
+    # content and the version of the pipeline class, so start from the newest cache. If a
+    # pipeline changed without a new version, run manually with clean_cache.
+    - name: Restore pipeline cache
+      if: ${{ !inputs.clean_cache }}
+      uses: actions/cache/restore@v5
+      with:
+        path: data/Temp/Caches/File
+        key: pipeline-win64-${{ github.run_id }}-${{ github.run_attempt }}
+        restore-keys: pipeline-win64-
+
+    # Times out before the job does, leaving time to save what was built.
     - name: Build
+      id: build
+      timeout-minutes: 100
       run: ./scripts/autobuild-win64.bat
+
+    # Nothing removes outdated entries, and GitHub keeps at most 10 GB of caches (about
+    # 14 GB before compression). Start over when it grows too large: removing only some
+    # entries isn't safe, since the pipeline fails on an entry whose children are missing.
+    - name: Limit pipeline cache size
+      if: ${{ !cancelled() && steps.build.outcome != 'skipped' }}
+      shell: python
+      run: |
+        import pathlib, shutil
+
+        limit = 12
+        cache = pathlib.Path("data/Temp/Caches/File")
+        size = sum(f.stat().st_size for f in cache.rglob("*") if f.is_file()) / 2**30
+        print(f"Pipeline cache is {size:.1f} GB.")
+        if size > limit:
+            print(f"::warning::Pipeline cache is {size:.1f} GB, over the limit of {limit} GB; the next build starts from an empty cache.")
+            shutil.rmtree(cache)
+            cache.mkdir()
+            (cache / "empty").touch()  # An empty cache isn't saved, and the old one would be restored again.
+
+    # Also after a failed build, so the next one continues from where it stopped. Caches
+    # can't be overwritten, hence a new key for each run; GitHub evicts the oldest.
+    - name: Save pipeline cache
+      if: ${{ !cancelled() && steps.build.outcome != 'skipped' }}
+      uses: actions/cache/save@v5
+      with:
+        path: data/Temp/Caches/File
+        key: pipeline-win64-${{ github.run_id }}-${{ github.run_attempt }}
 
     - name: Install NSIS
       uses: repolevedavaj/install-nsis@v1

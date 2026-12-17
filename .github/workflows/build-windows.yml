@@ -69,6 +69,29 @@ jobs:
       shell: cmd
       run: scripts\autobuild-code-win64.bat
 
+    # The pipeline caches imported models on the timestamp of their source file, which a
+    # checkout sets to the current time. Derive it from the content instead, so it only
+    # changes when the file does. Keep in step with nightly.yml, whose cache is used here.
+    - name: Set stable asset timestamps
+      shell: python
+      run: |
+        import os, subprocess
+
+        files = subprocess.run(["git", "ls-files", "-s", "-z", "data"], check=True, capture_output=True).stdout
+        for entry in files.decode("utf-8").split("\0")[:-1]:
+            info, path = entry.split("\t", 1)
+            stamp = 946684800 + int(info.split()[1][:7], 16)  # Between 2000 and 2008.
+            os.utime(path, (stamp, stamp))
+
+    # The pipeline's file cache, as saved by the nightly (see nightly.yml). Only restored here:
+    # saving one for every push would soon evict the nightly's from GitHub's 10 GB.
+    - name: Restore pipeline cache
+      uses: actions/cache/restore@v5
+      with:
+        path: data/Temp/Caches/File
+        key: pipeline-win64-${{ github.run_id }}-${{ github.run_attempt }}
+        restore-keys: pipeline-win64-
+
     - name: Build
       run: ./scripts/autobuild-win64.bat
 

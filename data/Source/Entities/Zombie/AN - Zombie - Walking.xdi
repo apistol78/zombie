@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<object type="traktor.animation.AnimationAsset" version="11">
+<object type="traktor.animation.AnimationAsset" version="13,traktor.editor.Asset:1">
 	<fileName>Entities/Zombie/Zombie - Walking.blend</fileName>
+	<sourceHash>3481191163</sourceHash>
 	<targetSkeleton>{00000000-0000-0000-0000-000000000000}</targetSkeleton>
 	<rigNameTranslation>{00000000-0000-0000-0000-000000000000}</rigNameTranslation>
 	<take>mixamo.com</take>
 	<scale>1.2, 1.2, 1.2, 1</scale>
 	<translate>0, 0, 0, 0</translate>
-	<removeLocomotion>true</removeLocomotion>
-	<removeLocomotionJoint>Hips</removeLocomotionJoint>
+	<removeMotionJoint>Hips</removeMotionJoint>
+	<removeTranslation>true</removeTranslation>
+	<removeRotation>false</removeRotation>
 	<maxDuration>0</maxDuration>
 </object>

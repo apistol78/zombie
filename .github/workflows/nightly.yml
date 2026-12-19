@@ -4,7 +4,7 @@ name: Nightly Release
 # single, permanent pre-release tagged "nightly".
 #
 # That release is created once and only ever edited afterwards; the rolling
-# "nightly" tag is moved onto the new commit and the asset is replaced in
+# "nightly" tag is moved onto the new commit and the assets are replaced in
 # place. Deleting and recreating it would republish it instead, and GitHub
 # raises a release event on every publish - watchers subscribed to releases
 # would be notified each night and the release would reappear in the dashboard
@@ -217,25 +217,10 @@ jobs:
         path: data/Temp/Caches/File
         key: pipeline-win64-${{ github.run_id }}-${{ github.run_attempt }}
 
-    - name: Install NSIS
-      uses: repolevedavaj/install-nsis@v1
-      with:
-        nsis-version: '3.12'
-
+    # Inno Setup is part of the runner image. It writes Zombie-nightly-win64.exe and the
+    # data it installs as Zombie-nightly-win64-<n>.bin, see installer.iss.
     - name: Installer
-      uses: joncloud/makensis-action@v4.1
-      with:
-        script-file: ./scripts/installer.nsi
-
-    - name: Name installer
-      shell: pwsh
-      run: |
-        $ErrorActionPreference = 'Stop'
-        if (-not (Test-Path -LiteralPath 'Zombie Setup.exe')) {
-          throw 'Installer was not produced, missing "Zombie Setup.exe"'
-        }
-        Copy-Item -LiteralPath 'Zombie Setup.exe' -Destination Zombie-nightly-win64.exe
-        Write-Host ('Installer is {0:N1} MB' -f ((Get-Item -LiteralPath Zombie-nightly-win64.exe).Length / 1MB))
+      run: iscc /Qp /FZombie-nightly-win64 scripts\installer.iss
 
     - name: Upload nightly assets
       uses: actions/upload-artifact@v4
@@ -244,7 +229,7 @@ jobs:
         if-no-files-found: error
         retention-days: 7
         compression-level: 0
-        path: Zombie-nightly-win64.exe
+        path: Zombie-nightly-win64*
 
   release:
     name: Publish nightly release
@@ -284,6 +269,7 @@ jobs:
         | Asset | Contents |
         | ----- | -------- |
         | Zombie-nightly-win64.exe | Windows installer. |
+        | Zombie-nightly-win64-*.bin | Data for the installer; download all of them to the same folder as it. |
 
         These are untested automated builds, and this release is replaced in
         place every night.
@@ -301,11 +287,14 @@ jobs:
         fi
 
         # Edit in place, never delete and recreate, so that only the very first
-        # publish of this release is ever announced. The asset name is fixed, so
-        # --clobber leaves nothing stale behind.
+        # publish of this release is ever announced. The number of .bin assets varies
+        # with the size of the game, so remove any that tonight's build didn't produce.
         if gh release view "$TAG" >/dev/null 2>&1; then
           echo "Updating the existing $TAG release"
           gh release upload "$TAG" dist/* --clobber
+          for asset in $(gh release view "$TAG" --json assets --jq '.assets[].name'); do
+            [ -e "dist/$asset" ] || gh release delete-asset "$TAG" "$asset" --yes
+          done
           gh release edit "$TAG" \
             --title "Zombie nightly $(date -u +'%Y-%m-%d')" \
             --notes-file notes.md \

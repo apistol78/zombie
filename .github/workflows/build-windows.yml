@@ -95,21 +95,12 @@ jobs:
     - name: Build
       run: ./scripts/autobuild-win64.bat
 
-    - name: Install NSIS
-      uses: repolevedavaj/install-nsis@v1
-      with:
-        nsis-version: '3.12'
-
-    - name: Print NSIS version
-      run: makensis -VERSION
-
+    # Inno Setup is part of the runner image.
     - name: Installer
-      uses: joncloud/makensis-action@v4.1
-      with:
-        script-file: ./scripts/installer.nsi
+      run: iscc /Qp scripts\installer.iss
 
     - name: Archive
       uses: actions/upload-artifact@v4
       with:
         name: Installer
-        path: 'Zombie Setup.exe'
+        path: 'Zombie Setup*'

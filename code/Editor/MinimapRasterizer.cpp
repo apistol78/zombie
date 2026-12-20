@@ -343,7 +343,7 @@ Ref< hf::Heightfield > readHeightfield(editor::IPipelineCommon* pipelineCommon, 
 	if (!heightfieldAsset)
 		return nullptr;
 
-	const hf::TileStorage tileStorage(heightfieldInstance, heightfieldAsset);
+	const hf::TileStorage tileStorage(heightfieldInstance, heightfieldAsset, pipelineCommon->getPersistentCache());
 	const Vector4& worldExtent = heightfieldAsset->getWorldExtent();
 	return tileStorage.readHeightfieldOverview(worldExtent, hf::TileStorage::calculateOverviewSize(tileStorage.readSize(), worldExtent.x()), channels);
 }

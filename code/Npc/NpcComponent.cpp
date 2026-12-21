@@ -383,6 +383,20 @@ bool NpcComponent::getRoad(int32_t& outRoad, int32_t& outAt, int32_t& outDir) co
 	return m_road >= 0;
 }
 
+void NpcComponent::park(bool parked)
+{
+	if (parked == m_parked || m_dead || !m_owner)
+		return;
+
+	m_parked = parked;
+
+	physics::AiCharacterComponent* character = m_character;
+	if (!character)
+		character = m_owner->getComponent< physics::AiCharacterComponent >();
+	if (character)
+		character->setEnable(!parked);
+}
+
 void NpcComponent::drawDebug(runtime::DebugLayer* debug, const Vector4& position) const
 {
 	if (m_debugColor.getAlpha() <= 0.0f)

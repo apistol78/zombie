@@ -115,6 +115,12 @@
 		<item type="traktor.input.InReadValue">
 			<valueId>ID_KEY_Z</valueId>
 		</item>
+		<item type="traktor.input.InReadValue">
+			<valueId>ID_KEY_LEFT</valueId>
+		</item>
+		<item type="traktor.input.InReadValue">
+			<valueId>ID_KEY_RIGHT</valueId>
+		</item>
 	</inputNodes>
 	<positions>
 		<item>
@@ -479,6 +485,38 @@
 				<y>3240</y>
 			</position>
 		</item>
+		<item>
+			<object ref="/object/inputNodes/item[26]"/>
+			<position>
+				<x>120</x>
+				<y>3380</y>
+			</position>
+		</item>
+		<item>
+			<object type="traktor.input.InputStateData">
+				<source ref="/object/inputNodes/item[26]"/>
+			</object>
+			<position>
+				<x>820</x>
+				<y>3380</y>
+			</position>
+		</item>
+		<item>
+			<object ref="/object/inputNodes/item[27]"/>
+			<position>
+				<x>120</x>
+				<y>3520</y>
+			</position>
+		</item>
+		<item>
+			<object type="traktor.input.InputStateData">
+				<source ref="/object/inputNodes/item[27]"/>
+			</object>
+			<position>
+				<x>820</x>
+				<y>3520</y>
+			</position>
+		</item>
 	</positions>
 	<sourceData type="traktor.input.InputMappingSourceData">
 		<sourceData>
@@ -663,6 +701,26 @@
 				</second>
 			</item>
 			<item>
+				<first>ID_KEY_LEFT</first>
+				<second type="traktor.input.GenericInputSourceData" version="4">
+					<category>Keyboard</category>
+					<controlType>KeyLeft</controlType>
+					<analogue>false</analogue>
+					<normalize>false</normalize>
+					<index>-1</index>
+				</second>
+			</item>
+			<item>
+				<first>ID_KEY_RIGHT</first>
+				<second type="traktor.input.GenericInputSourceData" version="4">
+					<category>Keyboard</category>
+					<controlType>KeyRight</controlType>
+					<analogue>false</analogue>
+					<normalize>false</normalize>
+					<index>-1</index>
+				</second>
+			</item>
+			<item>
 				<first>ID_ATTACK</first>
 				<second type="traktor.input.GenericInputSourceData" version="4">
 					<category>Mouse</category>
@@ -735,6 +793,14 @@
 			<item>
 				<first>STATE_FREE_CAM</first>
 				<second ref="/object/positions/item[45]/object"/>
+			</item>
+			<item>
+				<first>STATE_FREE_CAM_NEXT</first>
+				<second ref="/object/positions/item[49]/object"/>
+			</item>
+			<item>
+				<first>STATE_FREE_CAM_PREV</first>
+				<second ref="/object/positions/item[47]/object"/>
 			</item>
 			<item>
 				<first>STATE_GOD_MODE</first>

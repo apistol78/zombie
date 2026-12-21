@@ -10,40 +10,108 @@ import(traktor)
 -- Scripts/Npc/Characters).
 --
 -- While it is on, the mouse turns it and W/A/S/D fly it along where it looks, Shift for faster.
--- The player is left standing where they were -- not moved, not shooting -- and the night goes
--- on around them. The world streams around the camera (WorldLayer focuses the entity streaming
--- on Camera0), so flying far enough takes the cells around the player out with it.
+-- Left and right arrow jump it to the previous or next person in the world. The player is parked
+-- where they were -- not moved, not falling, not shooting -- and the night goes on around them;
+-- switching it off then puts the player where the camera is. The world streams around the
+-- camera (WorldLayer focuses the entity streaming on Camera0), so flying far enough takes the
+-- cells around the player out with it.
 --
 -- Defines the class if Main has not yet -- this is #using'd by Main, so it is loaded first --
 -- and Main's own `Main = Main or class(...)` then carries on with the same table.
 
 Main = Main or class("Main", Stage)
 
+-- Two-argument atan; math.atan2 was folded into math.atan.
+local atan2 < const > = math.atan2 or math.atan
+
 local FREE_CAM_SPEED < const > = 8.0       -- m/s...
 local FREE_CAM_FAST < const > = 40.0       -- ...and with Shift held
 local FREE_CAM_PITCH < const > = 1.55      -- radians up or down, just short of straight
 local LOOK_SENSITIVITY < const > = 0.005   -- radians per pixel of mouse motion, as the player's
 
+local GROUND_REACH < const > = 1000.0      -- how far below the camera a floor is looked for (m)
+local GROUND_CLEAR < const > = 0.05        -- the player is stood this far above it (m)
+
+local CYCLE_BACK < const > = 4.0           -- the camera lands this far behind a person...
+local CYCLE_UP < const > = 2.5             -- ...this far above their feet...
+local CYCLE_LOOK < const > = 1.5           -- ...looking at this height on them (m)
+local CYCLE_CLEAR < const > = 0.3          -- kept this far off whatever is between them (m)
+
+-- Static world only, so neither a character nor the player is taken for a floor or a wall.
+local STATIC < const > = traktor.physics.QueryFilter(0x00000001)
+
 -- Switch the free camera on or off. It sets off from exactly where the view is -- the eye,
--- looking along the aim -- so switching it on does not move the picture, and switching it off
--- hands the view straight back to the eye. The player stops where they stand: nothing moves
--- the character while it is on, and the body is told it is no longer walking.
+-- looking along the aim -- so switching it on does not move the picture. The player stops where
+-- they stand: nothing moves the character while it is on, and the body is told it is no longer
+-- walking. Switching it off stands the player where the camera is (_leaveFreeCam), so the view
+-- stays put that way too.
 function Main:_toggleFreeCam()
 	if self._freeCam ~= nil then
+		self:_leaveFreeCam()
 		self._freeCam = nil
 	else
+		local eye < const > = self:eye().xyz1
+		local feet < const > = (self._humanoid ~= nil) and self._humanoid.transform.translation.y or 0.0
 		self._freeCam = {
-			position = self:eye().xyz1,
+			position = eye,
 			heading = self._heading,
-			pitch = self._pitch
+			pitch = self._pitch,
+			-- Kept to stand the player back up under the camera at the end. Read off the
+			-- eye rather than Main's EYE_OFFSET, which is local to Main.
+			eyeHeight = eye.y - feet,
+			target = nil,       -- the person the arrows last went to (_cycleFreeCam)
+			targetName = nil
 		}
 		self._running = false
+		-- Parked, not left to stand: the ground streams around the camera, so once it is far
+		-- enough off the terrain under the player is gone and they would fall the whole time.
+		-- A disabled controller neither falls nor collides, and comes back to a dead stop.
+		if self._character ~= nil then
+			self._character.enabled = false
+		end
 		if self._poseController ~= nil then
 			self._poseController:setParameterValue("moving", false)
 			self._poseController:setParameterValue("jump", false)
 		end
 	end
 	self:_updateCheatLabel()
+end
+
+-- Stand the player under the free camera, at the height that puts the eye where the camera is
+-- and facing the way it looks. In the air they drop from there as from a jump. With the camera
+-- skimming the ground, closer to it than the eye height, they stand on the ground instead of
+-- being put into it. With nothing at all below the camera, which is it having flown down into
+-- a hillside, they are put on top of the ground over it. Assigning the entity's transform is
+-- what moves the character controller's body and turns its head (as Main:resolve's arrival).
+function Main:_leaveFreeCam()
+	if self._humanoid == nil or self._character == nil then
+		return
+	end
+	local cam < const > = self._freeCam
+	local p < const > = cam.position
+	local y = p.y - cam.eyeHeight
+	local pm < const > = self.environment.physics.physicsManager
+	if pm ~= nil then
+		local down < const > = Vector4(0.0, -1.0, 0.0, 0.0)
+		local below < const > = pm:queryRay(p, down, GROUND_REACH, STATIC, true)
+		if below ~= nil then
+			y = math.max(y, below.position.y + GROUND_CLEAR)
+		else
+			local over < const > = pm:queryRay(Vector4(p.x, p.y + GROUND_REACH, p.z, 1.0), down, GROUND_REACH, STATIC, true)
+			if over ~= nil then
+				y = over.position.y + GROUND_CLEAR
+			end
+		end
+	end
+	self._humanoid.transform = Transform(
+		Vector4(p.x, y, p.z, 1.0),
+		Quaternion.fromEulerAngles(cam.heading, 0.0, 0.0)
+	)
+	-- After the move: enabling puts the body back where the entity now stands.
+	self._character.enabled = true
+	self._heading = self._character.headAngle
+	self._pitch = math.max(self._pitchMin, math.min(self._pitchMax, cam.pitch))
+	self._eyeY = nil
 end
 
 -- One simulation step of the free camera, from Main:update in place of the player's movement.
@@ -53,6 +121,13 @@ function Main:_updateFreeCam(dt)
 		return
 	end
 	local cam < const > = self._freeCam
+
+	-- Left and right arrow, edge-triggered as the other debug keys.
+	if mapping:isStatePressed("STATE_FREE_CAM_NEXT") then
+		self:_cycleFreeCam(1)
+	elseif mapping:isStatePressed("STATE_FREE_CAM_PREV") then
+		self:_cycleFreeCam(-1)
+	end
 
 	-- The same look as the player's own (see Main:update): STATE_LOOK_* are per-step mouse
 	-- deltas in pixels, so not scaled by dt, and pitch grows downward.
@@ -68,6 +143,78 @@ function Main:_updateFreeCam(dt)
 	local strafe < const > = mapping:getStateValue("STATE_MOVE_X")
 	local speed < const > = mapping:isStateDown("STATE_SPRINT") and FREE_CAM_FAST or FREE_CAM_SPEED
 	cam.position = cam.position + (forward * move - right * strafe) * (speed * dt)
+end
+
+-- Jump the free camera to the next living person (step 1) or the one before (step -1): a few
+-- metres behind and above them, looking at them, and pulled in along the line to them if a
+-- wall or a hillside is in the way. The people are the world's own list of characters with an
+-- actor (NpcWorldComponent:getPeople), so zombies are not on it and travellers are while they
+-- are about. The camera remembers whom it went to, and the next press carries on from there in
+-- that list; the first goes to its first or last.
+function Main:_cycleFreeCam(step)
+	local people < const > = (self._npcWorld ~= nil) and self._npcWorld:getPeople() or nil
+	if people == nil then
+		return
+	end
+	local cam < const > = self._freeCam
+
+	local alive = {}
+	local at = nil
+	for i = 0, people.size - 1 do
+		local e < const > = people:get(i)
+		local npc < const > = e:getComponent(zombie.NpcComponent)
+		if npc ~= nil and npc.health > 0.0 then
+			alive[#alive + 1] = { entity = e, npc = npc }
+			if e == cam.target then
+				at = #alive
+			end
+		end
+	end
+	if #alive == 0 then
+		return
+	end
+	local pick
+	if at == nil then
+		pick = alive[(step > 0) and 1 or #alive]
+	else
+		pick = alive[(at - 1 + step) % #alive + 1]
+	end
+
+	-- Behind is against the way they face, level. A point, not a direction: an entity's
+	-- translation comes back with w = 0.
+	local tf < const > = pick.entity.transform
+	local feet < const > = tf.translation.xyz1
+	local facing = tf.rotation * Vector4(0.0, 0.0, 1.0, 0.0)
+	facing = Vector4(facing.x, 0.0, facing.z, 0.0)
+	local flat < const > = facing.length
+	if flat > 0.001 then
+		facing = facing * (1.0 / flat)
+	else
+		facing = Vector4(0.0, 0.0, 1.0, 0.0)
+	end
+	local look < const > = feet + Vector4(0.0, CYCLE_LOOK, 0.0, 0.0)
+	local want < const > = feet + Vector4(0.0, CYCLE_UP, 0.0, 0.0) - facing * CYCLE_BACK
+
+	local toCam < const > = want - look
+	local dist < const > = toCam.length
+	local dir < const > = toCam * (1.0 / dist)
+	local position = want
+	local pm < const > = self.environment.physics.physicsManager
+	if pm ~= nil then
+		local hit < const > = pm:queryRay(look, dir, dist, STATIC, true)
+		if hit ~= nil then
+			local reach < const > = math.max(0.0, (hit.position - look).length - CYCLE_CLEAR)
+			position = look + dir * reach
+		end
+	end
+
+	local d < const > = look - position
+	cam.position = position
+	cam.heading = atan2(d.x, d.z)
+	cam.pitch = math.max(-FREE_CAM_PITCH, math.min(FREE_CAM_PITCH, atan2(-d.y, math.sqrt(d.x * d.x + d.z * d.z))))
+	cam.target = pick.entity
+	cam.targetName = (pick.npc.name ~= "") and pick.npc.name or pick.npc.class
+	self:_updateCheatLabel()
 end
 
 -- Stand Camera0 where the free camera is, from Main:postUpdate in place of the eye.

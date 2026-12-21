@@ -187,6 +187,7 @@ private:
 	AlignedVector< Blow > m_blows;
 	float m_playerDamage = 0.0f;
 	Ref< world::Entity > m_player;
+	Ref< world::Entity > m_camera;
 	RefArray< NpcComponent > m_npcs;
 	AlignedVector< Member > m_crowd;
 	SmallMap< const world::Entity*, uint32_t > m_crowdIndex;
@@ -195,6 +196,8 @@ private:
 
 	void dealBlows();
 
+	/*! Characters far from the camera are parked, as the ground streams around it. */
+	void park();
 
 	void snapshot(world::Entity* entity, Member& outMember) const;
 

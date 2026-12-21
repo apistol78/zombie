@@ -83,7 +83,7 @@ void HumanComponent::update(const world::UpdateParams& update)
 	}
 	if (m_dead)
 		return;
-	if (m_npcWorld->inCutscene())
+	if (m_parked || m_npcWorld->inCutscene())
 	{
 		hold(deltaTime);
 		return;

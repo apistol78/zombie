@@ -149,6 +149,11 @@ public:
 	/*! Point of the roads walked towards; false if it has not joined them. */
 	bool getRoad(int32_t& outRoad, int32_t& outAt, int32_t& outDir) const;
 
+	/*! Held where it stands, its controller neither falling nor colliding; a corpse is left alone. */
+	void park(bool parked);
+
+	bool isParked() const { return m_parked; }
+
 	/*! Draw what the brain is doing, and the route it follows, at position. */
 	void drawDebug(runtime::DebugLayer* debug, const Vector4& position) const;
 
@@ -254,6 +259,7 @@ protected:
 	Ref< ai::MoveQueryResult > m_pathResult;
 	Ref< ai::MoveQuery > m_pathQuery;
 	bool m_rising = false;
+	bool m_parked = false;
 	bool m_haveCoastStep = false;
 	Vector4 m_coastStep = Vector4::zero();
 

@@ -54,7 +54,8 @@
 -- compass and the map that point the way -- more of this class, in a script of its own.
 #using \{D1A10000-0000-4000-8000-000000000006}
 
--- Scripts/FreeCam: the debug camera Z lets loose from the player.
+-- Scripts/FreeCam: the debug camera Z lets loose from the player; the arrows jump it between
+-- people, and switching it off stands the player where it is.
 #using \{F7EEC4A0-0000-4000-8000-000000000001}
 
 import(traktor)
@@ -659,7 +660,9 @@ function Main:_updateCheatLabel()
 		table.insert(on, "INFINITE AMMO")
 	end
 	if self._freeCam ~= nil then
-		table.insert(on, "FREE CAM")
+		-- With the person the arrows last jumped it to, if any (Scripts/FreeCam).
+		local name < const > = self._freeCam.targetName
+		table.insert(on, (name ~= nil) and ("FREE CAM: " .. name) or "FREE CAM")
 	end
 	self._lblCheats:setText(table.concat(on, " + "))
 end
@@ -2445,11 +2448,11 @@ function Main:update(info)
 	self._orchestrator:update(dt)
 
 	-- Cheat shortcuts: G toggles god mode, H toggles infinite ammunition, K kills every
-	-- zombie in the world and Z lets the camera loose (Scripts/FreeCam). All four are
-	-- edge-triggered, so holding the key fires once. Deliberately below the
-	-- game-over and paused returns above, so none of them does anything while the frame is
-	-- frozen. Not tied to the movement block below either, since they work with or without a
-	-- character.
+	-- zombie in the world and Z lets the camera loose (Scripts/FreeCam, which also reads the
+	-- arrow keys while it is on). All four are edge-triggered, so holding the key fires once.
+	-- Deliberately below the game-over and paused returns above, so none of them does
+	-- anything while the frame is frozen. Not tied to the movement block below either, since
+	-- they work with or without a character.
 	do
 		local mapping = self.environment.input.inputMapping
 		if mapping ~= nil then

@@ -54,7 +54,7 @@
 		</item>
 		<item type="traktor.world.FogComponentData" version="5">
 			<mediumColor>0.454902, 0.509804, 0.584314, 0.976471</mediumColor>
-			<mediumDensity>0.02</mediumDensity>
+			<mediumDensity>0.005</mediumDensity>
 			<mediumShader>{19421CF6-B660-B94D-9802-497591548F8B}</mediumShader>
 			<distanceFogEnable>true</distanceFogEnable>
 			<fogDistance>30</fogDistance>
@@ -452,7 +452,7 @@
 							</state>
 							<transform>
 								<translation>0, 3.319462, 21.97621, 0</translation>
-								<rotation>0, 0.990216, -0.139543, 0</rotation>
+								<rotation>-0, -0.990216, 0.139543, 0</rotation>
 							</transform>
 							<components>
 								<item type="traktor.world.CameraComponentData">
@@ -483,25 +483,6 @@
 							</transform>
 							<components/>
 							<entityData>{BCF74021-58D3-B24A-8E73-BEC797740D24}</entityData>
-						</item>
-						<item type="traktor.world.EntityData" version="3">
-							<id>{2C8E5A17-9F43-4D6B-A7E2-5B1C3D8F0A64}</id>
-							<name>Irradiance</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>true</resident>
-							</state>
-							<transform>
-								<translation>-7.75, 0, -7.75, 0</translation>
-								<rotation>0, 0, 0, 1</rotation>
-							</transform>
-							<components>
-								<item type="traktor.world.VolumeComponentData">
-									<size>1008, 200, 1008, 0</size>
-								</item>
-							</components>
 						</item>
 						<item type="traktor.world.EntityData" version="3">
 							<id>{C0FFEE00-0000-4000-8000-000000000001}</id>
@@ -4421,1287 +4402,6 @@
 									<place>{D1A20000-0000-4000-8000-000000000406}</place>
 								</item>
 							</components>
-						</item>
-					</entityData>
-				</item>
-			</components>
-		</item>
-		<item type="traktor.world.EntityData" version="3">
-			<id>{CB9D38CF-9C48-4577-A523-B73A50DC1990}</id>
-			<name>Villagers</name>
-			<state>
-				<visible>true</visible>
-				<dynamic>true</dynamic>
-				<locked>false</locked>
-				<resident>false</resident>
-			</state>
-			<transform>
-				<translation>0, 0, 0, 0</translation>
-				<rotation>0, 0, 0, 1</rotation>
-			</transform>
-			<components>
-				<item type="traktor.world.GroupComponentData">
-					<entityData>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{ECAB4409-7F1B-4673-A290-AC3FEF14795A}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-19.5, 79.531418, 22.5, 0</translation>
-								<rotation>0, -0.756118, 0, 0.654435</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route type="traktor.world.PropertyEntityReference">
-										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
-									</route>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000206}</item>
-											<count>8</count>
-										</item>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000205}</item>
-											<count>1</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{D1A20000-0000-4000-8000-000000000300}</actor>
-								</item>
-							</components>
-							<entityData>{033C927E-6A0E-2648-824F-9F7CF1F45E4B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{8D384372-9780-44CE-916A-84AD7E85ACDB}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-8.753733, 31.226021, 37.12706, 0</translation>
-								<rotation>0, 0.806644, 0, 0.591038</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route type="traktor.world.PropertyEntityReference">
-										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
-									</route>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000206}</item>
-											<count>30</count>
-										</item>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000204}</item>
-											<count>1</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{D1A20000-0000-4000-8000-000000000302}</actor>
-								</item>
-							</components>
-							<entityData>{033C927E-6A0E-2648-824F-9F7CF1F45E4B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{4327EC93-6BA9-42EA-B023-48CF201BDF8B}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>2.500102, 29.467972, 39.229111, 0</translation>
-								<rotation>0, -0.002852, 0, 0.999996</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route type="traktor.world.PropertyEntityReference">
-										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
-									</route>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000205}</item>
-											<count>1</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{D1A20000-0000-4000-8000-000000000301}</actor>
-								</item>
-							</components>
-							<entityData>{033C927E-6A0E-2648-824F-9F7CF1F45E4B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{8B23BC53-38C7-493A-AF7B-5850E8D4FD9C}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-9.511063, 76.539436, 47.237057, 0</translation>
-								<rotation>0, 1, 0, 0.000796</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route type="traktor.world.PropertyEntityReference">
-										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
-									</route>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000206}</item>
-											<count>3</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{D1A20000-0000-4000-8000-000000000307}</actor>
-								</item>
-							</components>
-							<entityData>{033C927E-6A0E-2648-824F-9F7CF1F45E4B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{BB843AA0-DC2E-4BCE-B170-79A5FD2C4C64}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-60, 84.589935, 13, 0</translation>
-								<rotation>0, 0.389418, 0, 0.921061</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route/>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000206}</item>
-											<count>20</count>
-										</item>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000203}</item>
-											<count>12</count>
-										</item>
-										<item>
-											<item>{D1A10000-0000-4000-8000-00000000020B}</item>
-											<count>1</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{D1A20000-0000-4000-8000-000000000303}</actor>
-								</item>
-							</components>
-							<entityData>{033C927E-6A0E-2648-824F-9F7CF1F45E4B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{D6F2D166-995C-4EAD-B158-0FE7DB6A0ACE}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-9.867889, 78.735672, 12.736729, 0</translation>
-								<rotation>0, -0.397636, 0, 0.917543</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route/>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000205}</item>
-											<count>2</count>
-										</item>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000204}</item>
-											<count>1</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{D1A20000-0000-4000-8000-000000000306}</actor>
-								</item>
-							</components>
-							<entityData>{033C927E-6A0E-2648-824F-9F7CF1F45E4B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{EB72D8B3-912C-4D18-90AC-FB82D5102FF3}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>6.669136, 79.314629, 0.089157, 0</translation>
-								<rotation>0, -0.863969, 0, 0.503545</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route type="traktor.world.PropertyEntityReference">
-										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
-									</route>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000206}</item>
-											<count>5</count>
-										</item>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000203}</item>
-											<count>6</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{D1A20000-0000-4000-8000-000000000308}</actor>
-								</item>
-							</components>
-							<entityData>{033C927E-6A0E-2648-824F-9F7CF1F45E4B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{730F5D2F-418D-47C1-8334-86E4E6D9A27D}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-6, 78.705673, 22, 0</translation>
-								<rotation>0, 0.479426, 0, 0.877582</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route type="traktor.world.PropertyEntityReference">
-										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
-									</route>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000206}</item>
-											<count>1</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{D1A20000-0000-4000-8000-000000000309}</actor>
-								</item>
-							</components>
-							<entityData>{033C927E-6A0E-2648-824F-9F7CF1F45E4B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{6E1DCE14-C497-455E-8071-546AC1D41622}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>1.377197, 78.709312, 15.629938, 0</translation>
-								<rotation>0, 0.841471, 0, 0.540302</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route type="traktor.world.PropertyEntityReference">
-										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
-									</route>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000204}</item>
-											<count>1</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{D1A20000-0000-4000-8000-000000000305}</actor>
-								</item>
-							</components>
-							<entityData>{033C927E-6A0E-2648-824F-9F7CF1F45E4B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{88F6F264-FC88-4CC2-AE3C-129F0C91F8C1}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-22.264423, 75.884674, 50.598434, 0</translation>
-								<rotation>0, 0.717356, 0, 0.696707</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route/>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000205}</item>
-											<count>1</count>
-										</item>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000204}</item>
-											<count>1</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{D1A20000-0000-4000-8000-000000000304}</actor>
-								</item>
-							</components>
-							<entityData>{033C927E-6A0E-2648-824F-9F7CF1F45E4B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{3286724A-C92A-4E97-A19A-54FB9F10CD8A}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-57.834015, 83.414307, 16.4531, 0</translation>
-								<rotation>0, 0.932039, 0, 0.362358</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route/>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000206}</item>
-											<count>12</count>
-										</item>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000202}</item>
-											<count>1</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{D1A20000-0000-4000-8000-00000000030A}</actor>
-								</item>
-							</components>
-							<entityData>{033C927E-6A0E-2648-824F-9F7CF1F45E4B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{8925DE52-8FA8-2F47-B5CF-9319E597E4FE}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-78.454903, 91.601074, 63.585205, 0</translation>
-								<rotation>0, 0.932039, 0, 0.362358</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route/>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000206}</item>
-											<count>12</count>
-										</item>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000202}</item>
-											<count>1</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{D1A20000-0000-4000-8000-00000000030A}</actor>
-								</item>
-							</components>
-							<entityData>{033C927E-6A0E-2648-824F-9F7CF1F45E4B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{5464940D-66DD-C942-BF5B-19F939382174}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-103.630791, 87.94561, 100.955063, 0</translation>
-								<rotation>0, 0.932039, 0, 0.362358</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route/>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000206}</item>
-											<count>12</count>
-										</item>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000202}</item>
-											<count>1</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{D1A20000-0000-4000-8000-00000000030A}</actor>
-								</item>
-							</components>
-							<entityData>{033C927E-6A0E-2648-824F-9F7CF1F45E4B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{4CAF3107-2CC2-4558-8415-250D9242FA03}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-24.616055, 83.693108, -3.28604, 0</translation>
-								<rotation>0, 0.350496, 0, 0.936564</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route type="traktor.world.PropertyEntityReference">
-										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
-									</route>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000206}</item>
-											<count>6</count>
-										</item>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000203}</item>
-											<count>10</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{D1A20000-0000-4000-8000-00000000030C}</actor>
-								</item>
-							</components>
-							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{4C1A9B39-00D8-5C49-A570-C926D2CE813C}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-28.523951, 36.096989, 12.581773, 0</translation>
-								<rotation>0, 0.347065, 0, 0.937841</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route type="traktor.world.PropertyEntityReference">
-										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
-									</route>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000206}</item>
-											<count>6</count>
-										</item>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000203}</item>
-											<count>10</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{D1A20000-0000-4000-8000-00000000030C}</actor>
-								</item>
-							</components>
-							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{B010EC7A-C2D4-6641-B8E0-8A29A3CCE4E9}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-17.364813, 79.269386, 21.901653, 0</translation>
-								<rotation>0, 0.350496, 0, 0.936564</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route type="traktor.world.PropertyEntityReference">
-										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
-									</route>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000206}</item>
-											<count>6</count>
-										</item>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000203}</item>
-											<count>10</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{D1A20000-0000-4000-8000-00000000030C}</actor>
-								</item>
-							</components>
-							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{DB0CD14F-E54D-4627-9D56-97B704B7A9A3}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>14, 74.32486, 24, 0</translation>
-								<rotation>0, -0.707107, 0, 0.707107</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route type="traktor.world.PropertyEntityReference">
-										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
-									</route>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000203}</item>
-											<count>8</count>
-										</item>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000205}</item>
-											<count>1</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{D1A20000-0000-4000-8000-00000000030B}</actor>
-								</item>
-							</components>
-							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{61080706-A520-844F-BA07-4C842C808F85}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-0.740305, 31.453339, 31.313637, 0</translation>
-								<rotation>0, -0.707361, 0, 0.706852</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route type="traktor.world.PropertyEntityReference">
-										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
-									</route>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000203}</item>
-											<count>8</count>
-										</item>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000205}</item>
-											<count>1</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{D1A20000-0000-4000-8000-00000000030B}</actor>
-								</item>
-							</components>
-							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{AA86E3ED-4FA8-D34F-80A2-10B0A44304BF}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-12.579797, 78.940064, 37.928532, 0</translation>
-								<rotation>0, -0.707107, 0, 0.707107</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route type="traktor.world.PropertyEntityReference">
-										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
-									</route>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000203}</item>
-											<count>8</count>
-										</item>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000205}</item>
-											<count>1</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{D1A20000-0000-4000-8000-00000000030B}</actor>
-								</item>
-							</components>
-							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{72E148E0-5ACD-4C42-97B0-D8CD055B6CDF}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-18.975912, 78.940064, 43.719101, 0</translation>
-								<rotation>0, -0.707107, 0, 0.707107</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route type="traktor.world.PropertyEntityReference">
-										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
-									</route>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000203}</item>
-											<count>8</count>
-										</item>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000205}</item>
-											<count>1</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{D1A20000-0000-4000-8000-00000000030B}</actor>
-								</item>
-							</components>
-							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{90E77EFB-154F-4C4D-AB01-5656DC548810}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-18.185871, 76.950119, 44.698929, 0</translation>
-								<rotation>0, -0.707107, 0, 0.707107</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route type="traktor.world.PropertyEntityReference">
-										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
-									</route>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000203}</item>
-											<count>8</count>
-										</item>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000205}</item>
-											<count>1</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{D1A20000-0000-4000-8000-00000000030B}</actor>
-								</item>
-							</components>
-							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{70338D63-B4E4-1846-A88E-A27486FA25AD}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-30.423544, 78.940064, 65.615334, 0</translation>
-								<rotation>0, -0.707107, 0, 0.707107</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route type="traktor.world.PropertyEntityReference">
-										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
-									</route>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000203}</item>
-											<count>8</count>
-										</item>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000205}</item>
-											<count>1</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{D1A20000-0000-4000-8000-00000000030B}</actor>
-								</item>
-							</components>
-							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{57D3CAFA-491B-EF4C-BB4C-05094FC883ED}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-44.637344, 78.667831, 77.907402, 0</translation>
-								<rotation>0, -0.707107, 0, 0.707107</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route type="traktor.world.PropertyEntityReference">
-										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
-									</route>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000203}</item>
-											<count>8</count>
-										</item>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000205}</item>
-											<count>1</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{D1A20000-0000-4000-8000-00000000030B}</actor>
-								</item>
-							</components>
-							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{743C4CDC-B113-5C4A-BCA5-917AA604C141}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>21.920494, 66.448006, 90.329506, 0</translation>
-								<rotation>0, -0.707107, 0, 0.707107</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route/>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000203}</item>
-											<count>8</count>
-										</item>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000205}</item>
-											<count>1</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{D1A20000-0000-4000-8000-00000000030B}</actor>
-								</item>
-							</components>
-							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{100C1DB2-63F5-AD45-84A7-533A7BCB9F8B}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>27.296732, 73.408493, 10.28582, 0</translation>
-								<rotation>0, -0.707107, 0, 0.707107</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route type="traktor.world.PropertyEntityReference">
-										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
-									</route>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000203}</item>
-											<count>8</count>
-										</item>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000205}</item>
-											<count>1</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{15E01A28-58E5-F74F-B742-B88800C65677}</actor>
-								</item>
-							</components>
-							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{7CDACF36-D0ED-274F-92DE-0258584CA889}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-141.544785, 103.607788, 15.00823, 0</translation>
-								<rotation>0, -0.707107, 0, 0.707107</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route type="traktor.world.PropertyEntityReference">
-										<value>{E34D05EB-636E-4ECE-91D5-224F3496C055}</value>
-									</route>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000203}</item>
-											<count>8</count>
-										</item>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000205}</item>
-											<count>1</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{15E01A28-58E5-F74F-B742-B88800C65677}</actor>
-								</item>
-							</components>
-							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{F7407038-6A12-6045-B41E-F20123DC4271}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-102.336327, 86.906433, 102.238571, 0</translation>
-								<rotation>0, -0.707107, 0, 0.707107</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route type="traktor.world.PropertyEntityReference">
-										<value>{67D6A60F-6A95-4AFE-B10D-E53AAFB2682F}</value>
-									</route>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000203}</item>
-											<count>8</count>
-										</item>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000205}</item>
-											<count>1</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{15E01A28-58E5-F74F-B742-B88800C65677}</actor>
-								</item>
-							</components>
-							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{5783CF65-A2BF-0546-BE44-82E16C4EA080}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>11.58243, 57.492687, 123.88649, 0</translation>
-								<rotation>0, -0.707107, 0, 0.707107</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route type="traktor.world.PropertyEntityReference">
-										<value>{67D6A60F-6A95-4AFE-B10D-E53AAFB2682F}</value>
-									</route>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000203}</item>
-											<count>8</count>
-										</item>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000205}</item>
-											<count>1</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{15E01A28-58E5-F74F-B742-B88800C65677}</actor>
-								</item>
-							</components>
-							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{07EA4EF1-B4F6-C94E-88C6-742609CC217E}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>75.644432, 48.578903, 151.304169, 0</translation>
-								<rotation>0, -0.707107, 0, 0.707107</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route type="traktor.world.PropertyEntityReference">
-										<value>{67D6A60F-6A95-4AFE-B10D-E53AAFB2682F}</value>
-									</route>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000203}</item>
-											<count>8</count>
-										</item>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000205}</item>
-											<count>1</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{15E01A28-58E5-F74F-B742-B88800C65677}</actor>
-								</item>
-							</components>
-							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{3066A591-0BA5-7142-96D7-3D947F5B236A}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>117.026024, 74.807228, 167.952148, 0</translation>
-								<rotation>0, -0.707107, 0, 0.707107</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route type="traktor.world.PropertyEntityReference">
-										<value>{67D6A60F-6A95-4AFE-B10D-E53AAFB2682F}</value>
-									</route>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000203}</item>
-											<count>8</count>
-										</item>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000205}</item>
-											<count>1</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{15E01A28-58E5-F74F-B742-B88800C65677}</actor>
-								</item>
-							</components>
-							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{90E53D83-123A-4145-BCFC-485D5C594982}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>168.101807, 48.40657, 136.310196, 0</translation>
-								<rotation>0, -0.707107, 0, 0.707107</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route type="traktor.world.PropertyEntityReference">
-										<value>{67D6A60F-6A95-4AFE-B10D-E53AAFB2682F}</value>
-									</route>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000203}</item>
-											<count>8</count>
-										</item>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000205}</item>
-											<count>1</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{15E01A28-58E5-F74F-B742-B88800C65677}</actor>
-								</item>
-							</components>
-							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{87425650-E412-4247-BA88-1C9D1D8DE24D}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>185.066788, 48.489273, 132.909027, 0</translation>
-								<rotation>0, -0.707107, 0, 0.707107</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route type="traktor.world.PropertyEntityReference">
-										<value>{67D6A60F-6A95-4AFE-B10D-E53AAFB2682F}</value>
-									</route>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000203}</item>
-											<count>8</count>
-										</item>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000205}</item>
-											<count>1</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{15E01A28-58E5-F74F-B742-B88800C65677}</actor>
-								</item>
-							</components>
-							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{73E32057-43C2-754A-8142-7C1F092A334F}</id>
-							<name>Npc</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>180.123001, 55.243408, 115.350128, 0</translation>
-								<rotation>0, -0.707107, 0, 0.707107</rotation>
-							</transform>
-							<components>
-								<item type="zombie.NpcComponentData" version="1">
-									<brain>Human</brain>
-									<route type="traktor.world.PropertyEntityReference">
-										<value>{67D6A60F-6A95-4AFE-B10D-E53AAFB2682F}</value>
-									</route>
-									<travel>false</travel>
-								</item>
-								<item type="zombie.ItemContainerComponentData">
-									<entries>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000203}</item>
-											<count>8</count>
-										</item>
-										<item>
-											<item>{D1A10000-0000-4000-8000-000000000205}</item>
-											<count>1</count>
-										</item>
-									</entries>
-								</item>
-								<item type="zombie.ActorComponentData">
-									<actor>{15E01A28-58E5-F74F-B742-B88800C65677}</actor>
-								</item>
-							</components>
-							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
 						</item>
 					</entityData>
 				</item>
@@ -10320,1514 +9020,6 @@
 			</components>
 		</item>
 		<item type="traktor.world.EntityData" version="3">
-			<id>{FF88B2C1-7070-9E45-8996-D9E63E151007}</id>
-			<name>Routes</name>
-			<state>
-				<visible>true</visible>
-				<dynamic>true</dynamic>
-				<locked>false</locked>
-				<resident>true</resident>
-			</state>
-			<transform>
-				<translation>0, 0, 0, 0</translation>
-				<rotation>0, 0, 0, 1</rotation>
-			</transform>
-			<components>
-				<item type="traktor.world.GroupComponentData">
-					<entityData>
-						<item type="traktor.world.EntityData" version="3">
-							<id>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</id>
-							<name>Route - Village</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>true</resident>
-							</state>
-							<transform>
-								<translation>0, 29.607891, 0, 0</translation>
-								<rotation>0, 0, 0, 1</rotation>
-							</transform>
-							<components>
-								<item type="zombie.RouteComponentData" version="1">
-									<mode>Enclosure</mode>
-									<pause>2.5</pause>
-								</item>
-								<item type="traktor.world.GroupComponentData">
-									<entityData>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{8F6110AF-78AD-4790-A8F7-3CE45AF6BD62}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>18.08486, 52.847893, 47.50687, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{8DC632AB-8758-460A-8EC8-26826EE91C10}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>20.294844, 53.788239, 52.550449, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{455527C0-A580-4982-AC5B-BEDAD8E1E3B9}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>14.922485, 52.821335, 53.303059, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{A41F8882-B885-436E-8809-DC59500B644A}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>10.795524, 53.154976, 51.158791, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{B8BF5958-F7F9-4A4C-989E-1A14420719DC}</id>
-											<name>Waypoint 2</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-7.073112, 52.72789, 50.485699, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{D00A93BC-CD8E-48AB-BB94-E08273F4B06F}</id>
-											<name>Waypoint 3</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-14.023562, 52.737892, 46.70837, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{020F444A-21B6-4346-B2E3-5E4390F3F545}</id>
-											<name>Waypoint 4</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-32.400272, 52.827889, 41.088581, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{7D60B177-868E-4CEA-BA9F-F095877A2809}</id>
-											<name>Waypoint 5</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-32.174912, 53.674439, 23.024414, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{C30C406F-B8C9-4EFD-A045-C305DF40EBD3}</id>
-											<name>Waypoint 5</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-47.560272, 52.927895, 3.521508, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{9849D24B-A6F8-416A-BBF5-11A31143F286}</id>
-											<name>Waypoint 6</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-46.967125, 52.827889, -11.087227, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{3640FB74-3E90-440D-8D5E-A56782AF3404}</id>
-											<name>Waypoint 6</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-23.091835, 52.827889, -14.919881, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{7301AE89-DD38-4D45-BC31-010805508FA9}</id>
-											<name>Waypoint 6</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-7.292582, 52.827889, -13.33644, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{0E84244D-145D-4404-87FA-DCEA10A30537}</id>
-											<name>Waypoint 7</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>0.533187, 52.927895, -5.789538, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{78037F74-C617-4AA9-904F-7CB690742E04}</id>
-											<name>Waypoint 8</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>18.804115, 52.607895, -2.21149, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{8D02FF22-4B1C-4510-BF8C-CFACA3B6883F}</id>
-											<name>Waypoint 9</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>37.77, 52.847893, 3.381986, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{7D9DC481-D355-44C5-B067-85E69C932A3E}</id>
-											<name>Waypoint 9</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>35.387394, 52.847893, 23.748405, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{2DF9A486-AC96-4FDA-BC34-C8824FEEE262}</id>
-											<name>Waypoint 9</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>16.536106, 52.847893, 24.046465, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-									</entityData>
-								</item>
-								<item type="traktor.scene.MarkerEntityComponentData" version="3">
-									<texture>{7C131FAD-E194-0645-BAC7-36359A1C8B34}</texture>
-									<mode>ChildrenFilled</mode>
-									<offset>1</offset>
-									<size>0.5</size>
-									<alpha>0.6</alpha>
-								</item>
-							</components>
-						</item>
-						<item type="traktor.world.EntityData" version="3">
-							<id>{E34D05EB-636E-4ECE-91D5-224F3496C055}</id>
-							<name>Route - Woodpath 1</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>true</resident>
-							</state>
-							<transform>
-								<translation>0, 29.607891, 0, 0</translation>
-								<rotation>0, 0, 0, 1</rotation>
-							</transform>
-							<components>
-								<item type="zombie.RouteComponentData" version="1">
-									<mode>Path</mode>
-									<pause>4</pause>
-								</item>
-								<item type="traktor.world.GroupComponentData">
-									<entityData>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{9BD8BE61-661F-4B43-82E2-288DD2668717}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>14, 52.347893, 18, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{64CAC031-62A1-44C5-A460-4191651CB780}</id>
-											<name>Waypoint 2</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>12.883293, 52.537895, 10.433929, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{A49A3CE4-40CD-4245-81A6-CEC9B117E7A3}</id>
-											<name>Waypoint 3</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>2.090412, 52.697891, 12.190932, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{11BA5B4F-C91D-48BF-9933-D29DF268C608}</id>
-											<name>Waypoint 3</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-2.961116, 52.697891, 1.962307, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{00F4E919-6CB5-4B8E-8ED1-C3B916004F92}</id>
-											<name>Waypoint 3</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>2.37934, 52.697891, -2.732721, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{79E64CB9-54A6-4BA2-ABFD-DFDDE75FF782}</id>
-											<name>Waypoint 3</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-6.778773, 52.697891, -1.894955, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{5D0F2848-23D9-4B2E-8C8F-793C0D7AA5D8}</id>
-											<name>Waypoint 3</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-8.113977, 52.697891, -26.956242, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{1D356ECD-4B81-48A2-93A5-8678DE7F6545}</id>
-											<name>Waypoint 3</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-7.353408, 52.697891, -55.654243, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{5FADCD28-9BDE-4D85-AC20-456CF0CA4024}</id>
-											<name>Waypoint 3</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-6.843734, 52.697891, -97.081345, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{4EDBE991-7800-450A-A7FF-C1C3C85B8F6C}</id>
-											<name>Waypoint 3</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-21.664372, 52.697891, -100.359573, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{4F91B7A4-D262-4615-AEAD-89EF3A622363}</id>
-											<name>Waypoint 3</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-29.752071, 52.697891, -118.08139, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{BE444F64-71C2-4D16-B607-251F883C7C6A}</id>
-											<name>Waypoint 3</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-33.615738, 52.697891, -130.427704, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{9D6F0BD4-061E-4335-8DAE-36A5B91B8866}</id>
-											<name>Waypoint 3</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-30.189774, 52.697891, -133.725723, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{3E640BC9-E3B6-49AB-B7E4-B111B4574144}</id>
-											<name>Waypoint 3</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-20.221931, 52.697891, -135.185181, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{18D81BC9-0361-4D01-A98B-6E387395B154}</id>
-											<name>Waypoint 3</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-11.821031, 52.697891, -127.724442, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{4799DEC1-4115-4886-887B-8EB98F038306}</id>
-											<name>Waypoint 3</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>1.620481, 52.697891, -122.288368, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{21BF5C74-E10A-4FBC-8B79-A0ACCFF43F39}</id>
-											<name>Waypoint 3</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>8.811424, 52.697891, -115.753578, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{7F597E06-13F6-46D2-98D1-CBB9AE044E42}</id>
-											<name>Waypoint 3</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>3.228471, 52.697891, -106.751236, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{C2D49510-FD49-4776-BBAE-282C9C48066C}</id>
-											<name>Waypoint 3</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-11.432291, 52.697891, -104.53083, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{BA2BA505-84DC-429A-8ABD-B7FD17C959AD}</id>
-											<name>Waypoint 3</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-17.383259, 52.697891, -77.038139, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{C517F212-A6DB-477F-8EBE-F3617C4E4502}</id>
-											<name>Waypoint 3</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-12.562999, 52.697891, -46.938103, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{9300B6A5-615A-4513-BC9E-18FBAC1F7729}</id>
-											<name>Waypoint 4</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-10.847472, 52.567894, 3.877899, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{E251ACCF-A76E-40E5-B9D3-D877A9553699}</id>
-											<name>Waypoint 4</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-24.535263, 52.567894, -5.824413, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{0435DC53-6696-46DE-B98F-718E19227FA8}</id>
-											<name>Waypoint 4</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-42.048939, 52.567894, -8.060454, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{E1B24F96-1B3F-4749-B12C-64BF67122F50}</id>
-											<name>Waypoint 4</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-60.003223, 49.901474, -6.891738, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{E153E4F3-49DA-4C2B-A0EB-398694CC3E87}</id>
-											<name>Waypoint 4</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-89.330948, 52.306519, -0.546462, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{A87E384E-4EAF-4260-B665-DA392203FFBE}</id>
-											<name>Waypoint 4</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-130.294037, 52.306519, 8.989968, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{32065A74-7994-4E05-AE05-E66D86EBCCA0}</id>
-											<name>Waypoint 4</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-142.069733, 57.083687, 10.462513, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-									</entityData>
-								</item>
-								<item type="traktor.scene.MarkerEntityComponentData" version="3">
-									<texture>{7C131FAD-E194-0645-BAC7-36359A1C8B34}</texture>
-									<mode>ChildrenConnected</mode>
-									<offset>1</offset>
-									<size>0.5</size>
-									<alpha>0.6</alpha>
-								</item>
-							</components>
-						</item>
-						<item type="traktor.world.EntityData" version="3">
-							<id>{67D6A60F-6A95-4AFE-B10D-E53AAFB2682F}</id>
-							<name>Route - Woodpath 2</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>true</resident>
-							</state>
-							<transform>
-								<translation>0, 29.607891, 0, 0</translation>
-								<rotation>0, 0, 0, 1</rotation>
-							</transform>
-							<components>
-								<item type="zombie.RouteComponentData" version="1">
-									<mode>Loop</mode>
-									<pause>0</pause>
-								</item>
-								<item type="traktor.world.GroupComponentData">
-									<entityData>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{CD318EBB-1E6A-4B1C-A2FA-09A6704C0F91}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-18.7356, 52.942894, 38.04438, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{0DEBF7C5-099C-4E63-B171-72582E3BF1F9}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-35.657444, 52.942894, 49.613075, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{92A2A946-C610-4724-A8C5-6A33E8B49F86}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-35.317375, 52.942894, 77.790306, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{6FF06450-FCE5-4A04-805E-E03B54A0DE56}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-63.087048, 52.942894, 75.85508, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{772DA9F2-2231-4940-9A72-F0C6FF1082C0}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-78, 52.942894, 75.5, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{AABBECCB-49FC-4042-8C07-AF779E4547D0}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-91.102257, 52.942894, 20.844585, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{41DDF897-3830-4665-83E0-F079CC7A0F26}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-86.101234, 52.942894, 58.53624, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{BED340B2-156F-4F8E-B64C-022BA2AFF69A}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-106.499992, 52.942894, 108.385368, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{39E7027B-F46D-4628-AF72-C374C95F594E}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-79.92794, 52.942894, 67.179688, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{EEC92243-2781-4A4B-B9E1-95C45AAB33E6}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-64.17215, 52.942894, 99.972519, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{0FFEC94A-F8ED-478D-9DA9-E9B78F6967C1}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>6.085594, 52.942894, 123.328209, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{E1357D87-EE30-4D70-A36B-489E3E3EACE0}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>58.084782, 58.986046, 129.216461, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{3927D78F-487B-4779-9CF4-C1891111EA67}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>85.166428, 56.915993, 159.754623, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{2830F076-7F6E-46A0-BD51-E3C887E2F41C}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>117.077438, 57.092552, 170.104645, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{46920BFB-7958-4DA9-8502-A13C9544EA57}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>159.398453, 57.022118, 156.998489, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{0F412C4F-26B1-4A41-8A71-976529AC728E}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>174.798187, 66.695694, 141.499496, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{0CD494E1-F0A4-4547-9309-32FF578642F9}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>183.981278, 73.722, 131.041016, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{E584C2AB-3C93-4BE3-804A-AB82832C375F}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>175.009186, 73.622681, 123.051102, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{3B2D1BB4-72A2-4B34-A017-E10450BE6E77}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>158.177948, 60.721909, 132.894775, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{AD960CEB-0DB2-40E6-930B-0DCF2468B7DA}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>158.600235, 56.703972, 153.999115, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{B74A0918-2142-4DBE-9835-291CD43FFE04}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>106.61705, 56.703972, 168.834213, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{72BCBEC2-B06E-4256-A313-C239CD502242}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>57.706829, 56.703972, 135.763001, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{D5514FC8-B35E-4F27-BB01-9B673FAB215E}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>73.180092, 52.305946, 113.310371, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{B9590309-404E-49F0-9FA9-1B4150B39B00}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>102.419876, 55.371239, 89.119827, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{17AA2B44-DCDC-4B1F-A6B9-FE3F0618EAAB}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>75.456093, 55.89312, 76.302704, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{6B61272D-CC3A-48BC-996B-8527244EAA29}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>63.57999, 57.479775, 52.950939, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{A849B761-630A-4321-A87E-C3326FDC9338}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>85.491509, 52.743042, 34.369873, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{C250454E-62F3-4ACB-92C0-4857CC1D4802}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>73.797195, 53.031746, 35.828423, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{184564CD-535D-4466-9833-1C16C3BD4815}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>30.795811, 53.270012, 15.186117, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{91FA08A4-080C-46AE-9949-D7537C194B5A}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>18.119101, 54.625862, 34.175465, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{9E1372C0-1269-40C3-A0C3-5299CB020E43}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>14.007173, 53.832825, 65.654694, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{A18A65B1-15A3-466D-B90A-356FB783BC88}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>8.722877, 54.601555, 81.876961, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{F3856BFE-D7AB-40FE-81EF-07E65E1C2E89}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-37.330082, 52.03334, 81.387688, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{FB31F0CB-2DB5-4EFC-8959-4972EB38988E}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-14.14461, 54.704491, 99.417267, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{B79B8B2A-1AD5-449E-901F-5BAEF6831C3B}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>21.707119, 60.266975, 97.497604, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{E518200A-E87B-4554-895B-8F42ADEE7CEC}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>15.055337, 53.475189, 79.902847, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{37F4752A-1B91-4796-BAEE-767F05237D63}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>21.747198, 57.243233, 61.228039, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{4388F3FB-09C5-48B6-BCF6-E1D31631EDFA}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>36.029934, 57.405006, 57.346386, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{35A5D7A2-F752-454B-9035-5EFD39B8467C}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>19.773184, 55.310753, 52.989227, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{942DED20-9A45-472B-B9B6-AFD8BE6A3D2F}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>17.194094, 54.744743, 36.162376, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{1740FB7F-9AD2-4E90-BAD3-F6E227B2A3B5}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>24.991915, 53.797928, 27.271914, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{FD7D8CA8-03F8-4109-82B0-ABA321564026}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>12.971916, 53.881165, 15.158141, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{65D214BB-9BE3-4A1E-8FF9-0432C0CE1798}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-5.356684, 54.181107, 12.254583, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{CFDDD598-C180-4013-B7A6-48426639E1A8}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-9.086143, 52.952698, -10.425316, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{E4FFCD4C-4769-4BEA-B4D8-FFD4776ADFA6}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-32.06168, 53.7379, -3.325491, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{7A95CABD-F938-4C84-8923-33E30703F5CE}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>-19.77289, 53.923554, 19.434647, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{0CD65621-95C8-4515-8ECA-B223D4F672AF}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>3.550562, 54.089508, 23.55958, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-										<item type="traktor.world.EntityData" version="3">
-											<id>{790163E8-B8BF-4F6E-8904-D4829B1C4BB6}</id>
-											<name>Waypoint 1</name>
-											<state>
-												<visible>true</visible>
-												<dynamic>true</dynamic>
-												<locked>false</locked>
-												<resident>true</resident>
-											</state>
-											<transform>
-												<translation>0.196682, 53.989777, 48.733135, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</transform>
-											<components/>
-										</item>
-									</entityData>
-								</item>
-								<item type="traktor.scene.MarkerEntityComponentData" version="3">
-									<texture>{7C131FAD-E194-0645-BAC7-36359A1C8B34}</texture>
-									<mode>ChildrenConnected</mode>
-									<offset>1</offset>
-									<size>0.5</size>
-									<alpha>0.6</alpha>
-								</item>
-							</components>
-						</item>
-					</entityData>
-				</item>
-			</components>
-		</item>
-		<item type="traktor.world.EntityData" version="3">
 			<id>{2A4823E2-E29C-9445-8AF9-7F60E405FCB0}</id>
 			<name>Buildings</name>
 			<state>
@@ -12912,7 +10104,7 @@
 							</state>
 							<transform>
 								<translation>455.720001, 37.762402, -2114.792969, 0</translation>
-								<rotation>0, 0.999498, 0, 0.0317</rotation>
+								<rotation>0, 0.999497, 0, 0.0317</rotation>
 							</transform>
 							<components/>
 							<entityData>{697BEABD-0FFD-2345-8E48-98A3745C11F3}</entityData>
@@ -13541,6 +10733,1555 @@
 							<components/>
 							<entityData>{1D1DCCBC-9209-FF47-A6B1-8C7CD8732DF2}</entityData>
 						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{ECAB4409-7F1B-4673-A290-AC3FEF14795A}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>482.914429, 47.14275, -2103.821777, 0</translation>
+								<rotation>0, -0.756118, 0, 0.654435</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route type="traktor.world.PropertyEntityReference">
+										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
+									</route>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000206}</item>
+											<count>8</count>
+										</item>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000205}</item>
+											<count>1</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{D1A20000-0000-4000-8000-000000000300}</actor>
+								</item>
+							</components>
+							<entityData>{033C927E-6A0E-2648-824F-9F7CF1F45E4B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{8D384372-9780-44CE-916A-84AD7E85ACDB}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>496.712463, 49.262802, -2080.678955, 0</translation>
+								<rotation>0, 0.806644, 0, 0.591038</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route type="traktor.world.PropertyEntityReference">
+										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
+									</route>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000206}</item>
+											<count>30</count>
+										</item>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000204}</item>
+											<count>1</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{D1A20000-0000-4000-8000-000000000302}</actor>
+								</item>
+							</components>
+							<entityData>{033C927E-6A0E-2648-824F-9F7CF1F45E4B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{4327EC93-6BA9-42EA-B023-48CF201BDF8B}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>502.713104, 49.66, -2080.503662, 0</translation>
+								<rotation>0, -0.002852, 0, 0.999996</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route type="traktor.world.PropertyEntityReference">
+										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
+									</route>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000205}</item>
+											<count>1</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{D1A20000-0000-4000-8000-000000000301}</actor>
+								</item>
+							</components>
+							<entityData>{033C927E-6A0E-2648-824F-9F7CF1F45E4B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{8B23BC53-38C7-493A-AF7B-5850E8D4FD9C}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>491.052399, 48.962948, -2081.737793, 0</translation>
+								<rotation>0, 1, 0, 0.000796</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route type="traktor.world.PropertyEntityReference">
+										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
+									</route>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000206}</item>
+											<count>3</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{D1A20000-0000-4000-8000-000000000307}</actor>
+								</item>
+							</components>
+							<entityData>{033C927E-6A0E-2648-824F-9F7CF1F45E4B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{BB843AA0-DC2E-4BCE-B170-79A5FD2C4C64}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>444.819519, 36.503765, -2113.667236, 0</translation>
+								<rotation>0, 0.389418, 0, 0.921061</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route/>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000206}</item>
+											<count>20</count>
+										</item>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000203}</item>
+											<count>12</count>
+										</item>
+										<item>
+											<item>{D1A10000-0000-4000-8000-00000000020B}</item>
+											<count>1</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{D1A20000-0000-4000-8000-000000000303}</actor>
+								</item>
+							</components>
+							<entityData>{033C927E-6A0E-2648-824F-9F7CF1F45E4B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{D6F2D166-995C-4EAD-B158-0FE7DB6A0ACE}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>486.621429, 46.723404, -2122.023193, 0</translation>
+								<rotation>0, -0.716616, 0, 0.697468</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route/>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000205}</item>
+											<count>2</count>
+										</item>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000204}</item>
+											<count>1</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{D1A20000-0000-4000-8000-000000000306}</actor>
+								</item>
+							</components>
+							<entityData>{033C927E-6A0E-2648-824F-9F7CF1F45E4B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{EB72D8B3-912C-4D18-90AC-FB82D5102FF3}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>509.083557, 50.414383, -2126.232666, 0</translation>
+								<rotation>0, -0.863969, 0, 0.503545</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route type="traktor.world.PropertyEntityReference">
+										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
+									</route>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000206}</item>
+											<count>5</count>
+										</item>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000203}</item>
+											<count>6</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{D1A20000-0000-4000-8000-000000000308}</actor>
+								</item>
+							</components>
+							<entityData>{033C927E-6A0E-2648-824F-9F7CF1F45E4B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{730F5D2F-418D-47C1-8334-86E4E6D9A27D}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>496.414429, 48.625103, -2102.625244, 0</translation>
+								<rotation>0, 0.479426, 0, 0.877582</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route type="traktor.world.PropertyEntityReference">
+										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
+									</route>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000206}</item>
+											<count>1</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{D1A20000-0000-4000-8000-000000000309}</actor>
+								</item>
+							</components>
+							<entityData>{033C927E-6A0E-2648-824F-9F7CF1F45E4B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{6E1DCE14-C497-455E-8071-546AC1D41622}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>503.791626, 49.789635, -2110.691895, 0</translation>
+								<rotation>0, 0.841471, 0, 0.540302</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route type="traktor.world.PropertyEntityReference">
+										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
+									</route>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000204}</item>
+											<count>1</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{D1A20000-0000-4000-8000-000000000305}</actor>
+								</item>
+							</components>
+							<entityData>{033C927E-6A0E-2648-824F-9F7CF1F45E4B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{88F6F264-FC88-4CC2-AE3C-129F0C91F8C1}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>480.149994, 46.371498, -2073.293213, 0</translation>
+								<rotation>0, -0.314567, 0, 0.949235</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route/>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000205}</item>
+											<count>1</count>
+										</item>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000204}</item>
+											<count>1</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{D1A20000-0000-4000-8000-000000000304}</actor>
+								</item>
+							</components>
+							<entityData>{033C927E-6A0E-2648-824F-9F7CF1F45E4B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{3286724A-C92A-4E97-A19A-54FB9F10CD8A}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>442.186798, 35.829109, -2103.010498, 0</translation>
+								<rotation>0, 0.932039, 0, 0.362358</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route/>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000206}</item>
+											<count>12</count>
+										</item>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000202}</item>
+											<count>1</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{D1A20000-0000-4000-8000-00000000030A}</actor>
+								</item>
+							</components>
+							<entityData>{033C927E-6A0E-2648-824F-9F7CF1F45E4B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{8925DE52-8FA8-2F47-B5CF-9319E597E4FE}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>412.811462, 39.087608, -2071.418701, 0</translation>
+								<rotation>0, 0.932039, 0, 0.362358</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route/>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000206}</item>
+											<count>12</count>
+										</item>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000202}</item>
+											<count>1</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{D1A20000-0000-4000-8000-00000000030A}</actor>
+								</item>
+							</components>
+							<entityData>{033C927E-6A0E-2648-824F-9F7CF1F45E4B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{5464940D-66DD-C942-BF5B-19F939382174}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>398.78363, 48.922585, -2025.366699, 0</translation>
+								<rotation>0, 0.932039, 0, 0.362358</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route/>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000206}</item>
+											<count>12</count>
+										</item>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000202}</item>
+											<count>1</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{D1A20000-0000-4000-8000-00000000030A}</actor>
+								</item>
+							</components>
+							<entityData>{033C927E-6A0E-2648-824F-9F7CF1F45E4B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{4CAF3107-2CC2-4558-8415-250D9242FA03}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>481.203552, 46.600739, -2142.70166, 0</translation>
+								<rotation>0, 0.350496, 0, 0.936564</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route type="traktor.world.PropertyEntityReference">
+										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
+									</route>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000206}</item>
+											<count>6</count>
+										</item>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000203}</item>
+											<count>10</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{D1A20000-0000-4000-8000-00000000030C}</actor>
+								</item>
+							</components>
+							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{4C1A9B39-00D8-5C49-A570-C926D2CE813C}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>473.890472, 44.372902, -2105.566895, 0</translation>
+								<rotation>0, 0.347065, 0, 0.937841</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route type="traktor.world.PropertyEntityReference">
+										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
+									</route>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000206}</item>
+											<count>6</count>
+										</item>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000203}</item>
+											<count>10</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{D1A20000-0000-4000-8000-00000000030C}</actor>
+								</item>
+							</components>
+							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{B010EC7A-C2D4-6641-B8E0-8A29A3CCE4E9}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>485.049622, 47.550648, -2104.420166, 0</translation>
+								<rotation>0, 0.350496, 0, 0.936564</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route type="traktor.world.PropertyEntityReference">
+										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
+									</route>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000206}</item>
+											<count>6</count>
+										</item>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000203}</item>
+											<count>10</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{D1A20000-0000-4000-8000-00000000030C}</actor>
+								</item>
+							</components>
+							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{DB0CD14F-E54D-4627-9D56-97B704B7A9A3}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>516.414429, 51.047558, -2102.321777, 0</translation>
+								<rotation>0, -0.707107, 0, 0.707107</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route type="traktor.world.PropertyEntityReference">
+										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
+									</route>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000203}</item>
+											<count>8</count>
+										</item>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000205}</item>
+											<count>1</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{D1A20000-0000-4000-8000-00000000030B}</actor>
+								</item>
+							</components>
+							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{61080706-A520-844F-BA07-4C842C808F85}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>503.50827, 49.324123, -2095.008057, 0</translation>
+								<rotation>0, -0.707361, 0, 0.706852</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route type="traktor.world.PropertyEntityReference">
+										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
+									</route>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000203}</item>
+											<count>8</count>
+										</item>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000205}</item>
+											<count>1</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{D1A20000-0000-4000-8000-00000000030B}</actor>
+								</item>
+							</components>
+							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{AA86E3ED-4FA8-D34F-80A2-10B0A44304BF}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>489.834625, 47.335388, -2088.393311, 0</translation>
+								<rotation>0, -0.707107, 0, 0.707107</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route type="traktor.world.PropertyEntityReference">
+										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
+									</route>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000203}</item>
+											<count>8</count>
+										</item>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000205}</item>
+											<count>1</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{D1A20000-0000-4000-8000-00000000030B}</actor>
+								</item>
+							</components>
+							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{72E148E0-5ACD-4C42-97B0-D8CD055B6CDF}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>484.048798, 46.816879, -2084.757813, 0</translation>
+								<rotation>0, -0.707107, 0, 0.707107</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route type="traktor.world.PropertyEntityReference">
+										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
+									</route>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000203}</item>
+											<count>8</count>
+										</item>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000205}</item>
+											<count>1</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{D1A20000-0000-4000-8000-00000000030B}</actor>
+								</item>
+							</components>
+							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{90E77EFB-154F-4C4D-AB01-5656DC548810}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>486.619659, 47.040245, -2084.694092, 0</translation>
+								<rotation>0, -0.707107, 0, 0.707107</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route type="traktor.world.PropertyEntityReference">
+										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
+									</route>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000203}</item>
+											<count>8</count>
+										</item>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000205}</item>
+											<count>1</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{D1A20000-0000-4000-8000-00000000030B}</actor>
+								</item>
+							</components>
+							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{70338D63-B4E4-1846-A88E-A27486FA25AD}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>471.990875, 45.727299, -2064.942383, 0</translation>
+								<rotation>0, -0.707107, 0, 0.707107</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route type="traktor.world.PropertyEntityReference">
+										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
+									</route>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000203}</item>
+											<count>8</count>
+										</item>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000205}</item>
+											<count>1</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{D1A20000-0000-4000-8000-00000000030B}</actor>
+								</item>
+							</components>
+							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{57D3CAFA-491B-EF4C-BB4C-05094FC883ED}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>457.7771, 46.572239, -2048.414307, 0</translation>
+								<rotation>0, -0.707107, 0, 0.707107</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route type="traktor.world.PropertyEntityReference">
+										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
+									</route>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000203}</item>
+											<count>8</count>
+										</item>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000205}</item>
+											<count>1</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{D1A20000-0000-4000-8000-00000000030B}</actor>
+								</item>
+							</components>
+							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{743C4CDC-B113-5C4A-BCA5-917AA604C141}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>524.3349, 55.535095, -2035.99231, 0</translation>
+								<rotation>0, -0.707107, 0, 0.707107</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route type="traktor.world.PropertyEntityReference">
+										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
+									</route>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000203}</item>
+											<count>8</count>
+										</item>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000205}</item>
+											<count>1</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{D1A20000-0000-4000-8000-00000000030B}</actor>
+								</item>
+							</components>
+							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{100C1DB2-63F5-AD45-84A7-533A7BCB9F8B}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>528.869385, 51.644959, -2112.733154, 0</translation>
+								<rotation>0, -0.707107, 0, 0.707107</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route type="traktor.world.PropertyEntityReference">
+										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
+									</route>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000203}</item>
+											<count>8</count>
+										</item>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000205}</item>
+											<count>1</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{15E01A28-58E5-F74F-B742-B88800C65677}</actor>
+								</item>
+							</components>
+							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{7CDACF36-D0ED-274F-92DE-0258584CA889}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>360.869629, 33.13866, -2111.313477, 0</translation>
+								<rotation>0, -0.707107, 0, 0.707107</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route type="traktor.world.PropertyEntityReference">
+										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
+									</route>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000203}</item>
+											<count>8</count>
+										</item>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000205}</item>
+											<count>1</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{15E01A28-58E5-F74F-B742-B88800C65677}</actor>
+								</item>
+							</components>
+							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{F7407038-6A12-6045-B41E-F20123DC4271}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>400.078094, 50.31691, -2024.083252, 0</translation>
+								<rotation>0, -0.707107, 0, 0.707107</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route type="traktor.world.PropertyEntityReference">
+										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
+									</route>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000203}</item>
+											<count>8</count>
+										</item>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000205}</item>
+											<count>1</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{15E01A28-58E5-F74F-B742-B88800C65677}</actor>
+								</item>
+							</components>
+							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{5783CF65-A2BF-0546-BE44-82E16C4EA080}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>513.996887, 55.628483, -2002.435303, 0</translation>
+								<rotation>0, -0.707107, 0, 0.707107</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route type="traktor.world.PropertyEntityReference">
+										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
+									</route>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000203}</item>
+											<count>8</count>
+										</item>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000205}</item>
+											<count>1</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{15E01A28-58E5-F74F-B742-B88800C65677}</actor>
+								</item>
+							</components>
+							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{07EA4EF1-B4F6-C94E-88C6-742609CC217E}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>578.058838, 55.203865, -1975.017578, 0</translation>
+								<rotation>0, -0.707107, 0, 0.707107</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route type="traktor.world.PropertyEntityReference">
+										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
+									</route>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000203}</item>
+											<count>8</count>
+										</item>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000205}</item>
+											<count>1</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{15E01A28-58E5-F74F-B742-B88800C65677}</actor>
+								</item>
+							</components>
+							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{3066A591-0BA5-7142-96D7-3D947F5B236A}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>586.253296, 56.522972, -1991.528442, 0</translation>
+								<rotation>0, -0.707107, 0, 0.707107</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route type="traktor.world.PropertyEntityReference">
+										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
+									</route>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000203}</item>
+											<count>8</count>
+										</item>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000205}</item>
+											<count>1</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{15E01A28-58E5-F74F-B742-B88800C65677}</actor>
+								</item>
+							</components>
+							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{90E53D83-123A-4145-BCFC-485D5C594982}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>607.188171, 57.468964, -2026.099731, 0</translation>
+								<rotation>0, -0.707107, 0, 0.707107</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route type="traktor.world.PropertyEntityReference">
+										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
+									</route>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000203}</item>
+											<count>8</count>
+										</item>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000205}</item>
+											<count>1</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{15E01A28-58E5-F74F-B742-B88800C65677}</actor>
+								</item>
+							</components>
+							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{87425650-E412-4247-BA88-1C9D1D8DE24D}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>588.427368, 58.144791, -2017.041504, 0</translation>
+								<rotation>0, -0.707107, 0, 0.707107</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route type="traktor.world.PropertyEntityReference">
+										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
+									</route>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000203}</item>
+											<count>8</count>
+										</item>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000205}</item>
+											<count>1</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{15E01A28-58E5-F74F-B742-B88800C65677}</actor>
+								</item>
+							</components>
+							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{73E32057-43C2-754A-8142-7C1F092A334F}</id>
+							<name>Npc</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>614.522278, 55.255596, -2026.918701, 0</translation>
+								<rotation>0, -0.707107, 0, 0.707107</rotation>
+							</transform>
+							<components>
+								<item type="zombie.NpcComponentData" version="1">
+									<brain>Human</brain>
+									<route type="traktor.world.PropertyEntityReference">
+										<value>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</value>
+									</route>
+									<travel>false</travel>
+								</item>
+								<item type="zombie.ItemContainerComponentData">
+									<entries>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000203}</item>
+											<count>8</count>
+										</item>
+										<item>
+											<item>{D1A10000-0000-4000-8000-000000000205}</item>
+											<count>1</count>
+										</item>
+									</entries>
+								</item>
+								<item type="zombie.ActorComponentData">
+									<actor>{15E01A28-58E5-F74F-B742-B88800C65677}</actor>
+								</item>
+							</components>
+							<entityData>{64D7F2A9-5AA7-4375-9FBF-58176C8EC66B}</entityData>
+						</item>
+						<item type="traktor.world.EntityData" version="3">
+							<id>{78B7E17B-DC65-4E07-8F43-F22DF341710A}</id>
+							<name>Route - Village</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>true</resident>
+							</state>
+							<transform>
+								<translation>515.392273, 39.736992, -2105.348389, 0</translation>
+								<rotation>0, 0, 0, 1</rotation>
+							</transform>
+							<components>
+								<item type="zombie.RouteComponentData" version="1">
+									<mode>Enclosure</mode>
+									<pause>2.5</pause>
+								</item>
+								<item type="traktor.world.GroupComponentData">
+									<entityData>
+										<item type="traktor.world.EntityData" version="3">
+											<id>{8F6110AF-78AD-4790-A8F7-3CE45AF6BD62}</id>
+											<name>Waypoint 1</name>
+											<state>
+												<visible>true</visible>
+												<dynamic>true</dynamic>
+												<locked>false</locked>
+												<resident>true</resident>
+											</state>
+											<transform>
+												<translation>578.060852, 62.97699, -1974.719727, 0</translation>
+												<rotation>0, 0, 0, 1</rotation>
+											</transform>
+											<components/>
+										</item>
+										<item type="traktor.world.EntityData" version="3">
+											<id>{8DC632AB-8758-460A-8EC8-26826EE91C10}</id>
+											<name>Waypoint 1</name>
+											<state>
+												<visible>true</visible>
+												<dynamic>true</dynamic>
+												<locked>false</locked>
+												<resident>true</resident>
+											</state>
+											<transform>
+												<translation>539.89563, 63.917343, -1967.469238, 0</translation>
+												<rotation>0, 0, 0, 1</rotation>
+											</transform>
+											<components/>
+										</item>
+										<item type="traktor.world.EntityData" version="3">
+											<id>{455527C0-A580-4982-AC5B-BEDAD8E1E3B9}</id>
+											<name>Waypoint 1</name>
+											<state>
+												<visible>true</visible>
+												<dynamic>true</dynamic>
+												<locked>false</locked>
+												<resident>true</resident>
+											</state>
+											<transform>
+												<translation>501.770172, 62.95044, -1968.125977, 0</translation>
+												<rotation>0, 0, 0, 1</rotation>
+											</transform>
+											<components/>
+										</item>
+										<item type="traktor.world.EntityData" version="3">
+											<id>{A41F8882-B885-436E-8809-DC59500B644A}</id>
+											<name>Waypoint 1</name>
+											<state>
+												<visible>true</visible>
+												<dynamic>true</dynamic>
+												<locked>false</locked>
+												<resident>true</resident>
+											</state>
+											<transform>
+												<translation>460.573547, 63.284073, -1985.57373, 0</translation>
+												<rotation>0, 0, 0, 1</rotation>
+											</transform>
+											<components/>
+										</item>
+										<item type="traktor.world.EntityData" version="3">
+											<id>{B8BF5958-F7F9-4A4C-989E-1A14420719DC}</id>
+											<name>Waypoint 2</name>
+											<state>
+												<visible>true</visible>
+												<dynamic>true</dynamic>
+												<locked>false</locked>
+												<resident>true</resident>
+											</state>
+											<transform>
+												<translation>423.332306, 62.856995, -1995.865356, 0</translation>
+												<rotation>0, 0, 0, 1</rotation>
+											</transform>
+											<components/>
+										</item>
+										<item type="traktor.world.EntityData" version="3">
+											<id>{D00A93BC-CD8E-48AB-BB94-E08273F4B06F}</id>
+											<name>Waypoint 3</name>
+											<state>
+												<visible>true</visible>
+												<dynamic>true</dynamic>
+												<locked>false</locked>
+												<resident>true</resident>
+											</state>
+											<transform>
+												<translation>387.400146, 62.866989, -2029.174072, 0</translation>
+												<rotation>0, 0, 0, 1</rotation>
+											</transform>
+											<components/>
+										</item>
+										<item type="traktor.world.EntityData" version="3">
+											<id>{020F444A-21B6-4346-B2E3-5E4390F3F545}</id>
+											<name>Waypoint 4</name>
+											<state>
+												<visible>true</visible>
+												<dynamic>true</dynamic>
+												<locked>false</locked>
+												<resident>true</resident>
+											</state>
+											<transform>
+												<translation>371.610138, 62.956986, -2057.312744, 0</translation>
+												<rotation>0, 0, 0, 1</rotation>
+											</transform>
+											<components/>
+										</item>
+										<item type="traktor.world.EntityData" version="3">
+											<id>{7D60B177-868E-4CEA-BA9F-F095877A2809}</id>
+											<name>Waypoint 5</name>
+											<state>
+												<visible>true</visible>
+												<dynamic>true</dynamic>
+												<locked>false</locked>
+												<resident>true</resident>
+											</state>
+											<transform>
+												<translation>349.33548, 63.803543, -2098.053711, 0</translation>
+												<rotation>0, 0, 0, 1</rotation>
+											</transform>
+											<components/>
+										</item>
+										<item type="traktor.world.EntityData" version="3">
+											<id>{C30C406F-B8C9-4EFD-A045-C305DF40EBD3}</id>
+											<name>Waypoint 5</name>
+											<state>
+												<visible>true</visible>
+												<dynamic>true</dynamic>
+												<locked>false</locked>
+												<resident>true</resident>
+											</state>
+											<transform>
+												<translation>387.745117, 63.056992, -2170.743897, 0</translation>
+												<rotation>0, 0, 0, 1</rotation>
+											</transform>
+											<components/>
+										</item>
+										<item type="traktor.world.EntityData" version="3">
+											<id>{9849D24B-A6F8-416A-BBF5-11A31143F286}</id>
+											<name>Waypoint 6</name>
+											<state>
+												<visible>true</visible>
+												<dynamic>true</dynamic>
+												<locked>false</locked>
+												<resident>true</resident>
+											</state>
+											<transform>
+												<translation>448.657715, 62.956986, -2206.962158, 0</translation>
+												<rotation>0, 0, 0, 1</rotation>
+											</transform>
+											<components/>
+										</item>
+										<item type="traktor.world.EntityData" version="3">
+											<id>{3640FB74-3E90-440D-8D5E-A56782AF3404}</id>
+											<name>Waypoint 6</name>
+											<state>
+												<visible>true</visible>
+												<dynamic>true</dynamic>
+												<locked>false</locked>
+												<resident>true</resident>
+											</state>
+											<transform>
+												<translation>501.107544, 62.956986, -2223.538574, 0</translation>
+												<rotation>0, 0, 0, 1</rotation>
+											</transform>
+											<components/>
+										</item>
+										<item type="traktor.world.EntityData" version="3">
+											<id>{7301AE89-DD38-4D45-BC31-010805508FA9}</id>
+											<name>Waypoint 6</name>
+											<state>
+												<visible>true</visible>
+												<dynamic>true</dynamic>
+												<locked>false</locked>
+												<resident>true</resident>
+											</state>
+											<transform>
+												<translation>544.55011, 62.956986, -2213.765625, 0</translation>
+												<rotation>0, 0, 0, 1</rotation>
+											</transform>
+											<components/>
+										</item>
+										<item type="traktor.world.EntityData" version="3">
+											<id>{0E84244D-145D-4404-87FA-DCEA10A30537}</id>
+											<name>Waypoint 7</name>
+											<state>
+												<visible>true</visible>
+												<dynamic>true</dynamic>
+												<locked>false</locked>
+												<resident>true</resident>
+											</state>
+											<transform>
+												<translation>595.310242, 63.056992, -2185.990234, 0</translation>
+												<rotation>0, 0, 0, 1</rotation>
+											</transform>
+											<components/>
+										</item>
+										<item type="traktor.world.EntityData" version="3">
+											<id>{78037F74-C617-4AA9-904F-7CB690742E04}</id>
+											<name>Waypoint 8</name>
+											<state>
+												<visible>true</visible>
+												<dynamic>true</dynamic>
+												<locked>false</locked>
+												<resident>true</resident>
+											</state>
+											<transform>
+												<translation>626.159851, 62.737, -2143.217529, 0</translation>
+												<rotation>0, 0, 0, 1</rotation>
+											</transform>
+											<components/>
+										</item>
+										<item type="traktor.world.EntityData" version="3">
+											<id>{8D02FF22-4B1C-4510-BF8C-CFACA3B6883F}</id>
+											<name>Waypoint 9</name>
+											<state>
+												<visible>true</visible>
+												<dynamic>true</dynamic>
+												<locked>false</locked>
+												<resident>true</resident>
+											</state>
+											<transform>
+												<translation>633.70929, 62.97699, -2107.955322, 0</translation>
+												<rotation>0, 0, 0, 1</rotation>
+											</transform>
+											<components/>
+										</item>
+										<item type="traktor.world.EntityData" version="3">
+											<id>{7D9DC481-D355-44C5-B067-85E69C932A3E}</id>
+											<name>Waypoint 9</name>
+											<state>
+												<visible>true</visible>
+												<dynamic>true</dynamic>
+												<locked>false</locked>
+												<resident>true</resident>
+											</state>
+											<transform>
+												<translation>632.867249, 62.97699, -2067.839844, 0</translation>
+												<rotation>0, 0, 0, 1</rotation>
+											</transform>
+											<components/>
+										</item>
+										<item type="traktor.world.EntityData" version="3">
+											<id>{2DF9A486-AC96-4FDA-BC34-C8824FEEE262}</id>
+											<name>Waypoint 9</name>
+											<state>
+												<visible>true</visible>
+												<dynamic>true</dynamic>
+												<locked>false</locked>
+												<resident>true</resident>
+											</state>
+											<transform>
+												<translation>614.278992, 62.97699, -2017.164185, 0</translation>
+												<rotation>0, 0, 0, 1</rotation>
+											</transform>
+											<components/>
+										</item>
+									</entityData>
+								</item>
+								<item type="traktor.scene.MarkerEntityComponentData" version="3">
+									<texture>{7C131FAD-E194-0645-BAC7-36359A1C8B34}</texture>
+									<mode>ChildrenFilled</mode>
+									<offset>1</offset>
+									<size>0.5</size>
+									<alpha>0.6</alpha>
+								</item>
+							</components>
+						</item>
 					</entityData>
 				</item>
 			</components>
@@ -13796,7 +12537,7 @@
 							</state>
 							<transform>
 								<translation>-883.562988, 50.285099, -1239.296021, 0</translation>
-								<rotation>0, -0.503884, 0, 0.863772</rotation>
+								<rotation>0, -0.503884, 0, 0.863771</rotation>
 							</transform>
 							<components/>
 							<entityData>{FCD81157-780C-4A7F-BBC4-A7B9DFA406A9}</entityData>
@@ -13955,15 +12696,15 @@
 			<layers>
 				<item>
 					<entity>{3915E510-E162-4428-8DA7-B9233A8C9A4D}</entity>
-					<count>30000</count>
-					<attribute>1</attribute>
+					<count>20000</count>
+					<attribute>3</attribute>
 					<targetLayer>Trees</targetLayer>
 					<spacing>3</spacing>
 				</item>
 				<item>
 					<entity>{D1CEA339-74F7-42FA-8E4D-489EC6E48F65}</entity>
-					<count>30000</count>
-					<attribute>1</attribute>
+					<count>20000</count>
+					<attribute>3</attribute>
 					<targetLayer>Trees</targetLayer>
 					<spacing>3</spacing>
 				</item>
@@ -14032,15 +12773,15 @@
 				</item>
 				<item>
 					<entity>{CEA1A9EB-AD75-034D-9E51-5EEB507C46BF}</entity>
-					<count>20000</count>
-					<attribute>1</attribute>
+					<count>10000</count>
+					<attribute>3</attribute>
 					<targetLayer>Trees</targetLayer>
 					<spacing>4</spacing>
 				</item>
 				<item>
 					<entity>{A127D6A8-68AE-7B47-8A5B-35FC6657F87A}</entity>
-					<count>20000</count>
-					<attribute>1</attribute>
+					<count>10000</count>
+					<attribute>3</attribute>
 					<targetLayer>Trees</targetLayer>
 					<spacing>5</spacing>
 				</item>

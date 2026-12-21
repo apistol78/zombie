@@ -13,6 +13,7 @@
 #include "Core/Class/Boxes/BoxedVector4.h"
 #include "Core/Class/IRuntimeDelegate.h"
 #include "Core/Math/Color4f.h"
+#include "Core/Settings/PropertyFloat.h"
 #include "Core/Settings/PropertyGroup.h"
 #include "Core/Thread/Acquire.h"
 #include "Npc/NpcComponent.h"
@@ -59,6 +60,7 @@ void NpcWorldComponent::destroy()
 	m_damageHandler = nullptr;
 	m_blows.clear();
 	m_player = nullptr;
+	m_camera = nullptr;
 	m_npcs.clear();
 	m_crowd.clear();
 	m_crowdIndex.clear();
@@ -75,9 +77,14 @@ void NpcWorldComponent::update(const world::UpdateParams& update)
 {
 	if (!m_player)
 		m_player = m_world->getEntity(L"Humanoid");
+	if (!m_camera)
+		m_camera = m_world->getEntity(L"Camera0");
 
 	// Before the characters update, and outside of it, as the handler is script.
 	dealBlows();
+
+	// Before the characters update, as it switches their controllers.
+	park();
 
 	m_crowd.resize(0);
 	m_crowdIndex.reset();
@@ -258,6 +265,30 @@ void NpcWorldComponent::dealBlows()
 	{
 		const Any argv[] = { Any::fromObject(blow.target), Any::fromFloat(blow.amount), CastAny< Vector4 >::set(blow.at), Any::fromObject(blow.source) };
 		m_damageHandler->call(sizeof_array(argv), argv);
+	}
+}
+
+void NpcWorldComponent::park()
+{
+	const PropertyGroup* settings = m_settings.getResource();
+	if (!m_camera || !settings)
+		return;
+
+	const float parkFar = settings->getProperty< float >(L"npc/parkFar", 0.0f);
+	const float parkNear = settings->getProperty< float >(L"npc/parkNear", 0.0f);
+	if (parkFar <= 0.0f)
+		return;
+
+	const Vector4 focus = m_camera->getTransform().translation().xyz1();
+	for (auto npc : m_npcs)
+	{
+		world::Entity* entity = npc->getOwner();
+		if (!entity)
+			continue;
+
+		const float distance = (entity->getTransform().translation().xyz1() - focus).length();
+		if (npc->isParked() ? distance < parkNear : distance > parkFar)
+			npc->park(!npc->isParked());
 	}
 }
 

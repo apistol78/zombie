@@ -51,6 +51,10 @@ void EnemyComponent::update(const world::UpdateParams& update)
 	if (m_dead)
 		return;
 
+	// Out of reach of the streamed world; held where it stands.
+	if (m_parked)
+		return;
+
 	// Only the zombies inside a hive being watched move during its cutscene.
 	if (m_npcWorld->outsideCutscene(m_owner->getTransform().translation()))
 		return;

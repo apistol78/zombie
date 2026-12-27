@@ -28,7 +28,7 @@
 #include "Editor/MinimapAttributesEntityComponentData.h"
 #include "Editor/MinimapTextureAsset.h"
 #include "Heightfield/Editor/HeightfieldAsset.h"
-#include "Heightfield/Editor/TileStorage.h"
+#include "Heightfield/Editor/VirtualHeightfield.h"
 #include "Heightfield/Heightfield.h"
 #include "Model/Model.h"
 #include "Model/Operations/Triangulate.h"
@@ -328,8 +328,8 @@ void rasterizeModel(
 	}
 }
 
-/*! Overview of terrain's heightfield; channels are optional Heightfield::Layers. */
-Ref< hf::Heightfield > readHeightfield(editor::IPipelineCommon* pipelineCommon, const Guid& terrainId, uint32_t channels)
+/*! Heightfield of terrain. */
+Ref< const hf::VirtualHeightfield > getHeightfield(editor::IPipelineCommon* pipelineCommon, const Guid& terrainId)
 {
 	Ref< const terrain::TerrainAsset > terrainAsset = pipelineCommon->getObjectReadOnly< terrain::TerrainAsset >(terrainId);
 	if (!terrainAsset)
@@ -343,13 +343,11 @@ Ref< hf::Heightfield > readHeightfield(editor::IPipelineCommon* pipelineCommon, 
 	if (!heightfieldAsset)
 		return nullptr;
 
-	const hf::TileStorage tileStorage(heightfieldInstance, heightfieldAsset, pipelineCommon->getPersistentCache());
-	const Vector4& worldExtent = heightfieldAsset->getWorldExtent();
-	return tileStorage.readHeightfieldOverview(worldExtent, hf::TileStorage::calculateOverviewSize(tileStorage.readSize(), worldExtent.x()), channels);
+	return new hf::VirtualHeightfield(heightfieldInstance, heightfieldAsset);
 }
 
 /*! Material colors, premultiplied by their alpha, weighted by the splats of a grid sample; alpha is their coverage. */
-Color4f gridMaterialColor(const hf::Heightfield* heightfield, int32_t gridX, int32_t gridZ, const AlignedVector< Color4f >& materialColors)
+Color4f gridMaterialColor(const hf::VirtualHeightfield* heightfield, int32_t gridX, int32_t gridZ, const AlignedVector< Color4f >& materialColors)
 {
 	float weights[hf::Heightfield::MaxMaterials];
 	heightfield->getGridMaterials(gridX, gridZ, weights);
@@ -366,7 +364,7 @@ Color4f gridMaterialColor(const hf::Heightfield* heightfield, int32_t gridX, int
 }
 
 /*! Bilinear filtered material color at a position local to the heightfield. */
-Color4f worldMaterialColor(const hf::Heightfield* heightfield, float worldX, float worldZ, const AlignedVector< Color4f >& materialColors)
+Color4f worldMaterialColor(const hf::VirtualHeightfield* heightfield, float worldX, float worldZ, const AlignedVector< Color4f >& materialColors)
 {
 	float gridX, gridZ;
 	heightfield->worldToGrid(worldX, worldZ, gridX, gridZ);
@@ -680,12 +678,12 @@ Ref< drawing::Image > MinimapRasterizer::rasterize(editor::IPipelineCommon* pipe
 
 	for (auto terrainEntity : terrainEntities)
 	{
-		Ref< const hf::Heightfield > heightfield = readHeightfield(
+		Ref< const hf::VirtualHeightfield > virtualHeightfield = getHeightfield(
 			pipelineCommon,
-			terrainEntity->getComponent< terrain::TerrainComponentData >()->getTerrain(),
-			materials ? (hf::Heightfield::LySplat | hf::Heightfield::LyIndex) : 0
+			terrainEntity->getComponent< terrain::TerrainComponentData >()->getTerrain()
 		);
-		if (!heightfield)
+		const hf::VirtualHeightfield* heightfield = virtualHeightfield ? virtualHeightfield->getOverview() : nullptr;
+		if (!heightfield || heightfield->getSize() <= 0)
 		{
 			log::error << L"Minimap rasterizer failed; unable to read heightfield of terrain \"" << terrainEntity->getName() << L"\"." << Endl;
 			return nullptr;

@@ -21,8 +21,7 @@
 #include "Editor/RoadNetworkAsset.h"
 #include "Heightfield/Editor/HeightfieldAsset.h"
 #include "Heightfield/Editor/ShapeLayer.h"
-#include "Heightfield/Editor/TileStorage.h"
-#include "Heightfield/Heightfield.h"
+#include "Heightfield/Editor/VirtualHeightfield.h"
 #include "Npc/RoadNetwork.h"
 #include "Svg/Shape.h"
 
@@ -180,8 +179,9 @@ bool RoadNetworkPipeline::buildOutput(
 		return false;
 	}
 
-	Ref< const hf::Heightfield > heightfield = hf::TileStorage::getShared(heightfieldInstance, heightfieldAsset, pipelineBuilder->getPersistentCache())->readHeightfieldOverview(heightfieldAsset->getWorldExtent());
-	if (!heightfield)
+	const hf::VirtualHeightfield virtualHeightfield(heightfieldInstance, heightfieldAsset);
+	const hf::VirtualHeightfield* heightfield = virtualHeightfield.getOverview();
+	if (heightfield->getSize() <= 0)
 	{
 		log::error << L"Road network pipeline failed; unable to read heightfield." << Endl;
 		return false;

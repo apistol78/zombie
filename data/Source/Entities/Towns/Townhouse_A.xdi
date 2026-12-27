@@ -13,32 +13,68 @@
 		<rotation>0, 0, 0, 1</rotation>
 	</transform>
 	<components>
-		<item type="traktor.mesh.MeshComponentData" version="1">
-			<mesh>{6BEF55A0-BE7C-5241-9D81-40C3982D4226}</mesh>
-		</item>
-		<item type="traktor.physics.RigidBodyComponentData" version="1">
-			<bodyDesc type="traktor.physics.StaticBodyDesc" version="6">
-				<shape type="traktor.physics.MeshShapeDesc" version="6,traktor.physics.ShapeDesc:6">
-					<localTransform>
+		<item type="traktor.world.GroupComponentData">
+			<entityData>
+				<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+					<id>{3F146341-346C-41D4-AA90-AB40E48C1847}</id>
+					<name>Door</name>
+					<state>
+						<visible>true</visible>
+						<dynamic>true</dynamic>
+						<locked>false</locked>
+						<resident>false</resident>
+					</state>
+					<transform>
+						<translation>-1.4, 1.46, -3.45, 0</translation>
+						<rotation>0, 0, 0, 1</rotation>
+					</transform>
+					<components/>
+					<entityData>{4B2C8ED9-8303-418D-AD0B-1B8A2ACCD51E}</entityData>
+				</item>
+				<item type="traktor.world.EntityData" version="3">
+					<id>{9661477D-C7EE-47E1-8AD2-F0925ECCFD49}</id>
+					<name>House</name>
+					<state>
+						<visible>true</visible>
+						<dynamic>false</dynamic>
+						<locked>false</locked>
+						<resident>false</resident>
+					</state>
+					<transform>
 						<translation>0, 0, 0, 0</translation>
 						<rotation>0, 0, 0, 1</rotation>
-					</localTransform>
-					<collisionGroup>
-						<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-					</collisionGroup>
-					<collisionMask>
-						<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-					</collisionMask>
-					<material>0</material>
-					<mesh>{218FD629-E400-9A41-B606-138E9957142E}</mesh>
-				</shape>
-				<friction>0.75</friction>
-				<restitution>0</restitution>
-				<kinematic>false</kinematic>
-				<walkable>true</walkable>
-			</bodyDesc>
-			<eventCollide/>
-			<transformFilter>0</transformFilter>
+					</transform>
+					<components>
+						<item type="traktor.mesh.MeshComponentData" version="1">
+							<mesh>{6BEF55A0-BE7C-5241-9D81-40C3982D4226}</mesh>
+						</item>
+						<item type="traktor.physics.RigidBodyComponentData" version="1">
+							<bodyDesc type="traktor.physics.StaticBodyDesc" version="6">
+								<shape type="traktor.physics.MeshShapeDesc" version="6,traktor.physics.ShapeDesc:6">
+									<localTransform>
+										<translation>0, 0, 0, 0</translation>
+										<rotation>0, 0, 0, 1</rotation>
+									</localTransform>
+									<collisionGroup>
+										<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
+									</collisionGroup>
+									<collisionMask>
+										<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
+									</collisionMask>
+									<material>0</material>
+									<mesh>{218FD629-E400-9A41-B606-138E9957142E}</mesh>
+								</shape>
+								<friction>0.75</friction>
+								<restitution>0</restitution>
+								<kinematic>false</kinematic>
+								<walkable>true</walkable>
+							</bodyDesc>
+							<eventCollide/>
+							<transformFilter>0</transformFilter>
+						</item>
+					</components>
+				</item>
+			</entityData>
 		</item>
 	</components>
 </object>

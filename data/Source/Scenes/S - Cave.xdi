@@ -3815,22 +3815,6 @@
 							<entityData>{C4E57000-0000-4000-8000-000000000002}</entityData>
 						</item>
 						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{D1A10000-0000-4000-8000-000000000103}</id>
-							<name>Item</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>true</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>201.199997, -0.14, -0.8, 0</translation>
-								<rotation>0, 0.382683, 0, 0.92388</rotation>
-							</transform>
-							<components/>
-							<entityData>{D1A10000-0000-4000-8000-00000000001D}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
 							<id>{22B3ED6C-4D09-45A3-940E-EB913BBEA7C1}</id>
 							<name>Chest</name>
 							<state>
@@ -3981,38 +3965,6 @@
 								</item>
 							</components>
 							<entityData>{C4E57000-0000-4000-8000-000000000002}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{202A7F43-BA3D-9F41-B029-B446196C56CD}</id>
-							<name>Relic</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>true</resident>
-							</state>
-							<transform>
-								<translation>54.996483, -0.268353, 17.288189, 0</translation>
-								<rotation>0, 0, 0, 1</rotation>
-							</transform>
-							<components/>
-							<entityData>{6A8C0221-2FCE-4492-B411-B1549F35F763}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{08FFC9F0-E080-2349-B0A7-6D2429A8CEF7}</id>
-							<name>Relic</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>true</resident>
-							</state>
-							<transform>
-								<translation>85.495552, 1.165238, -2.136577, 0</translation>
-								<rotation>0, 0, 0, 1</rotation>
-							</transform>
-							<components/>
-							<entityData>{6A8C0221-2FCE-4492-B411-B1549F35F763}</entityData>
 						</item>
 						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
 							<id>{73789B40-952E-4BB2-AE0D-BD9E2A808CFC}</id>
@@ -6235,6 +6187,74 @@
 								</item>
 							</components>
 							<entityData>{C4E57000-0000-4000-8000-000000000002}</entityData>
+						</item>
+					</entityData>
+				</item>
+			</components>
+		</item>
+		<item type="traktor.world.EntityData" version="3">
+			<id>{59D4D7B2-910F-4318-8D57-A63A01254E4D}</id>
+			<name>Quests</name>
+			<state>
+				<visible>true</visible>
+				<dynamic>false</dynamic>
+				<locked>false</locked>
+				<resident>true</resident>
+			</state>
+			<transform>
+				<translation>0, 0, 0, 0</translation>
+				<rotation>0, 0, 0, 1</rotation>
+			</transform>
+			<components>
+				<item type="traktor.world.GroupComponentData">
+					<entityData>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{D1A10000-0000-4000-8000-000000000103}</id>
+							<name>The Sword of Villinge - Sword</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>201.199997, -0.14, -0.8, 0</translation>
+								<rotation>0, 0.382683, 0, 0.92388</rotation>
+							</transform>
+							<components/>
+							<entityData>{D1A10000-0000-4000-8000-00000000001D}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{202A7F43-BA3D-9F41-B029-B446196C56CD}</id>
+							<name>The Ward Circle - Relic</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>true</resident>
+							</state>
+							<transform>
+								<translation>54.996483, -0.268353, 17.288189, 0</translation>
+								<rotation>0, 0, 0, 1</rotation>
+							</transform>
+							<components/>
+							<entityData>{6A8C0221-2FCE-4492-B411-B1549F35F763}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{08FFC9F0-E080-2349-B0A7-6D2429A8CEF7}</id>
+							<name>The Ward Circle - Relic</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>true</dynamic>
+								<locked>false</locked>
+								<resident>true</resident>
+							</state>
+							<transform>
+								<translation>85.495552, 1.165238, -2.136577, 0</translation>
+								<rotation>0, 0, 0, 1</rotation>
+							</transform>
+							<components/>
+							<entityData>{6A8C0221-2FCE-4492-B411-B1549F35F763}</entityData>
 						</item>
 					</entityData>
 				</item>

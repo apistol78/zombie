@@ -83,7 +83,7 @@ const float c_elevationFalloff = 2.0f;
 // billows, anchored in the world so the detail stays put as the camera moves.
 // Two octaves - the base octave shapes billows a few metres across, the second
 // roughens their edges; the froxel grid is too coarse to resolve more.
-const float c_noiseScale = 0.3f;	// Inverse billow size, 1/m.
+const float c_noiseScale = 0.05f;	// Inverse billow size, 1/m.
 const float c_noiseAmount = 1.0f;	// Fraction of density the noise can remove.
 
 float extinction = 1.0f;
@@ -171,15 +171,6 @@ $Output = vec4($MediumColor.rgb * extinction * ($InScatter.rgb + $Ambient.rgb), 
 			</position>
 			<name>Output</name>
 		</item>
-		<item type="traktor.render.Vector" version="traktor.render.Node:1">
-			<id>{75476FD7-E361-C040-AD09-4FCE84315207}</id>
-			<comment/>
-			<position>
-				<first>444</first>
-				<second>-925</second>
-			</position>
-			<value>4, 1, 1, 1</value>
-		</item>
 		<item type="traktor.render.Parameter" version="traktor.render.Node:1">
 			<id>{8BBBB6DB-42FB-2C45-BE9C-E1D2C5FD323D}</id>
 			<comment/>
@@ -263,7 +254,7 @@ $Output = vec4($MediumColor.rgb * extinction * ($InScatter.rgb + $Ambient.rgb), 
 		</item>
 		<item type="traktor.render.Edge" version="1">
 			<source>
-				<node ref="/object/nodes/item[9]"/>
+				<node ref="/object/nodes/item[8]"/>
 				<id>{D101AE9F-E124-4371-8603-15D187427DDA}</id>
 			</source>
 			<destination>

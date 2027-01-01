@@ -15,7 +15,7 @@
 				<quantizeProjection>false</quantizeProjection>
 			</disabled>
 			<low>
-				<farZ>60</farZ>
+				<farZ>200</farZ>
 				<resolution>256</resolution>
 				<bias>0.001</bias>
 				<cascadingSlices>4</cascadingSlices>
@@ -23,7 +23,7 @@
 				<quantizeProjection>false</quantizeProjection>
 			</low>
 			<medium>
-				<farZ>60</farZ>
+				<farZ>200</farZ>
 				<resolution>512</resolution>
 				<bias>0.001</bias>
 				<cascadingSlices>4</cascadingSlices>
@@ -31,7 +31,7 @@
 				<quantizeProjection>false</quantizeProjection>
 			</medium>
 			<high>
-				<farZ>60</farZ>
+				<farZ>200</farZ>
 				<resolution>1024</resolution>
 				<bias>0.001</bias>
 				<cascadingSlices>4</cascadingSlices>
@@ -452,7 +452,7 @@
 							</state>
 							<transform>
 								<translation>0, 3.319462, 21.97621, 0</translation>
-								<rotation>0, -0.990216, 0.139543, 0</rotation>
+								<rotation>0, 0.990216, -0.139543, -0</rotation>
 							</transform>
 							<components>
 								<item type="traktor.world.CameraComponentData">
@@ -595,22 +595,6 @@
 							</transform>
 							<components/>
 							<entityData>{94E712F4-B200-8247-89BC-8B65D86934F0}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{6E9AD100-0000-4000-8000-000000000029}</id>
-							<name>Gate</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>0.124473, 23.1262, 53.073883, 0</translation>
-								<rotation>0, 0, 0, 1</rotation>
-							</transform>
-							<components/>
-							<entityData>{6E9AD100-0000-4000-8000-000000000027}</entityData>
 						</item>
 						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
 							<id>{FF9857FF-634A-40C9-8B99-65D69C95A3E4}</id>
@@ -885,697 +869,6 @@
 									<transformFilter>0</transformFilter>
 								</item>
 							</components>
-						</item>
-						<item type="traktor.world.EntityData" version="3">
-							<id>{678F8FD4-52A4-45C1-93CC-D2EF0B69C0EB}</id>
-							<name>Fence</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-153.525497, 26.291794, 7.62962, 0</translation>
-								<rotation>0, -0.254471, 0, 0.96708</rotation>
-							</transform>
-							<components>
-								<item type="traktor.mesh.MeshComponentData" version="1">
-									<mesh>{B169B92D-5DF2-C648-9BB9-0E74C7938ACC}</mesh>
-								</item>
-								<item type="traktor.physics.RigidBodyComponentData" version="1">
-									<bodyDesc type="traktor.physics.StaticBodyDesc" version="6">
-										<shape type="traktor.physics.MeshShapeDesc" version="6,traktor.physics.ShapeDesc:6">
-											<localTransform>
-												<translation>0, 0, 0, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</localTransform>
-											<collisionGroup>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionGroup>
-											<collisionMask>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionMask>
-											<material>0</material>
-											<mesh>{2BD2426C-D6F9-644A-8743-21D270C27B9F}</mesh>
-										</shape>
-										<friction>0.75</friction>
-										<restitution>0</restitution>
-										<kinematic>false</kinematic>
-										<walkable>true</walkable>
-									</bodyDesc>
-									<eventCollide/>
-									<transformFilter>0</transformFilter>
-								</item>
-							</components>
-						</item>
-						<item type="traktor.world.EntityData" version="3">
-							<id>{9F2F456B-DECF-4A83-8D12-B857D98B49D1}</id>
-							<name>Fence</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-154.242676, 26.333475, 13.070424, 0</translation>
-								<rotation>0, 0.102518, 0, 0.994731</rotation>
-							</transform>
-							<components>
-								<item type="traktor.mesh.MeshComponentData" version="1">
-									<mesh>{B169B92D-5DF2-C648-9BB9-0E74C7938ACC}</mesh>
-								</item>
-								<item type="traktor.physics.RigidBodyComponentData" version="1">
-									<bodyDesc type="traktor.physics.StaticBodyDesc" version="6">
-										<shape type="traktor.physics.MeshShapeDesc" version="6,traktor.physics.ShapeDesc:6">
-											<localTransform>
-												<translation>0, 0, 0, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</localTransform>
-											<collisionGroup>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionGroup>
-											<collisionMask>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionMask>
-											<material>0</material>
-											<mesh>{2BD2426C-D6F9-644A-8743-21D270C27B9F}</mesh>
-										</shape>
-										<friction>0.75</friction>
-										<restitution>0</restitution>
-										<kinematic>false</kinematic>
-										<walkable>true</walkable>
-									</bodyDesc>
-									<eventCollide/>
-									<transformFilter>0</transformFilter>
-								</item>
-							</components>
-						</item>
-						<item type="traktor.world.EntityData" version="3">
-							<id>{ACE143CD-24C1-4448-8A92-936287D961B1}</id>
-							<name>Fence</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-150.840485, 26.430586, 17.113941, 0</translation>
-								<rotation>0, 0.50786, 0, 0.86144</rotation>
-							</transform>
-							<components>
-								<item type="traktor.mesh.MeshComponentData" version="1">
-									<mesh>{B169B92D-5DF2-C648-9BB9-0E74C7938ACC}</mesh>
-								</item>
-								<item type="traktor.physics.RigidBodyComponentData" version="1">
-									<bodyDesc type="traktor.physics.StaticBodyDesc" version="6">
-										<shape type="traktor.physics.MeshShapeDesc" version="6,traktor.physics.ShapeDesc:6">
-											<localTransform>
-												<translation>0, 0, 0, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</localTransform>
-											<collisionGroup>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionGroup>
-											<collisionMask>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionMask>
-											<material>0</material>
-											<mesh>{2BD2426C-D6F9-644A-8743-21D270C27B9F}</mesh>
-										</shape>
-										<friction>0.75</friction>
-										<restitution>0</restitution>
-										<kinematic>false</kinematic>
-										<walkable>true</walkable>
-									</bodyDesc>
-									<eventCollide/>
-									<transformFilter>0</transformFilter>
-								</item>
-							</components>
-						</item>
-						<item type="traktor.world.EntityData" version="3">
-							<id>{C519EFE5-3ECD-4D43-BF5F-045784BFB328}</id>
-							<name>CemPillar</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>184.821442, 3.682892, 128.673386, 0</translation>
-								<rotation>0, 0.237703, 0, 0.971338</rotation>
-							</transform>
-							<components>
-								<item type="traktor.mesh.MeshComponentData" version="1">
-									<mesh>{28A52E43-DE97-3145-A031-6E129A677221}</mesh>
-								</item>
-								<item type="traktor.physics.RigidBodyComponentData" version="1">
-									<bodyDesc type="traktor.physics.StaticBodyDesc" version="6">
-										<shape type="traktor.physics.MeshShapeDesc" version="6,traktor.physics.ShapeDesc:6">
-											<localTransform>
-												<translation>0, 0, 0, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</localTransform>
-											<collisionGroup>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionGroup>
-											<collisionMask>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionMask>
-											<material>0</material>
-											<mesh>{B7F4BD34-F86E-594F-A741-8E73FC162ADA}</mesh>
-										</shape>
-										<friction>0.75</friction>
-										<restitution>0</restitution>
-										<kinematic>false</kinematic>
-										<walkable>true</walkable>
-									</bodyDesc>
-									<eventCollide/>
-									<transformFilter>0</transformFilter>
-								</item>
-							</components>
-						</item>
-						<item type="traktor.world.EntityData" version="3">
-							<id>{C8F06A23-E1E8-4D7F-8B92-4097E1625BC5}</id>
-							<name>CemPillar</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>175.851532, 4.833571, 121.291588, 0</translation>
-								<rotation>0, 0.237703, 0, 0.971338</rotation>
-							</transform>
-							<components>
-								<item type="traktor.mesh.MeshComponentData" version="1">
-									<mesh>{28A52E43-DE97-3145-A031-6E129A677221}</mesh>
-								</item>
-								<item type="traktor.physics.RigidBodyComponentData" version="1">
-									<bodyDesc type="traktor.physics.StaticBodyDesc" version="6">
-										<shape type="traktor.physics.MeshShapeDesc" version="6,traktor.physics.ShapeDesc:6">
-											<localTransform>
-												<translation>0, 0, 0, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</localTransform>
-											<collisionGroup>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionGroup>
-											<collisionMask>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionMask>
-											<material>0</material>
-											<mesh>{B7F4BD34-F86E-594F-A741-8E73FC162ADA}</mesh>
-										</shape>
-										<friction>0.75</friction>
-										<restitution>0</restitution>
-										<kinematic>false</kinematic>
-										<walkable>true</walkable>
-									</bodyDesc>
-									<eventCollide/>
-									<transformFilter>0</transformFilter>
-								</item>
-							</components>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{2A818125-A30C-4C32-8AC3-A1E99D11EFB8}</id>
-							<name>Stairs 01</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-135.212463, 23.024502, 9.489304, 0</translation>
-								<rotation>0, -0.644217, 0, 0.764842</rotation>
-							</transform>
-							<components/>
-							<entityData>{C514AAC1-15ED-4721-ABA5-1B05C6B3DBD3}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{413B5D6D-4930-48F2-A666-61E15AB07918}</id>
-							<name>Stairs 01</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>169.268188, 27.430775, 149.620148, 0</translation>
-								<rotation>0, -0.979908, 0, 0.19945</rotation>
-							</transform>
-							<components/>
-							<entityData>{C514AAC1-15ED-4721-ABA5-1B05C6B3DBD3}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{B5FED07D-B81B-416B-B738-38AC6C663345}</id>
-							<name>Stairs 01</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>160.516312, 31.447147, 129.121857, 0</translation>
-								<rotation>0, 0.992904, 0, 0.118921</rotation>
-							</transform>
-							<components/>
-							<entityData>{C514AAC1-15ED-4721-ABA5-1B05C6B3DBD3}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{22825238-4018-4E16-9C11-DA1B36BA47F9}</id>
-							<name>Stairs 01</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>169.890747, 36.708282, 129.628571, 0</translation>
-								<rotation>0, 0.418319, 0, 0.9083</rotation>
-							</transform>
-							<components/>
-							<entityData>{C514AAC1-15ED-4721-ABA5-1B05C6B3DBD3}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{A22E66B1-B17F-486B-89FC-50719A994B37}</id>
-							<name>Stairs 01</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>176.4198, 39.845039, 135.489868, 0</translation>
-								<rotation>0, 0.660582, 0, 0.750754</rotation>
-							</transform>
-							<components/>
-							<entityData>{C514AAC1-15ED-4721-ABA5-1B05C6B3DBD3}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{396F500C-20EE-084C-9B4D-0CF36863B06D}</id>
-							<name>Bucket</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-132.727707, 23.12974, 9.983957, 0</translation>
-								<rotation>0, 0, 0, 1</rotation>
-							</transform>
-							<components/>
-							<entityData>{8E5E6BCD-0CE2-0047-A96E-086BE37235F6}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{92E6A66F-CA53-DC42-A42E-75B235D0BD05}</id>
-							<name>Bucket</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-143.595947, 27.439011, 10.342046, 0</translation>
-								<rotation>0, 0, 0, 1</rotation>
-							</transform>
-							<components/>
-							<entityData>{8E5E6BCD-0CE2-0047-A96E-086BE37235F6}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{3F062F9C-8026-0D45-8F9D-3660E1F0F548}</id>
-							<name>Painting Chapel</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>11.734758, 26.635548, 30.061554, 0</translation>
-								<rotation>-0.036945, 0.382377, 0.015303, 0.923141</rotation>
-							</transform>
-							<components/>
-							<entityData>{8172BFCC-3967-526F-BA7D-9B72EBEEAA2D}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{19AE899E-726D-4849-AE50-F395F89DB462}</id>
-							<name>Stool</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>8.700162, 23.971642, 31.043081, 0</translation>
-								<rotation>0, 0, 0, 1</rotation>
-							</transform>
-							<components/>
-							<entityData>{EE7AB90B-10D6-5E34-A3EF-8AD51D9C67AA}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{75AEDACE-08E2-6041-8309-0E74C46A01C0}</id>
-							<name>Painting Still Life</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-0.463305, 26.212687, -142.174713, 0</translation>
-								<rotation>-0.051176, 0.67997, 0.047676, 0.729897</rotation>
-							</transform>
-							<components/>
-							<entityData>{4D1E7865-4C52-50C3-B326-18819ED22035}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{BF70A734-801D-864E-BC0A-3E171BB1D7C6}</id>
-							<name>Chair</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-10.400715, 24.499979, -144.491303, 0</translation>
-								<rotation>0, -0.994924, 0, 0.100626</rotation>
-							</transform>
-							<components/>
-							<entityData>{5020D0BE-7ECD-5BD8-98C9-7A5CAA74AB40}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{D7F80225-D263-6F44-BDC3-6877B9D32DC3}</id>
-							<name>Chair</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-7.461231, 24.499979, -144.589188, 0</translation>
-								<rotation>0, 0.976071, 0, 0.217452</rotation>
-							</transform>
-							<components/>
-							<entityData>{5020D0BE-7ECD-5BD8-98C9-7A5CAA74AB40}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{41B3B882-F488-EC49-B62B-4C2AE1AE133A}</id>
-							<name>Painting Faceless</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-6.276491, 23.375042, -143.586502, 0</translation>
-								<rotation>-0.048458, -0.719341, -0.050436, 0.691127</rotation>
-							</transform>
-							<components/>
-							<entityData>{E33E268E-A43D-5B54-8F21-8E1F7698D4A2}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{8A6D5A83-8925-E44D-BE2B-2E71B80BB01D}</id>
-							<name>Painting Chapel</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-9.940865, 21.849945, -138.030121, 0</translation>
-								<rotation>0.149438, 0, 0, 0.988771</rotation>
-							</transform>
-							<components/>
-							<entityData>{8172BFCC-3967-526F-BA7D-9B72EBEEAA2D}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{3E59DF87-9B58-814E-9EB2-789BB8FD0B4F}</id>
-							<name>Chair</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-10.477829, 21.244671, -139.949631, 0</translation>
-								<rotation>0, -0.37092, 0, 0.928665</rotation>
-							</transform>
-							<components/>
-							<entityData>{5020D0BE-7ECD-5BD8-98C9-7A5CAA74AB40}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{3B9AA236-8825-7A45-A623-90DCE0BDE362}</id>
-							<name>Candles 01</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-5.623011, 21.249207, -144.316757, 0</translation>
-								<rotation>0, 0.198669, 0, 0.980067</rotation>
-							</transform>
-							<components/>
-							<entityData>{197E1879-514A-DF41-9493-1DFF1DC93243}</entityData>
-						</item>
-						<item type="traktor.world.EntityData" version="3">
-							<id>{7531C3C2-D8A8-FF46-A157-DF911366C0FA}</id>
-							<name>Fence</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-17.643673, 20.434399, -135.807922, 0</translation>
-								<rotation>0, -0.420387, 0, 0.907345</rotation>
-							</transform>
-							<components>
-								<item type="traktor.mesh.MeshComponentData" version="1">
-									<mesh>{B169B92D-5DF2-C648-9BB9-0E74C7938ACC}</mesh>
-								</item>
-								<item type="traktor.physics.RigidBodyComponentData" version="1">
-									<bodyDesc type="traktor.physics.StaticBodyDesc" version="6">
-										<shape type="traktor.physics.MeshShapeDesc" version="6,traktor.physics.ShapeDesc:6">
-											<localTransform>
-												<translation>0, 0, 0, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</localTransform>
-											<collisionGroup>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionGroup>
-											<collisionMask>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionMask>
-											<material>0</material>
-											<mesh>{2BD2426C-D6F9-644A-8743-21D270C27B9F}</mesh>
-										</shape>
-										<friction>0.75</friction>
-										<restitution>0</restitution>
-										<kinematic>false</kinematic>
-										<walkable>true</walkable>
-									</bodyDesc>
-									<eventCollide/>
-									<transformFilter>0</transformFilter>
-								</item>
-							</components>
-						</item>
-						<item type="traktor.world.EntityData" version="3">
-							<id>{C9D82859-F108-2149-B025-0DC8AF2F0883}</id>
-							<name>Fence</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>5.183066, 20.841452, -129.377014, 0</translation>
-								<rotation>0, -0.843557, 0, 0.53704</rotation>
-							</transform>
-							<components>
-								<item type="traktor.mesh.MeshComponentData" version="1">
-									<mesh>{B169B92D-5DF2-C648-9BB9-0E74C7938ACC}</mesh>
-								</item>
-								<item type="traktor.physics.RigidBodyComponentData" version="1">
-									<bodyDesc type="traktor.physics.StaticBodyDesc" version="6">
-										<shape type="traktor.physics.MeshShapeDesc" version="6,traktor.physics.ShapeDesc:6">
-											<localTransform>
-												<translation>0, 0, 0, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</localTransform>
-											<collisionGroup>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionGroup>
-											<collisionMask>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionMask>
-											<material>0</material>
-											<mesh>{2BD2426C-D6F9-644A-8743-21D270C27B9F}</mesh>
-										</shape>
-										<friction>0.75</friction>
-										<restitution>0</restitution>
-										<kinematic>false</kinematic>
-										<walkable>true</walkable>
-									</bodyDesc>
-									<eventCollide/>
-									<transformFilter>0</transformFilter>
-								</item>
-							</components>
-						</item>
-						<item type="traktor.world.EntityData" version="3">
-							<id>{24B66AE0-27B8-2343-A6A7-5E1745EF8AF1}</id>
-							<name>Fence</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-12.938816, 20.672041, -119.048454, 0</translation>
-								<rotation>0, 0.026125, 0, 0.999659</rotation>
-							</transform>
-							<components>
-								<item type="traktor.mesh.MeshComponentData" version="1">
-									<mesh>{B169B92D-5DF2-C648-9BB9-0E74C7938ACC}</mesh>
-								</item>
-								<item type="traktor.physics.RigidBodyComponentData" version="1">
-									<bodyDesc type="traktor.physics.StaticBodyDesc" version="6">
-										<shape type="traktor.physics.MeshShapeDesc" version="6,traktor.physics.ShapeDesc:6">
-											<localTransform>
-												<translation>0, 0, 0, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</localTransform>
-											<collisionGroup>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionGroup>
-											<collisionMask>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionMask>
-											<material>0</material>
-											<mesh>{2BD2426C-D6F9-644A-8743-21D270C27B9F}</mesh>
-										</shape>
-										<friction>0.75</friction>
-										<restitution>0</restitution>
-										<kinematic>false</kinematic>
-										<walkable>true</walkable>
-									</bodyDesc>
-									<eventCollide/>
-									<transformFilter>0</transformFilter>
-								</item>
-							</components>
-						</item>
-						<item type="traktor.world.EntityData" version="3">
-							<id>{FCEB598F-D990-C04A-97DA-522AD65D68BE}</id>
-							<name>Fence</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-21.907728, 22.89443, -112.019928, 0</translation>
-								<rotation>0.085141, 0.319081, -0.028795, 0.943456</rotation>
-							</transform>
-							<components>
-								<item type="traktor.mesh.MeshComponentData" version="1">
-									<mesh>{B169B92D-5DF2-C648-9BB9-0E74C7938ACC}</mesh>
-								</item>
-								<item type="traktor.physics.RigidBodyComponentData" version="1">
-									<bodyDesc type="traktor.physics.StaticBodyDesc" version="6">
-										<shape type="traktor.physics.MeshShapeDesc" version="6,traktor.physics.ShapeDesc:6">
-											<localTransform>
-												<translation>0, 0, 0, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</localTransform>
-											<collisionGroup>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionGroup>
-											<collisionMask>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionMask>
-											<material>0</material>
-											<mesh>{2BD2426C-D6F9-644A-8743-21D270C27B9F}</mesh>
-										</shape>
-										<friction>0.75</friction>
-										<restitution>0</restitution>
-										<kinematic>false</kinematic>
-										<walkable>true</walkable>
-									</bodyDesc>
-									<eventCollide/>
-									<transformFilter>0</transformFilter>
-								</item>
-							</components>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{7DEA5C81-A078-4C5D-8BFE-6F243ED7F391}</id>
-							<name>Fire Pit</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-7.140928, 20.645254, -117.769753, 0</translation>
-								<rotation>0, 0, 0, 1</rotation>
-							</transform>
-							<components/>
-							<entityData>{DE999A40-8BD1-4195-A100-97FAEFE5EE54}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{D149125C-C0CA-4249-9444-C2C167C56E6A}</id>
-							<name>Barrel</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-7.313092, 20.560684, -136.613083, 0</translation>
-								<rotation>0, 0, 0, 1</rotation>
-							</transform>
-							<components/>
-							<entityData>{47133658-78E5-4B9E-8D06-C9E9D057F180}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{3CAC8B8A-71A8-41DA-A625-3276FBD51641}</id>
-							<name>Barrel</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-6.258304, 20.594, -136.022751, 0</translation>
-								<rotation>0, -0.425939, 0, 0.904752</rotation>
-							</transform>
-							<components/>
-							<entityData>{47133658-78E5-4B9E-8D06-C9E9D057F180}</entityData>
 						</item>
 						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
 							<id>{1E50AEE8-ACD2-4641-9442-B5E658C7F9FB}</id>
@@ -1933,7 +1226,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-37.828358, 24.029987, 61.410072, 0</translation>
+								<translation>-37.828358, 29.291155, 61.410072, 0</translation>
 								<rotation>0.012792, 0.775396, -0.031275, 0.63057</rotation>
 							</transform>
 							<components/>
@@ -1949,7 +1242,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-26.307886, 23.78474, 38.139793, 0</translation>
+								<translation>-26.307886, 31.417849, 38.139793, 0</translation>
 								<rotation>0.000608, -0.800634, 0.002673, 0.599147</rotation>
 							</transform>
 							<components/>
@@ -2242,22 +1535,6 @@
 							</transform>
 							<components/>
 							<entityData>{35AF8D8E-4A87-8640-AD0A-6241ED882A3D}</entityData>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{80ECF1C0-BA0A-4CAE-B6AF-F97AD40BBEB6}</id>
-							<name>AmmoPickup</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-24.84565, 22.646687, 50.641277, 0</translation>
-								<rotation>0, -0.991445, 0, 0.130526</rotation>
-							</transform>
-							<components/>
-							<entityData>{D12BE6FD-2795-4991-BAF1-076C03B2AB21}</entityData>
 						</item>
 						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
 							<id>{48213481-997E-457D-A5C5-CF9C6A2C28EF}</id>
@@ -2685,7 +1962,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-27.658024, 23.78474, 45.701077, 0</translation>
+								<translation>-27.658024, 30.40027, 45.701077, 0</translation>
 								<rotation>0, -0.934972, 0, 0.354722</rotation>
 							</transform>
 							<components/>
@@ -3348,7 +2625,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-18.318565, 79.398842, 23.557545, 0</translation>
+								<translation>-18.112909, 79.398842, 49.889385, 0</translation>
 								<rotation>0, 0.999942, 0, 0.010796</rotation>
 							</transform>
 							<components>
@@ -3453,7 +2730,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>7.286629, 88.892372, 4.469048, 0</translation>
+								<translation>-13.423834, 84.8125, 40.216644, 0</translation>
 								<rotation>0, -0.204737, 0, 0.978817</rotation>
 							</transform>
 							<components>
@@ -3493,7 +2770,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>-33.845291, 82.695694, 1.924173, 0</translation>
+								<translation>-16.119963, 80.802231, 47.732052, 0</translation>
 								<rotation>0, -0.602153, 0, 0.798381</rotation>
 							</transform>
 							<components>
@@ -3647,307 +2924,6 @@
 							</components>
 						</item>
 						<item type="traktor.world.EntityData" version="3">
-							<id>{D3EE454A-6B5F-9642-A795-60AD2CCA3462}</id>
-							<name>Fence</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>30.128239, 41.294937, 27.414965, 0</translation>
-								<rotation>0.053401, -0.378939, -0.128921, 0.91484</rotation>
-							</transform>
-							<components>
-								<item type="traktor.mesh.MeshComponentData" version="1">
-									<mesh>{B169B92D-5DF2-C648-9BB9-0E74C7938ACC}</mesh>
-								</item>
-								<item type="traktor.physics.RigidBodyComponentData" version="1">
-									<bodyDesc type="traktor.physics.StaticBodyDesc" version="6">
-										<shape type="traktor.physics.MeshShapeDesc" version="6,traktor.physics.ShapeDesc:6">
-											<localTransform>
-												<translation>0, 0, 0, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</localTransform>
-											<collisionGroup>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionGroup>
-											<collisionMask>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionMask>
-											<material>0</material>
-											<mesh>{2BD2426C-D6F9-644A-8743-21D270C27B9F}</mesh>
-										</shape>
-										<friction>0.75</friction>
-										<restitution>0</restitution>
-										<kinematic>false</kinematic>
-										<walkable>true</walkable>
-									</bodyDesc>
-									<eventCollide/>
-									<transformFilter>0</transformFilter>
-								</item>
-							</components>
-						</item>
-						<item type="traktor.world.EntityData" version="3">
-							<id>{9539EF73-D1C7-5F42-A775-6D72DB0D899D}</id>
-							<name>Fence</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>37.958496, 32.110458, 27.456846, 0</translation>
-								<rotation>0, 0.382683, 0, 0.92388</rotation>
-							</transform>
-							<components>
-								<item type="traktor.mesh.MeshComponentData" version="1">
-									<mesh>{B169B92D-5DF2-C648-9BB9-0E74C7938ACC}</mesh>
-								</item>
-								<item type="traktor.physics.RigidBodyComponentData" version="1">
-									<bodyDesc type="traktor.physics.StaticBodyDesc" version="6">
-										<shape type="traktor.physics.MeshShapeDesc" version="6,traktor.physics.ShapeDesc:6">
-											<localTransform>
-												<translation>0, 0, 0, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</localTransform>
-											<collisionGroup>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionGroup>
-											<collisionMask>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionMask>
-											<material>0</material>
-											<mesh>{2BD2426C-D6F9-644A-8743-21D270C27B9F}</mesh>
-										</shape>
-										<friction>0.75</friction>
-										<restitution>0</restitution>
-										<kinematic>false</kinematic>
-										<walkable>true</walkable>
-									</bodyDesc>
-									<eventCollide/>
-									<transformFilter>0</transformFilter>
-								</item>
-							</components>
-						</item>
-						<item type="traktor.world.EntityData" version="3">
-							<id>{75329F9C-A230-654C-8341-1F4D4CDFB38F}</id>
-							<name>Fence</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>33.379417, 32.006458, 23.545593, 0</translation>
-								<rotation>0, 0.382683, 0, 0.92388</rotation>
-							</transform>
-							<components>
-								<item type="traktor.mesh.MeshComponentData" version="1">
-									<mesh>{B169B92D-5DF2-C648-9BB9-0E74C7938ACC}</mesh>
-								</item>
-								<item type="traktor.physics.RigidBodyComponentData" version="1">
-									<bodyDesc type="traktor.physics.StaticBodyDesc" version="6">
-										<shape type="traktor.physics.MeshShapeDesc" version="6,traktor.physics.ShapeDesc:6">
-											<localTransform>
-												<translation>0, 0, 0, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</localTransform>
-											<collisionGroup>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionGroup>
-											<collisionMask>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionMask>
-											<material>0</material>
-											<mesh>{2BD2426C-D6F9-644A-8743-21D270C27B9F}</mesh>
-										</shape>
-										<friction>0.75</friction>
-										<restitution>0</restitution>
-										<kinematic>false</kinematic>
-										<walkable>true</walkable>
-									</bodyDesc>
-									<eventCollide/>
-									<transformFilter>0</transformFilter>
-								</item>
-							</components>
-						</item>
-						<item type="traktor.world.EntityData" version="3">
-							<id>{17FA7117-2F85-5C4F-A920-EFF43D69AF56}</id>
-							<name>Fence</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>30.823301, 22.904282, 36.059776, 0</translation>
-								<rotation>0.091789, 0.380315, -0.062566, 0.918162</rotation>
-							</transform>
-							<components>
-								<item type="traktor.mesh.MeshComponentData" version="1">
-									<mesh>{B169B92D-5DF2-C648-9BB9-0E74C7938ACC}</mesh>
-								</item>
-								<item type="traktor.physics.RigidBodyComponentData" version="1">
-									<bodyDesc type="traktor.physics.StaticBodyDesc" version="6">
-										<shape type="traktor.physics.MeshShapeDesc" version="6,traktor.physics.ShapeDesc:6">
-											<localTransform>
-												<translation>0, 0, 0, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</localTransform>
-											<collisionGroup>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionGroup>
-											<collisionMask>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionMask>
-											<material>0</material>
-											<mesh>{2BD2426C-D6F9-644A-8743-21D270C27B9F}</mesh>
-										</shape>
-										<friction>0.75</friction>
-										<restitution>0</restitution>
-										<kinematic>false</kinematic>
-										<walkable>true</walkable>
-									</bodyDesc>
-									<eventCollide/>
-									<transformFilter>0</transformFilter>
-								</item>
-							</components>
-						</item>
-						<item type="traktor.world.EntityData" version="3">
-							<id>{EEC70ABB-C3C7-724C-BBBE-321BA498D722}</id>
-							<name>Fence</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>25.094053, 24.707708, 30.319159, 0</translation>
-								<rotation>0.065019, 0.109622, -0.081776, 0.988468</rotation>
-							</transform>
-							<components>
-								<item type="traktor.mesh.MeshComponentData" version="1">
-									<mesh>{B169B92D-5DF2-C648-9BB9-0E74C7938ACC}</mesh>
-								</item>
-								<item type="traktor.physics.RigidBodyComponentData" version="1">
-									<bodyDesc type="traktor.physics.StaticBodyDesc" version="6">
-										<shape type="traktor.physics.MeshShapeDesc" version="6,traktor.physics.ShapeDesc:6">
-											<localTransform>
-												<translation>0, 0, 0, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</localTransform>
-											<collisionGroup>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionGroup>
-											<collisionMask>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionMask>
-											<material>0</material>
-											<mesh>{2BD2426C-D6F9-644A-8743-21D270C27B9F}</mesh>
-										</shape>
-										<friction>0.75</friction>
-										<restitution>0</restitution>
-										<kinematic>false</kinematic>
-										<walkable>true</walkable>
-									</bodyDesc>
-									<eventCollide/>
-									<transformFilter>0</transformFilter>
-								</item>
-							</components>
-						</item>
-						<item type="traktor.world.EntityData" version="3">
-							<id>{56EF31D0-AF73-CD4B-9112-AC7C47C25D86}</id>
-							<name>Fence</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-11.478437, 31.23266, 51.353367, 0</translation>
-								<rotation>0.047436, 0.348958, -0.09222, 0.931383</rotation>
-							</transform>
-							<components>
-								<item type="traktor.mesh.MeshComponentData" version="1">
-									<mesh>{B169B92D-5DF2-C648-9BB9-0E74C7938ACC}</mesh>
-								</item>
-								<item type="traktor.physics.RigidBodyComponentData" version="1">
-									<bodyDesc type="traktor.physics.StaticBodyDesc" version="6">
-										<shape type="traktor.physics.MeshShapeDesc" version="6,traktor.physics.ShapeDesc:6">
-											<localTransform>
-												<translation>0, 0, 0, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</localTransform>
-											<collisionGroup>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionGroup>
-											<collisionMask>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionMask>
-											<material>0</material>
-											<mesh>{2BD2426C-D6F9-644A-8743-21D270C27B9F}</mesh>
-										</shape>
-										<friction>0.75</friction>
-										<restitution>0</restitution>
-										<kinematic>false</kinematic>
-										<walkable>true</walkable>
-									</bodyDesc>
-									<eventCollide/>
-									<transformFilter>0</transformFilter>
-								</item>
-							</components>
-						</item>
-						<item type="traktor.world.EntityData" version="3">
-							<id>{53EC9B7C-91C3-0A49-95EC-117BAC08B7E9}</id>
-							<name>Fence</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-4.234383, 32.081688, 25.884529, 0</translation>
-								<rotation>-0.109156, 0.988321, -0.011673, 0.105691</rotation>
-							</transform>
-							<components>
-								<item type="traktor.mesh.MeshComponentData" version="1">
-									<mesh>{B169B92D-5DF2-C648-9BB9-0E74C7938ACC}</mesh>
-								</item>
-								<item type="traktor.physics.RigidBodyComponentData" version="1">
-									<bodyDesc type="traktor.physics.StaticBodyDesc" version="6">
-										<shape type="traktor.physics.MeshShapeDesc" version="6,traktor.physics.ShapeDesc:6">
-											<localTransform>
-												<translation>0, 0, 0, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</localTransform>
-											<collisionGroup>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionGroup>
-											<collisionMask>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionMask>
-											<material>0</material>
-											<mesh>{2BD2426C-D6F9-644A-8743-21D270C27B9F}</mesh>
-										</shape>
-										<friction>0.75</friction>
-										<restitution>0</restitution>
-										<kinematic>false</kinematic>
-										<walkable>true</walkable>
-									</bodyDesc>
-									<eventCollide/>
-									<transformFilter>0</transformFilter>
-								</item>
-							</components>
-						</item>
-						<item type="traktor.world.EntityData" version="3">
 							<id>{F6134A00-4E77-FA4C-8A32-6DD06A6FA9BA}</id>
 							<name>Fence</name>
 							<state>
@@ -3959,92 +2935,6 @@
 							<transform>
 								<translation>1.306142, 29.210865, 34.494423, 0</translation>
 								<rotation>0.082078, 0.587314, -0.058341, 0.80307</rotation>
-							</transform>
-							<components>
-								<item type="traktor.mesh.MeshComponentData" version="1">
-									<mesh>{B169B92D-5DF2-C648-9BB9-0E74C7938ACC}</mesh>
-								</item>
-								<item type="traktor.physics.RigidBodyComponentData" version="1">
-									<bodyDesc type="traktor.physics.StaticBodyDesc" version="6">
-										<shape type="traktor.physics.MeshShapeDesc" version="6,traktor.physics.ShapeDesc:6">
-											<localTransform>
-												<translation>0, 0, 0, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</localTransform>
-											<collisionGroup>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionGroup>
-											<collisionMask>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionMask>
-											<material>0</material>
-											<mesh>{2BD2426C-D6F9-644A-8743-21D270C27B9F}</mesh>
-										</shape>
-										<friction>0.75</friction>
-										<restitution>0</restitution>
-										<kinematic>false</kinematic>
-										<walkable>true</walkable>
-									</bodyDesc>
-									<eventCollide/>
-									<transformFilter>0</transformFilter>
-								</item>
-							</components>
-						</item>
-						<item type="traktor.world.EntityData" version="3">
-							<id>{D14B3C51-6C4E-2D43-AE4F-F091896F6392}</id>
-							<name>Fence</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>7.054411, 31.901903, 33.760036, 0</translation>
-								<rotation>0, 0.884489, 0, 0.466561</rotation>
-							</transform>
-							<components>
-								<item type="traktor.mesh.MeshComponentData" version="1">
-									<mesh>{B169B92D-5DF2-C648-9BB9-0E74C7938ACC}</mesh>
-								</item>
-								<item type="traktor.physics.RigidBodyComponentData" version="1">
-									<bodyDesc type="traktor.physics.StaticBodyDesc" version="6">
-										<shape type="traktor.physics.MeshShapeDesc" version="6,traktor.physics.ShapeDesc:6">
-											<localTransform>
-												<translation>0, 0, 0, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</localTransform>
-											<collisionGroup>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionGroup>
-											<collisionMask>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionMask>
-											<material>0</material>
-											<mesh>{2BD2426C-D6F9-644A-8743-21D270C27B9F}</mesh>
-										</shape>
-										<friction>0.75</friction>
-										<restitution>0</restitution>
-										<kinematic>false</kinematic>
-										<walkable>true</walkable>
-									</bodyDesc>
-									<eventCollide/>
-									<transformFilter>0</transformFilter>
-								</item>
-							</components>
-						</item>
-						<item type="traktor.world.EntityData" version="3">
-							<id>{50C7FFD6-116E-2A4C-B4D6-5D8B50C63826}</id>
-							<name>Fence</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>9.740118, 31.986488, 28.876108, 0</translation>
-								<rotation>0, 0.993349, 0, 0.115143</rotation>
 							</transform>
 							<components>
 								<item type="traktor.mesh.MeshComponentData" version="1">
@@ -4206,80 +3096,6 @@
 							</components>
 						</item>
 						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
-							<id>{D0F4782B-1D4B-C24B-88FB-D473DCEA7528}</id>
-							<name>Well</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>-47.395302, 52.844097, -30.721172, 0</translation>
-								<rotation>0, -0.830497, 0, 0.557023</rotation>
-							</transform>
-							<components/>
-							<entityData>{BD4C4C71-9966-4C1F-B051-9EAC64C081B3}</entityData>
-						</item>
-						<item type="traktor.world.EntityData" version="3">
-							<id>{C0FCFEEC-ACA5-BE4C-92E3-E534BCB27404}</id>
-							<name>Fence</name>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>5.183066, 20.841452, -129.377014, 0</translation>
-								<rotation>0, -0.843557, 0, 0.53704</rotation>
-							</transform>
-							<components>
-								<item type="traktor.mesh.MeshComponentData" version="1">
-									<mesh>{B169B92D-5DF2-C648-9BB9-0E74C7938ACC}</mesh>
-								</item>
-								<item type="traktor.physics.RigidBodyComponentData" version="1">
-									<bodyDesc type="traktor.physics.StaticBodyDesc" version="6">
-										<shape type="traktor.physics.MeshShapeDesc" version="6,traktor.physics.ShapeDesc:6">
-											<localTransform>
-												<translation>0, 0, 0, 0</translation>
-												<rotation>0, 0, 0, 1</rotation>
-											</localTransform>
-											<collisionGroup>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionGroup>
-											<collisionMask>
-												<item>{F9805131-50C2-504C-9421-13C99E44616C}</item>
-											</collisionMask>
-											<material>0</material>
-											<mesh>{2BD2426C-D6F9-644A-8743-21D270C27B9F}</mesh>
-										</shape>
-										<friction>0.75</friction>
-										<restitution>0</restitution>
-										<kinematic>false</kinematic>
-										<walkable>true</walkable>
-									</bodyDesc>
-									<eventCollide/>
-									<transformFilter>0</transformFilter>
-								</item>
-							</components>
-						</item>
-						<item type="traktor.world.EntityData" version="3">
-							<id>{D8B412BE-BF0E-7441-BAED-93E83ECCD043}</id>
-							<name/>
-							<state>
-								<visible>true</visible>
-								<dynamic>false</dynamic>
-								<locked>false</locked>
-								<resident>false</resident>
-							</state>
-							<transform>
-								<translation>0, 0, 0, 0</translation>
-								<rotation>0, 0, 0, 1</rotation>
-							</transform>
-							<components/>
-						</item>
-						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
 							<id>{14373FE2-212A-4CFB-8868-54D74D304055}</id>
 							<name>Chest</name>
 							<state>
@@ -4329,8 +3145,8 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>548.102966, 50.479889, -2033.452881, 0</translation>
-								<rotation>0.101937, -0.727336, -0.00167, 0.678666</rotation>
+								<translation>542.318787, 50.364952, -2054.384033, 0</translation>
+								<rotation>0, -0.593354, 0, 0.804942</rotation>
 							</transform>
 							<components>
 								<item type="zombie.ItemContainerComponentData">
@@ -6230,7 +5046,7 @@
 							<name>Townhouse_B 48</name>
 							<state>
 								<visible>true</visible>
-								<dynamic>false</dynamic>
+								<dynamic>true</dynamic>
 								<locked>false</locked>
 								<resident>false</resident>
 							</state>
@@ -11138,7 +9954,7 @@
 							</state>
 							<transform>
 								<translation>639.876953, 50.170124, -2069.658203, 0</translation>
-								<rotation>0.002994, 0, 0.015714, 0.999872</rotation>
+								<rotation>0.002994, -0, 0.015714, 0.999872</rotation>
 							</transform>
 							<components>
 								<item type="traktor.mesh.MeshComponentData" version="1">
@@ -11602,6 +10418,134 @@
 									<transformFilter>0</transformFilter>
 								</item>
 							</components>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{7DEA5C81-A078-4C5D-8BFE-6F243ED7F391}</id>
+							<name>Fire Pit</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>false</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>472.87088, 50.100468, -1991.879517, 0</translation>
+								<rotation>0, 0, 0, 1</rotation>
+							</transform>
+							<components/>
+							<entityData>{DE999A40-8BD1-4195-A100-97FAEFE5EE54}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{D149125C-C0CA-4249-9444-C2C167C56E6A}</id>
+							<name>Barrel</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>false</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>507.313293, 49.849358, -1971.350586, 0</translation>
+								<rotation>0, 0, 0, 1</rotation>
+							</transform>
+							<components/>
+							<entityData>{47133658-78E5-4B9E-8D06-C9E9D057F180}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{3CAC8B8A-71A8-41DA-A625-3276FBD51641}</id>
+							<name>Barrel</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>false</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>477.261475, 49.90884, -1983.254272, 0</translation>
+								<rotation>0, -0.425939, 0, 0.904752</rotation>
+							</transform>
+							<components/>
+							<entityData>{47133658-78E5-4B9E-8D06-C9E9D057F180}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{BA944192-6F33-4F16-857F-2ABF91382B32}</id>
+							<name>Barrel</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>false</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>484.033936, 49.754849, -2063.849365, 0</translation>
+								<rotation>0, 0, 0, 1</rotation>
+							</transform>
+							<components/>
+							<entityData>{47133658-78E5-4B9E-8D06-C9E9D057F180}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{8FB91B17-CD1A-407D-8A5B-6D6778DF1A93}</id>
+							<name>Barrel</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>false</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>467.629974, 49.77528, -2068.660156, 0</translation>
+								<rotation>0, 0, 0, 1</rotation>
+							</transform>
+							<components/>
+							<entityData>{47133658-78E5-4B9E-8D06-C9E9D057F180}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{C2A54B1C-8FFC-42B2-BB83-FA15CBFC23D8}</id>
+							<name>Barrel</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>false</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>496.683075, 49.661942, -2065.615967, 0</translation>
+								<rotation>0, 0, 0, 1</rotation>
+							</transform>
+							<components/>
+							<entityData>{47133658-78E5-4B9E-8D06-C9E9D057F180}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{940F3D66-9844-496D-9670-3DE7E68F0553}</id>
+							<name>Barrel</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>false</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>523.577271, 49.68605, -2077.348145, 0</translation>
+								<rotation>0, 0, 0, 1</rotation>
+							</transform>
+							<components/>
+							<entityData>{47133658-78E5-4B9E-8D06-C9E9D057F180}</entityData>
+						</item>
+						<item type="traktor.world.ExternalEntityData" version="1,traktor.world.EntityData:3">
+							<id>{0117BD60-99CE-4D16-826F-018906293669}</id>
+							<name>Barrel</name>
+							<state>
+								<visible>true</visible>
+								<dynamic>false</dynamic>
+								<locked>false</locked>
+								<resident>false</resident>
+							</state>
+							<transform>
+								<translation>538.08728, 49.652916, -2063.273193, 0</translation>
+								<rotation>0, 0, 0, 1</rotation>
+							</transform>
+							<components/>
+							<entityData>{47133658-78E5-4B9E-8D06-C9E9D057F180}</entityData>
 						</item>
 					</entityData>
 				</item>
@@ -12774,7 +11718,7 @@
 								<resident>false</resident>
 							</state>
 							<transform>
-								<translation>183.321365, 6.013395, 121.217812, 0</translation>
+								<translation>183.321365, 6.631147, 121.537193, 0</translation>
 								<rotation>0, -0.721753, 0, 0.692151</rotation>
 							</transform>
 							<components/>
@@ -12900,13 +11844,13 @@
 					<spacing>2</spacing>
 				</item>
 				<item>
-					<entity>{D06865CA-F538-4C5F-9D56-6B05BA2FA504}</entity>
-					<count>40000</count>
+					<entity>{7E2A9C11-4B3D-4A6E-9C2F-1A2B3C4D5E06}</entity>
+					<count>90000</count>
 					<attribute>1</attribute>
 					<targetLayer type="traktor.world.PropertyEntityReference">
 						<value>{30B31BD5-E091-66B6-9DC6-13547A0BF8BF}</value>
 					</targetLayer>
-					<spacing>4</spacing>
+					<spacing>2</spacing>
 				</item>
 				<item>
 					<entity>{389BB6C4-99C4-144B-8B5F-CE114EFC956C}</entity>

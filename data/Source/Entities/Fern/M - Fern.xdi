@@ -1,17 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <object type="traktor.mesh.MeshAsset" version="29,traktor.editor.Asset:1">
 	<fileName>Entities/Fern/Fern.blend</fileName>
-	<sourceHash>1237586104</sourceHash>
+	<sourceHash>3517016041</sourceHash>
 	<importFilter/>
 	<meshType>MtInstance</meshType>
-	<materialShaders/>
-	<materialTextures/>
-	<scaleFactor>4, 4, 4, 1</scaleFactor>
+	<materialShaders>
+		<item>
+			<first>fern_02</first>
+			<second>{BC3DDA29-095F-424D-B5B3-037C8714DD37}</second>
+		</item>
+	</materialShaders>
+	<materialTextures>
+		<item>
+			<first>fern_02_diff_2k</first>
+			<second>{E685D26B-10DE-4D35-AB84-C64CEEC3867D}</second>
+		</item>
+		<item>
+			<first>fern_02_nor_gl_2k</first>
+			<second>{2F2B73A3-D992-46FC-A9A2-F8D9D4ABCC56}</second>
+		</item>
+		<item>
+			<first>fern_02_rough_2k</first>
+			<second>{762BF138-DB3E-4ABF-ACC7-2AE2285949EB}</second>
+		</item>
+	</materialTextures>
+	<scaleFactor>6, 6, 6, 1</scaleFactor>
 	<offset>0, 0, 0, 0</offset>
 	<renormalize>false</renormalize>
-	<center>None</center>
-	<grounded>false</grounded>
-	<decalResponse>true</decalResponse>
+	<center>XZ</center>
+	<grounded>true</grounded>
+	<decalResponse>false</decalResponse>
 	<enableRaytracing>false</enableRaytracing>
 	<enableDeform>true</enableDeform>
 	<reduce>1</reduce>
